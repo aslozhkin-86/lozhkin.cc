@@ -95,28 +95,22 @@ test("server-renders the portfolio homepage", async () => {
   assert.ok(html.indexOf('id="m10"') < html.indexOf('id="company-history-title"'));
 });
 
-test("server-renders the m10 case page without the home contact footer", async () => {
-  const response = await render("/projects/m10");
-  assert.equal(response.status, 200);
+test("m10 lives only on the homepage", async () => {
+  assert.equal((await render("/projects/m10")).status, 404);
 
-  const html = await response.text();
-  assert.match(html, /Digital wallet m10/);
-  assert.match(html, /Measurable results/);
-  assert.match(html, /Mentions/);
-  assert.match(html, /Simplicity as a solution/);
-  assert.match(html, /Card that gives you nothing but fun/);
-  assert.match(html, /A unified product brand/);
-  assert.match(html, /Customer-critical projects/);
-  assert.match(html, /projects\/m10\/hero-project\.jpg/);
-  assert.match(html, /projects\/m10\/design-strategy.png/);
-  assert.match(html, /projects\/m10\/digital-card-case.png/);
-  assert.match(html, /projects\/m10\/brand-update.png/);
-  assert.match(html, /projects\/m10\/love-to-pay.png/);
-  assert.match(html, /projects\/m10\/app-store-award.svg/);
-  assert.doesNotMatch(html, /data-m10-proof-card-id=/);
-  assert.doesNotMatch(html, /m10 is a digital wallet built for everyday payments/);
-  assert.match(html, /© Lozhkin/);
-  assert.doesNotMatch(html, /Hey, let/);
+  const home = await (await render()).text();
+  const m10 = home.match(/<article[^>]*id="m10"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(m10);
+  assert.doesNotMatch(home, /href="\/projects\/m10"/);
+  assert.doesNotMatch(m10, /About the project/);
+  assert.match(m10, /third-largest finance app/);
+  for (const title of ["Visual Style &amp; Communication Guidelines Update", "Transfer Flow Redesign", "Payment Templates and Reminders", "Animation in Key User Flows", "Digital Card"]) {
+    assert.ok(m10.includes(title), title);
+  }
+  assert.match(m10, /aria-label="Show all campaign banners"[^>]*aria-pressed="false"|aria-pressed="false"[^>]*aria-label="Show all campaign banners"/);
+  for (const asset of ["campaign/loan.svg", "campaign/climber.png", "campaign/click.png", "campaign/vat-refund.png", "app-of-the-day.svg", "mascot.svg", "transfers.png", "reminders.png", "digital-card.webp"]) {
+    assert.ok(m10.includes(`homepage/m10/${asset}`), asset);
+  }
 });
 
 test("server-renders the Birmarket role page without an image hero or case cards", async () => {
@@ -227,11 +221,6 @@ test("the Birmarket article remains available from the homepage", async () => {
 });
 
 
-test("m10 case cards stay locked", async () => {
-  const m10 = await (await render("/projects/m10")).text();
-  assert.doesNotMatch(m10, /href="\/projects\/m10\/design-strategy"/);
-});
-
 test("public pages expose self canonicals and a factual person identity", async () => {
   for (const pathname of [
     "/",
@@ -241,7 +230,6 @@ test("public pages expose self canonicals and a factual person identity", async 
     "/contact",
     "/projects/birmarket",
     "/projects/birmarket/breaking-the-inertia",
-    "/projects/m10",
   ]) {
     const html = await (await render(pathname)).text();
     const canonical = `https://lozhkin.cc${pathname === "/" ? "" : pathname}`;
@@ -268,10 +256,10 @@ test("discovery files list only released site pages", async () => {
   const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Sitemap: https:\/\/lozhkin.cc\/sitemap.xml$/m);
-  for (const pathname of ["/", "/work", "/about", "/speaking", "/contact", "/projects/birmarket", "/projects/birmarket/breaking-the-inertia", "/projects/m10"]) {
+  for (const pathname of ["/", "/work", "/about", "/speaking", "/contact", "/projects/birmarket", "/projects/birmarket/breaking-the-inertia"]) {
     assert.ok(sitemap.includes(`<loc>https://lozhkin.cc${pathname}</loc>`));
   }
-  assert.doesNotMatch(sitemap, /playground|design-strategy|vision-2027/);
+  assert.doesNotMatch(sitemap, /playground|projects\/m10|vision-2027/);
 });
 
 test("the homepage navigation links to four readable pages", async () => {
@@ -299,4 +287,11 @@ test("the homepage navigation links to four readable pages", async () => {
   assert.match(work, /product page, cart and checkout redesign/);
   assert.match(work, /City entertainment portal centred on discussion forums and video/);
   assert.doesNotMatch(work, /href="\/projects\//);
+});
+
+test("the dev-only Playground is absent from the production build", async () => {
+  for (const pathname of ["/playground", "/playground/components", "/playground/preview"]) {
+    const response = await render(pathname);
+    assert.equal(response.status, 404, `${pathname} must not be served in production`);
+  }
 });

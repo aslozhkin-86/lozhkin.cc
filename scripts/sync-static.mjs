@@ -12,7 +12,6 @@ for (const file of [
   "404.html",
   "projects/birmarket.html",
   "projects/birmarket/breaking-the-inertia.html",
-  "projects/m10.html",
   "projects/m10/design-strategy.html",
 ]) {
   const path = join(prerender, file);
@@ -24,6 +23,14 @@ for (const file of [
 const html = await readFile(join(prerender, "index.html"), "utf8");
 if (!html.includes('aria-label="Featured projects"') || !html.includes("Yandex Market cart designs on desktop and mobile") || html.includes("/Users/")) {
   throw new Error("Static HTML is incomplete or contains a local file path.");
+}
+
+// The Playground is dev-only (page.dev.tsx). Refuse to publish if any of it reached the build.
+for (const directory of [client, prerender]) {
+  const leaked = (await readdir(directory, { recursive: true })).filter((path) => /playground/i.test(path));
+  if (leaked.length > 0) {
+    throw new Error(`The dev-only Playground leaked into the build: ${leaked.slice(0, 5).join(", ")}`);
+  }
 }
 
 await rm(output, { recursive: true, force: true });

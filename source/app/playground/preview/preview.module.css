@@ -1,0 +1,29 @@
+.loading { min-height: 100svh; background: var(--color-black); }
+.projectCanvas { min-height: 100svh; overflow: hidden; color: var(--color-text-primary); background: var(--color-background); }
+.comparisonCanvas { position: relative; width: min(100% - 48px, 1160px); min-height: 100svh; margin: 0 auto; padding: 72px 0; }
+.storyWrap { width: min(100% - 80px, 1160px); margin: 0 auto; padding: 56px 0; }
+.storeProofWrap { display: grid; width: min(100% - 48px, 1160px); margin: 0 auto; gap: 64px; padding: 72px 0; }
+.storeProofWrap section { min-width: 0; }
+.storeProofWrap h1 { margin: 0 0 24px; color: var(--color-text-secondary); font: 400 var(--type-small-size)/var(--type-small-line-height) var(--font-family-sans); }
+.elementCanvas { min-height: 100svh; padding: 64px clamp(24px, 6vw, 80px); color: var(--color-text-primary); background: var(--color-background); }
+.elementIntro { margin-bottom: 46px; }
+.elementIntro > span, .elementLabel, .elementCard code { color: var(--color-text-secondary); font-size: 11px; line-height: 1.5; letter-spacing: 0.08em; }
+.elementIntro h1 { margin: 14px 0 0; font: 400 clamp(48px, 6vw, 72px)/0.98 var(--font-family-serif); }
+.elementIntro p { max-width: 400px; color: var(--color-text-secondary); font-size: 15px; line-height: 1.5; }
+.elementGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.elementCard { display: flex; min-height: 210px; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; padding: 24px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 20px; background: #252525; }
+.elementCard code { align-self: flex-start; letter-spacing: 0; overflow-wrap: anywhere; }
+.inlineLink { margin: 0; }
+.elementCard h2 { max-width: 100%; font-size: clamp(30px, 4vw, 48px); line-height: 1.05; }
+.selectPillStack { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.selectPillCard { justify-content: flex-start; }
+.selectPillCard p { margin: 0; color: var(--color-text-secondary); font-size: var(--type-small-size); line-height: var(--type-small-line-height); }
+
+@media (max-width: 1079px) {
+  .storyWrap { width: min(100% - 32px, 760px); padding: 32px 0; }
+}
+
+@media (max-width: 620px) {
+  .elementCanvas { padding: 36px 20px; }
+  .elementGrid { grid-template-columns: 1fr; }
+}

@@ -1,14 +1,14 @@
-# Lozhkin PDP — personal portfolio website
+# Lozhkin portfolio site
 
-This is the single project and Git repository for [lozhkin.cc](https://lozhkin.cc/).
+Source code for [lozhkin.cc](https://lozhkin.cc/), Alexander Lozhkin's portfolio.
 
-- `source/` contains the editable React, TypeScript, CSS, and image files.
-- `source/styles/tokens.css` contains the shared color and typography system for the homepage and project pages.
-- `public/` contains the generated site served at lozhkin.cc. Do not edit it by hand.
+- `source/`: the editable site (React, TypeScript, CSS Modules, images). Shared colors and type are in `source/styles/tokens.css`.
+- `source/app/playground/`: the local component Playground, which is never published.
+- `public/`: the generated site that gets served. Don't edit it by hand.
 
-## Work locally
+## Run locally
 
-Requires Node.js 22.13 or newer and pnpm 11.19.0.
+Requires Node.js 22.13+ and pnpm 11.19.0.
 
 ```sh
 cd source
@@ -16,20 +16,19 @@ pnpm install
 pnpm run dev
 ```
 
-The unpublished Playground source is archived locally at `/Users/alex/Documents/Lozhkin PDP/site-unpublished/playground/`. To work on it, copy it to `source/app/playground/` before starting the local server, and restore its Vision preview from `site-unpublished/playground-assets/projects/birmarket/vision-2027.png` to `source/public/projects/birmarket/`. Move the route back out and remove that preview asset before publishing; the publish script blocks the route while it is in the source tree.
-
-## Site agent team
-
-Open Codex with this repository as the primary project folder. `AGENTS.md` defines the workflow; `.codex/agents/` defines Dev (production implementation, motion checks, and source-dependent content verification) and Tim (Playground maintenance, testing, and design-system consistency). Dev uses `docs/MOTION_RULES.md` for motion changes. For example: “Ask Dev to implement this change and verify affected behavior and content, then have Tim update the Playground if needed and test the real site. Address review findings before reporting completion.”
-
-Dev also has the project-local `figma-create-design-system-rules` skill for requests to create or refine Figma-to-code rules. Everyday site changes still use the existing components and tokens; Tim reviews any proposed shared-system additions.
+Open `http://localhost:3000/` for the site and `http://localhost:3000/playground` for the Playground.
 
 ## Publish
 
-From the repository root, run one command after editing `source/`:
+Only when the owner asks. From the repository root:
 
 ```sh
 ./scripts/publish.sh "Describe the site change"
 ```
 
-The script builds the site, replaces `public/`, commits the source and generated files together, and pushes `main`. For the uncommon case where only the published files need rebuilding, append `--force`. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
+## More
+
+- [AGENTS.md](AGENTS.md): how to work here, for people and AI agents
+- [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md): components, layout rules and decisions
+- [docs/PUBLISHING.md](docs/PUBLISHING.md): how publishing works
+- [docs/MOTION_RULES.md](docs/MOTION_RULES.md): animation rules

@@ -1,25 +1,39 @@
 # Publishing lozhkin.cc
 
-The GitHub repository `aslozhkin-86/lozhkin.cc` is the only project repository. Edit files under `source/`. The `public/` folder is generated and must not be edited by hand.
+**Publish only when the owner explicitly asks.** The rest of the time, work locally.
 
-Work locally by default. Push to GitHub and publish only when the user explicitly requests it. Update this guide in the same task whenever the publishing workflow or hosting architecture changes.
+## How the site is hosted
 
-The local agent workflow is defined in `AGENTS.md` and `.codex/agents/`: Dev implements production site changes, checks changed motion against `docs/MOTION_RULES.md`, and verifies changed public content against current Notion and local source-of-truth material. Tim maintains the Playground and checks the real site afterward. Resolve material review findings before describing the local work as complete. These agent roles do not change the explicit approval required to publish.
+- One repository: GitHub `aslozhkin-86/lozhkin.cc`, branch `main`.
+- The site is static: no database, no password, no staging domain. Pushing `main` updates [lozhkin.cc](https://lozhkin.cc/).
+- `public/` is generated from `source/` by `scripts/sync-static.mjs`. Never edit it by hand. The script writes every page both as `route.html` and as `route/index.html`, so direct project URLs work on the static host.
+- The old `card-portfolio` and `portfolio-site` folders are not part of this workflow.
 
-Dev's project-local Figma design-system-rules skill is in `.agents/skills/figma-create-design-system-rules/`. It is for creating or updating agent rules; routine site edits continue to follow the existing tokens, CSS Modules, shared components, and local asset paths. The skill adds no build or publishing step.
+## Steps
 
-1. Make the change in `source/`. Use the local dev server when the change affects layout or behavior.
-2. Run `./scripts/publish.sh "Describe the site change"` from the repository root. For source changes, it builds the site and refreshes `public/`. It checks and commits the source, published files, and project documentation together, then pushes `main`. Documentation-only changes skip the build.
-3. Check `https://lozhkin.cc/` after the hosting service updates. The checkout and GitHub match immediately after the push.
+1. Finish and check the change locally (see [AGENTS.md](../AGENTS.md)).
+2. From the repository root, run:
+   ```sh
+   ./scripts/publish.sh "Describe the site change"
+   ```
+   It must run on `main`. It builds `source/`, regenerates `public/`, commits the source, `public/` and the docs together, and pushes `main`. If nothing in `source/` changed (docs only), it skips the build. To rebuild `public/` anyway, add `--force`.
+3. When hosting has updated, open https://lozhkin.cc/ and check the changed pages. If you changed `robots.txt` or `sitemap.xml`, check the served versions too, because the host can add its own robots content.
 
-Run `cd source && pnpm test` when a change warrants the rendered-page checks. The publish command uses the build and static-output checks, so routine copy and spacing edits do not need an extra test pass.
+Run `cd source && pnpm test` first when a change affects rendering or routes. For small copy and spacing edits, the build checks inside `publish.sh` are enough.
 
-The site is static. It has no database, preview password, or separate test-domain deployment. The former `card-portfolio` and `portfolio-site` folders are not part of this workflow.
+## Guards: publishing stops when…
 
-The static-output check verifies the current homepage and expected project routes, including the Birmarket transformation article. The sync script copies every prerendered page to its `.html` path and a matching directory `index.html`, so direct project URLs resolve on the static host. Keep those checks aligned with the published site. Unpublished case drafts must stay outside this public repository.
+- the branch is not `main`;
+- a Playground route is named `page.tsx` instead of `page.dev.tsx` (`publish.sh`);
+- any Playground file reaches the build (`sync-static.mjs`), or a Playground URL answers in production (`pnpm test`);
+- the unpublished Marketplace Vision 2027 route is back in `source/app/projects/birmarket/vision-2027/`;
+- an expected page is missing from the build, or the HTML contains a local file path (`sync-static.mjs`).
 
-The m10 overview uses the owner-supplied artwork `source/public/projects/m10/hero-project.jpg`, the shared client-side `DotParallax` layer, and `source/components/M10CaseMotion/` for hero and content motion. `ProjectHero` is shared by the project overviews and editorial case article, while `ProjectStoryCard` is shared by their related cases and the homepage Other Projects section. The shared color and type system lives in `source/styles/tokens.css`; both page types and the local playground use it. Keep active artwork in `source/public/` so the static build includes it; remove unused variants there before publishing.
+Publishing the Playground would need the owner's explicit approval and changes to these guards.
 
-The Birmarket transformation article at `/projects/birmarket/breaking-the-inertia` is approved for publication and included in the static output. Marketplace Vision 2027 remains unpublished; the publish script stops if its standalone route is restored to `source/`.
+## Keep in sync
 
-The local `/playground` Foundations route and `/playground/components` catalog are unpublished. Their source is archived at `/Users/alex/Documents/Lozhkin PDP/site-unpublished/playground/` and can be restored to `source/app/playground/` for local work. The publish script stops while that route exists in the source tree. Move it back to the archive before publishing, or obtain explicit owner approval to publish it and update the guard.
+- `sync-static.mjs` and `source/tests/` list the expected public routes. When you add or remove a public route, update them and `source/public/sitemap.xml`.
+- Unpublished drafts stay outside this repository, in `../site-unpublished/`.
+- Keep only active artwork in `source/public/`, and remove unused variants before publishing.
+- If the publishing workflow or hosting changes, update this guide in the same task.

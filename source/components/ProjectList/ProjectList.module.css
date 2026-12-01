@@ -53,20 +53,6 @@
   letter-spacing: var(--type-body-letter-spacing);
 }
 
-.projectLink {
-  margin-top: 32px;
-  color: var(--color-accent);
-  font-family: var(--font-family-sans);
-  font-size: var(--type-body-size);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-line-height);
-  letter-spacing: var(--type-body-letter-spacing);
-  text-decoration: none;
-}
-
-.projectLink:hover { filter: brightness(1.4); }
-.projectLink:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-
 .projectMedia {
   display: block;
   width: 100%;
@@ -87,6 +73,55 @@
 }
 
 .m10MediaGrid > .projectMedia { margin-top: 0; aspect-ratio: 1152 / 1224; }
+
+/* m10 cards: positions follow Figma node 1421:47859 (576 × 612 cards) as % of the card. */
+.m10Card { position: relative; }
+.m10Blue { background: #75bcff; }
+.m10Store { background: #ff962d; }
+.m10Flows { background: #f9f4ef; }
+.m10Green { background: #00dabe; }
+.m10Caption { position: absolute; z-index: 1; inset: 32px 32px auto; color: var(--color-text-inverse); font-family: var(--font-family-sans); font-size: var(--type-body-size); font-weight: 500; line-height: var(--type-body-line-height); letter-spacing: var(--type-body-letter-spacing); }
+.m10CaptionTitle, .m10CaptionText { margin: 0; font: inherit; }
+.m10CaptionText, .m10StoreText { color: rgb(22 22 22 / 45%); }
+.m10StoreAward { position: absolute; top: 10.46%; left: 50%; width: 36.3%; height: auto; transform: translateX(-50%); }
+.m10StoreText { position: absolute; top: 26.47%; right: 24px; left: 24px; margin: 0; font-family: var(--font-family-sans); font-size: var(--type-body-size); font-weight: 500; line-height: var(--type-body-line-height); letter-spacing: var(--type-body-letter-spacing); text-align: center; }
+.m10Mascot { position: absolute; top: 51.47%; left: 23.78%; width: 53.3%; height: auto; }
+.m10Transfers, .m10Reminders { position: absolute; left: 18.75%; width: 62.5%; height: auto; }
+.m10Transfers { top: 28.76%; }
+.m10Reminders { top: 29.4%; }
+/* Art layers are placed in % of the desktop 576 × 612 card; .m10Art keeps that box on every screen. */
+.m10Art { position: absolute; inset: 0; }
+.m10Animations { position: absolute; top: 15.52%; left: 9.9%; display: grid; width: 79.86%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8.7%; }
+.m10Animation { display: block; width: 100%; aspect-ratio: 1; pointer-events: none; }
+/* The card photo is taller than the card and sits on its bottom edge, so phones can grow the card upward. */
+.m10Photo { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 1536 / 1938; }
+/* Card rectangle inside digital-card.webp (1536 × 1938): x 463–1078, y 1043–1432. */
+.m10CardFace { position: absolute; top: 53.82%; left: 30.14%; width: 40.04%; height: 20.07%; pointer-events: none; }
+
+/* Campaign card (Figma 1435:61683). The stage is laid out at the zoomed-in size: 1930 × 1692.5
+   design px placed at (−677, −105) of the 576 × 612 card. Zoomed out it fits 512 × 449 at (32, 124),
+   a scale of 512 / 1930. Banner slots are in the 512 × 449 grid. */
+.m10Campaign { background: #c4a8f0; transition: background-color 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+.m10CampaignStage { position: absolute; top: -17.157%; left: -117.535%; width: 335.069%; height: 276.552%; transform-origin: 0 0; transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+.m10CampaignBanner { position: absolute; top: 0; width: 30.07%; height: 67.26%; }
+.m10CampaignClimber { left: 0; }
+.m10CampaignLoan { left: 34.968%; }
+.m10CampaignClick { left: 69.934%; }
+.m10CampaignVat { top: 72.606%; left: 0; width: 100%; height: 27.394%; }
+.m10CampaignToggle { position: absolute; z-index: 2; inset: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: default; }
+.m10CampaignToggle:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.m10Campaign[data-open] { background: #f9f4ef; }
+.m10Campaign[data-open] .m10CampaignStage { transform: translate(36.736%, 13.53%) scale(0.26528); }
+@media (hover: hover) {
+  .m10Campaign:hover { background: #f9f4ef; }
+  .m10Campaign:hover .m10CampaignStage { transform: translate(36.736%, 13.53%) scale(0.26528); }
+}
+@media (hover: none) {
+  .m10CampaignToggle { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m10Campaign, .m10CampaignStage { transition: none; }
+}
 
 .projectVideo {
   display: block;
@@ -136,6 +171,16 @@
   .projectMedia { aspect-ratio: 4 / 3; }
   .m10MediaGrid { grid-template-columns: minmax(0, 1fr); }
   .m10MediaGrid > .projectMedia { aspect-ratio: 1152 / 1224; }
+  .m10Caption { inset: 24px 24px auto; }
+  /* Captions wrap on phones: put them above the art instead of over it, and let the card grow. */
+  .m10MediaGrid > .m10Campaign, .m10MediaGrid > .m10Flows { display: flex; flex-direction: column; aspect-ratio: auto; }
+  .m10Campaign .m10Caption, .m10Flows .m10Caption { position: relative; inset: auto; padding: 24px 24px 0; }
+  .m10Campaign .m10Art, .m10Flows .m10Art { position: relative; inset: auto; flex: none; aspect-ratio: 576 / 612; margin-top: 8px; overflow: hidden; }
+  .m10MediaGrid > .m10Green { aspect-ratio: 1536 / 1938; }
+  /* Long captions wrap on phones, so the screens follow the caption instead of a fixed offset. */
+  .m10Blue { display: flex; flex-direction: column; align-items: center; padding: 24px 24px 0; }
+  .m10Blue .m10Caption { position: static; width: 100%; }
+  .m10Transfers, .m10Reminders { position: static; flex: none; width: min(360px, 74%); margin-top: max(32px, 10%); }
   .journey { height: 84px; border-radius: 28px; }
   .journeyItems { font-size: 24px; line-height: 32px; gap: 18px; padding-inline: 9px; }
   .journeyStep { gap: 18px; }
