@@ -148,6 +148,21 @@ test("exposes the header contact links", async () => {
   assert.match(html, /mailto:a\.s\.lozhkin@gmail\.com/);
 });
 
+test("the contact page is a popup-style sheet with linked labels and copyable handles", async () => {
+  const html = await (await render("/contact")).text();
+  assert.match(html, /data-page-sheet/);
+  assert.match(html, /Contacts/);
+  assert.match(html, /href="\/"[^>]*>Close/);
+  assert.match(html, /<h1[^>]*>Contact<\/h1>/);
+  assert.match(html, /href="mailto:a\.s\.lozhkin@gmail\.com"[^>]*>E-mail<\/a>/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/alexanderlozhkin\/"[^>]*>Linkedin<\/a>/);
+  assert.match(html, /href="https:\/\/t\.me\/Leshey"[^>]*>Telegram<\/a>/);
+  assert.match(html, /a\.s\.lozhkin@gmail\.com<\/span>/);
+  assert.match(html, /alexanderlozhkin<\/span>/);
+  assert.match(html, /leshey<\/span>/);
+  assert.doesNotMatch(html, /aria-label="Portfolio pages"|Interested in working together/);
+});
+
 test("serves the extensionless Vite client needed for local interactions", async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
@@ -201,7 +216,7 @@ test("the Birmarket article remains available from the homepage", async () => {
   const html = await article.text();
   assert.match(html, /href="\/#birmarket-audit"/);
   assert.match(html, /<h1[^>]*>Birmarket: from audit to action<\/h1>/);
-  assert.match(html, /data-case-sheet/);
+  assert.match(html, /data-page-sheet/);
   assert.match(html, /We audited the main shopping journeys to see where people got stuck/);
   assert.doesNotMatch(html, /Birmarket had strong traffic/);
   assert.doesNotMatch(html, /7 percentage points|500 responses|Image placeholder/);
@@ -275,7 +290,7 @@ test("the homepage navigation links to four readable pages", async () => {
   assert.doesNotMatch(home, /<dialog[^>]+id="site-menu"/);
   assert.match(home, /href="\/work"[^>]*>For agents<\/a>/);
   assert.match(home, /href="\/contact"[^>]*>Contact<\/a>/);
-  for (const pathname of ["/work", "/about", "/speaking", "/contact"]) {
+  for (const pathname of ["/work", "/about", "/speaking"]) {
     const response = await render(pathname);
     assert.equal(response.status, 200, `${pathname} should render`);
     const html = await response.text();

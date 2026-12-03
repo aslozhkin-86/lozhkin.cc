@@ -1,0 +1,36 @@
+/* The whole page is the sheet; app/pageTransition.ts names it (`data-page-sheet`) and animates it. */
+.sheet {
+  --dot-color: var(--v4-color-dot);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: var(--v4-color-black);
+  color: var(--v4-color-white);
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/*
+ * Like the Popup, the content appears once the page has arrived: after the 760 ms rise when the page
+ * opened with the transition, at once on a direct visit. It is visible without JavaScript.
+ */
+.content {
+  position: relative;
+  z-index: 1;
+  animation: contentIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:global(html[data-page-transition]) .content { animation-delay: 760ms; }
+
+@keyframes contentIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content { animation: none; }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { pageTransitionScript, pageTransitionStyles } from "./pageTransition";
 
 const shareTitle = "Lozhkin Alexander — Product Design Lead";
 const shareDescription = "Product Design Lead with 15+ years of experience across fintech, e-commerce, and data-heavy products";
@@ -29,9 +30,6 @@ export const metadata: Metadata = {
   },
 };
 
-/* Marks a page that opened with a view transition, so its content can wait until the page has arrived (CaseSheet). */
-const pageTransitionScript = `addEventListener("pagereveal",function(e){document.documentElement.toggleAttribute("data-page-transition",!!e.viewTransition)})`;
-
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -49,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <style dangerouslySetInnerHTML={{ __html: pageTransitionStyles }} />
         <script dangerouslySetInnerHTML={{ __html: pageTransitionScript }} />
       </head>
       <body className="antialiased">
