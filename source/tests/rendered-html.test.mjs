@@ -44,10 +44,14 @@ test("server-renders the portfolio homepage", async () => {
   assert.ok(portrait && portrait.index < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="yandex-market"') < html.indexOf('id="superpowers-title"'));
   assert.ok(html.indexOf('id="superpowers-title"') < html.indexOf('id="company-history-title"'));
-  assert.ok(html.indexOf('aria-label="Featured projects"') < html.indexOf('id="birmarket-2027"'));
+  assert.ok(html.indexOf('aria-label="Featured projects"') < html.indexOf('id="birmarket-audit-title"'));
+  assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="birmarket-2027"') < html.indexOf('id="birmarket-feature-title"'));
-  assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="birmarket-audit-title"'));
-  assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="m10"'));
+  assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="m10"'));
+  for (const index of [1, 2, 3, 4, 5, 6, 7]) assert.match(html, new RegExp(`homepage/previews/preview-${index}\\.jpg`));
+  const yandex = html.match(/<article[^>]*id="yandex-market"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(yandex);
+  assert.doesNotMatch(yandex, /App Store|Google Play/);
   assert.ok(html.indexOf('id="birmarket-2027"') < html.indexOf('id="m10"'));
   assert.ok(html.indexOf('id="m10"') < html.indexOf('id="yandex-market"'));
   assert.doesNotMatch(html, /Scope &amp; Scale/);
@@ -90,8 +94,8 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /role="img"[^>]*aria-label="Alexander Lozhkin"/);
   assert.doesNotMatch(html, /id="approach"/);
   assert.ok(html.indexOf('id="birmarket"') < html.indexOf('id="m10"'));
-  assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="birmarket-audit-title"'));
-  assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="m10"'));
+  assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-feature-title"'));
+  assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="m10"'));
   assert.ok(html.indexOf('id="m10"') < html.indexOf('id="company-history-title"'));
 });
 

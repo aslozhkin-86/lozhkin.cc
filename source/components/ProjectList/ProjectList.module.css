@@ -108,7 +108,7 @@
   object-fit: cover;
 }
 
-.yandexContent { width: 100%; margin-top: 40px; }
+.yandexContent { width: 100%; }
 .yandexTeaser { width: 100%; aspect-ratio: 1160 / 740; overflow: hidden; border-radius: var(--v4-radius-media); corner-shape: var(--corner-shape); background: #e6f0f7; }
 .journey { position: relative; height: 120px; margin-top: 8px; overflow: hidden; border-radius: var(--v4-radius-media); corner-shape: var(--corner-shape); color: var(--color-text-inverse); background: #fce000; }
 .journeyTrack { display: flex; width: max-content; height: 100%; align-items: center; animation: journey-scroll 22s linear infinite; }
@@ -136,7 +136,6 @@
 
 @media (max-width: 1079px) {
   .project { padding-bottom: 48px; }
-  .yandexContent { margin-top: 24px; }
   .projectMedia { aspect-ratio: 4 / 3; }
   .m10MediaGrid { grid-template-columns: minmax(0, 1fr); }
   .m10MediaGrid > .projectMedia { aspect-ratio: 1152 / 1224; }

@@ -73,7 +73,7 @@ export const specimens = [
     id: "home-hero",
     group: "Homepage",
     name: "Homepage hero",
-    description: "The v4 hero: the gaze portrait in a rounded square (follow the pointer; on a phone, open the full view to enable motion), the heading, experience line and eight empty project preview slots.",
+    description: "The v4 hero: the gaze portrait in a rounded square (follow the pointer; on a phone, open the full view to enable motion), the heading, experience line and the row of project preview cards (hover for the title, click to scroll to the project).",
     source: "components/HomeHero/HomeHero.tsx + components/WhiteboardHeader/GazePortrait.tsx",
   },
   {
@@ -94,7 +94,7 @@ export const specimens = [
     id: "featured",
     group: "Homepage",
     name: "Featured projects",
-    description: "Five projects with v4 case headers (title, description columns, the audit text link), store proof, Birmarket product cloud, 32 px media panels, purchase-journey marquee, and replayable delivery animation.",
+    description: "Five projects, Birmarket audit first, with v4 case headers (title, description columns, the audit text link), Birmarket product cloud, 32 px media panels, purchase-journey marquee, and replayable delivery animation.",
     source: "components/ProjectList/ProjectList.tsx",
   },
   {

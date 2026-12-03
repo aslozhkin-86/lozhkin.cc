@@ -1,6 +1,6 @@
 .hero {
   width: 100%;
-  padding-bottom: 80px;
+  padding-bottom: 74px; /* 80 px under the cards, minus the row's focus-ring room */
   color: var(--v4-color-white);
 }
 
@@ -10,7 +10,7 @@
   flex-direction: column;
   align-items: flex-start;
   margin-inline: auto;
-  padding-block: 120px;
+  padding-block: 120px 114px; /* the card row adds 6 px of focus-ring room */
   animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -61,6 +61,10 @@
 .previews {
   display: flex;
   gap: 20px;
+  margin: 0;
+  /* Room for the card focus ring inside the scroll area. */
+  padding-block: 6px;
+  list-style: none;
   padding-inline: max(20px, (100% - var(--v4-grid-content)) / 2 - 40px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -75,8 +79,8 @@
 }
 
 @media (max-width: 1079px) {
-  .hero { padding-bottom: 48px; }
-  .profile { padding-block: 90px; }
+  .hero { padding-bottom: 42px; }
+  .profile { padding-block: 90px 84px; }
   .portrait [role="img"] { width: 88px; height: 88px; }
   .title { margin-top: 20px; }
   .experience { flex-direction: column; margin-top: 16px; }

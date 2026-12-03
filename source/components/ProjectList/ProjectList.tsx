@@ -9,7 +9,6 @@ import { ProjectPreviewVideo } from "./ProjectPreviewVideo";
 import { BirmarketVision } from "../BirmarketVision/BirmarketVision";
 import { BirmarketFeature } from "../BirmarketFeature/BirmarketFeature";
 import { BirmarketAudit } from "../BirmarketAudit/BirmarketAudit";
-import { StoreProof } from "../StoreProof/StoreProof";
 import { YandexDeliveryVideo } from "./YandexDeliveryVideo";
 import { YandexJourney } from "./YandexJourney";
 import styles from "./ProjectList.module.css";
@@ -18,9 +17,9 @@ export function ProjectList() {
   return (
     <section className={styles.section} aria-label="Featured projects">
       <div className={styles.projects}>
+        <BirmarketAudit />
         <BirmarketVision />
         <BirmarketFeature />
-        <BirmarketAudit />
         <div className={styles.projectItems}>
           <div className={styles.content}>
             <article className={styles.project} id="m10" aria-labelledby="m10-title">
@@ -76,13 +75,6 @@ export function ProjectList() {
                 title="Yandex Market"
                 titleId="yandex-market-title"
                 columns={["I led the end-to-end purchase experience, from cart and checkout through delivery, tracking and returns. I created shared patterns that helped more than 10 product teams keep the journey consistent."]}
-              />
-              <StoreProof
-                ariaLabel="Yandex Market store recognition and ratings"
-                variant="homepage"
-                awardSrc="/projects/m10/app-store-award.svg"
-                awardWidth={131}
-                ratings={[{ value: "4.9", store: "App Store" }, { value: "4.4", store: "Google Play" }]}
               />
               <div className={styles.yandexContent}>
                 <div className={styles.yandexTeaser}>

@@ -75,6 +75,7 @@
   --v4-color-graphite: #27272b;
   --v4-color-placeholder: #9d9d9d;
   --v4-color-scrim: rgb(0 0 0 / 50%);
+  --v4-color-dot: #717171;
 
   /* Type: Heading (Заголовок / mobile title) */
   --v4-font-display: "Bricolage Grotesque", "Inter", Arial, sans-serif;

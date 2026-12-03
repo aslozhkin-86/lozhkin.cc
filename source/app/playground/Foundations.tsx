@@ -20,6 +20,7 @@ const colorGroups: { title: string; description: string; colors: ColorStyle[] }[
       { name: "v4 graphite", token: "--v4-color-graphite" },
       { name: "v4 placeholder", token: "--v4-color-placeholder" },
       { name: "v4 card scrim", token: "--v4-color-scrim" },
+      { name: "v4 background dots", token: "--v4-color-dot" },
     ],
   },
   {

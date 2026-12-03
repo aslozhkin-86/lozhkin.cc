@@ -1,4 +1,6 @@
 .home {
+  /* v4: homepage background dots. Other pages keep the shared --color-dot. */
+  --dot-color: var(--v4-color-dot);
   position: relative;
   isolation: isolate;
   min-height: 100svh;

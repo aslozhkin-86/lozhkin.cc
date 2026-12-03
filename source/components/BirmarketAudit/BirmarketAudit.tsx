@@ -5,7 +5,7 @@ import styles from "./BirmarketAudit.module.css";
 
 export function BirmarketAudit() {
   return (
-    <section className={styles.section} aria-labelledby="birmarket-audit-title">
+    <section className={styles.section} id="birmarket-audit" aria-labelledby="birmarket-audit-title">
       <CaseHeader
         title="Birmarket: from audit to action"
         titleId="birmarket-audit-title"
