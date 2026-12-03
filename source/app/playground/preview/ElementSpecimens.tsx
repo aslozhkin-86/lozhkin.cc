@@ -17,7 +17,7 @@ export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" |
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / TAG</span><span className={styles.tagRow}><Tag>Marketplace</Tag><Tag>B2C</Tag></span><code>Tag</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / BUTTON</span><ProjectAction href="/projects/birmarket/breaking-the-inertia">Read the case</ProjectAction><code>ProjectAction / action</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · EMPTY</span><ProjectPreviewCard /><code>ProjectPreviewCard (no props)</code></section>
-        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · ONE TAG, ALL ON HOVER</span><ProjectPreviewCard href="/#birmarket-2027" title="Rethinking Birmarket for 2027" tags={["Marketplace", "B2C", "B2B", "Logistic"]}
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · FIRST TAG ROW, REST ON HOVER</span><ProjectPreviewCard href="/#birmarket-2027" title="Rethinking Birmarket for 2027" tags={["Marketplace", "B2C", "B2B", "Logistic"]}
           image={{ src: "/homepage/birmarket/vision-2027/hero-poster.jpg", alt: "Birmarket 2027 mobile concept", width: 1280, height: 720 }} /><code>ProjectPreviewCard image · title · tags · href</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / POPUP</span><PopupSpecimen /><code>Popup (open · onClose · title)</code></section>
       </div>

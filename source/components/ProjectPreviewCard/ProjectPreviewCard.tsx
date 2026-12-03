@@ -12,7 +12,7 @@ export type ProjectPreviewCardProps = {
   image?: { src: string; alt: string; width: number; height: number };
   /** Shown over the blurred image on hover (Figma state=Hover). */
   title?: string;
-  /** With a title, only the first tag shows until hover; the rest appear with the title. */
+  /** With a title, only the first row of tags shows until hover; tags on later rows appear with the title. */
   tags?: readonly string[];
   /** Project anchor or page. Without it the card is not interactive. */
   href?: string;
@@ -66,19 +66,39 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
     if (href?.startsWith("#") && scrollToAnchor(href)) event.preventDefault();
   };
 
-  /* In the default state the block sits lower, so the first tag rests at the bottom; on hover it rises into place. */
+  /*
+   * At rest the card shows the tags that fit on the first row; tags that wrap onto later rows are marked
+   * as extra and appear with the title. The block sits lower so the first row rests at the bottom.
+   */
   useLayoutEffect(() => {
     const content = contentRef.current;
     const firstTag = firstTagRef.current;
     if (!title || !content || !firstTag) return;
     const measure = () => {
+      const rowTop = firstTag.offsetTop;
+      let extraIndex = 0;
+      for (const tag of Array.from(firstTag.parentElement?.children ?? []) as HTMLElement[]) {
+        if (tag.offsetTop > rowTop + 1) {
+          extraIndex += 1;
+          tag.dataset.extra = "";
+          tag.style.setProperty("--tag-index", String(extraIndex));
+        } else {
+          delete tag.dataset.extra;
+          tag.style.removeProperty("--tag-index");
+        }
+      }
       const shift = content.offsetHeight - (firstTag.offsetTop + firstTag.offsetHeight);
       content.style.setProperty("--rest-shift", `${shift}px`);
     };
     measure();
+    // Transitions start only after the first measurement, so later-row tags do not fade out on load.
+    const ready = requestAnimationFrame(() => content.setAttribute("data-ready", ""));
     const observer = new ResizeObserver(measure);
     observer.observe(content);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(ready);
+      observer.disconnect();
+    };
   }, [title, tags]);
 
   const content = (
@@ -98,12 +118,7 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
           {tags.length > 0 ? (
             <span className={styles.tags}>
               {tags.map((tag, index) => (
-                <span
-                  key={tag}
-                  ref={index === 0 ? firstTagRef : undefined}
-                  className={index === 0 ? undefined : styles.extraTag}
-                  style={index === 0 ? undefined : ({ "--tag-index": index } as CSSProperties)}
-                >
+                <span key={tag} ref={index === 0 ? firstTagRef : undefined}>
                   <Tag>{tag}</Tag>
                 </span>
               ))}

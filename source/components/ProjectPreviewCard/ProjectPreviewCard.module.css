@@ -101,21 +101,24 @@
 
 .tags > span { display: flex; }
 
-/* Default state of a card with a title: one tag at the bottom, everything else hidden. */
+/* Default state of a card with a title: the first row of tags at the bottom, the title and later rows hidden. */
 .card[data-has-title] .content {
   transform: translateY(var(--rest-shift, 0px));
   transition: transform var(--out);
 }
 
 .card[data-has-title] .title,
-.card[data-has-title] .extraTag {
+.card[data-has-title] .tags > [data-extra] {
   opacity: 0;
   filter: blur(6px);
   transform: translateY(12px);
   transition: opacity var(--out), filter var(--out), transform var(--out);
 }
 
-.card[data-has-title] .extraTag { transform: translateY(8px); }
+.card[data-has-title] .tags > [data-extra] { transform: translateY(8px); }
+
+.card[data-has-title] .content:not([data-ready]),
+.card[data-has-title] .content:not([data-ready]) :is(.title, .tags > [data-extra]) { transition: none; }
 
 /* Hover, keyboard focus, or the first tap on a touch screen: blur in, the block rises, the title and then each extra tag come out of a light blur. */
 .card[data-has-title]:is(:focus-visible, [data-active]) :is(.blur, .shade) {
@@ -128,7 +131,7 @@
   transition: transform var(--in);
 }
 
-.card[data-has-title]:is(:focus-visible, [data-active]) :is(.title, .extraTag) {
+.card[data-has-title]:is(:focus-visible, [data-active]) :is(.title, .tags > [data-extra]) {
   opacity: 1;
   filter: none;
   transform: none;
@@ -136,7 +139,7 @@
   transition-delay: calc(60ms * var(--stagger));
 }
 
-.card[data-has-title]:is(:focus-visible, [data-active]) .extraTag { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
+.card[data-has-title]:is(:focus-visible, [data-active]) .tags > [data-extra] { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
 
 @media (hover: hover) and (pointer: fine) {
   .card[data-has-title]:hover :is(.blur, .shade) {
@@ -149,7 +152,7 @@
     transition: transform var(--in);
   }
 
-  .card[data-has-title]:hover :is(.title, .extraTag) {
+  .card[data-has-title]:hover :is(.title, .tags > [data-extra]) {
     opacity: 1;
     filter: none;
     transform: none;
@@ -157,7 +160,7 @@
     transition-delay: calc(60ms * var(--stagger));
   }
 
-  .card[data-has-title]:hover .extraTag { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
+  .card[data-has-title]:hover .tags > [data-extra] { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
 }
 
 .card:focus-visible {
@@ -181,7 +184,7 @@
     --stagger: 0;
   }
 
-  .card[data-has-title] :is(.title, .extraTag) {
+  .card[data-has-title] :is(.title, .tags > [data-extra]) {
     filter: none;
     transform: none;
   }
