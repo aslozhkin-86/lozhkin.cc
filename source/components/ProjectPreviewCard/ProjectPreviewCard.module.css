@@ -9,6 +9,7 @@
   background: var(--v4-color-placeholder);
   color: var(--v4-color-white);
   text-decoration: none;
+  isolation: isolate;
 }
 
 .image {
@@ -21,22 +22,45 @@
   pointer-events: none;
 }
 
-/* Hover state: the image blurs behind a dark scrim and the title appears above the tags. */
+/* Hover scrim (Figma 1:345): a progressive blur that ramps toward the bottom, under a darkening gradient. */
 .scrim {
   position: absolute;
   inset: 0;
-  background: var(--v4-color-scrim);
+  background: linear-gradient(to bottom, transparent 0%, var(--v4-color-scrim) 55%, var(--v4-color-scrim) 100%);
   opacity: 0;
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
+  pointer-events: none;
   transition: opacity 240ms ease;
 }
 
-.title {
+.scrim > span {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.scrim > span:nth-child(1) { --blur: 1px; --from: 0%; --to: 15%; }
+.scrim > span:nth-child(2) { --blur: 2px; --from: 10%; --to: 25%; }
+.scrim > span:nth-child(3) { --blur: 4px; --from: 20%; --to: 35%; }
+.scrim > span:nth-child(4) { --blur: 8px; --from: 30%; --to: 45%; }
+.scrim > span:nth-child(5) { --blur: 14px; --from: 40%; --to: 58%; }
+.scrim > span:nth-child(6) { --blur: 22px; --from: 52%; --to: 70%; }
+.scrim > span:nth-child(7) { --blur: 30px; --from: 64%; --to: 82%; }
+
+/* Title above the tags, both anchored to the bottom (Figma: 16 px insets, 16 px between them). */
+.content {
   position: absolute;
   right: 16px;
-  bottom: 64px;
+  bottom: 16px;
   left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
   font-family: var(--v4-font-text);
   font-size: var(--v4-type-body-size);
   font-weight: var(--v4-type-text-weight);
@@ -48,28 +72,44 @@
 }
 
 .tags {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.card:focus-visible { outline: 2px solid var(--v4-color-lime); outline-offset: 4px; }
+.card:focus-visible {
+  outline: 2px solid var(--v4-color-lime);
+  outline-offset: 4px;
+}
 
 .card[data-has-title]:focus-visible .scrim,
-.card[data-has-title]:focus-visible .title { opacity: 1; transform: none; }
+.card[data-has-title]:focus-visible .title {
+  opacity: 1;
+  transform: none;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .card[data-has-title]:hover .scrim,
-  .card[data-has-title]:hover .title { opacity: 1; transform: none; }
+  .card[data-has-title]:hover .title {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 1079px) {
-  .card { width: 200px; height: 267px; }
+  .card {
+    width: 200px;
+    height: 267px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrim, .title { transition: none; }
-  .title { transform: none; }
+  .scrim,
+  .title {
+    transition: none;
+  }
+
+  .title {
+    transform: none;
+  }
 }

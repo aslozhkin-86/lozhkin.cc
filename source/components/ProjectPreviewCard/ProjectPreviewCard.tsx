@@ -13,6 +13,9 @@ export type ProjectPreviewCardProps = {
   href?: string;
 };
 
+/* Progressive blur: seven stacked layers, each blurring a band of the card a little more toward the bottom. */
+const blurLayers = [1, 2, 3, 4, 5, 6, 7];
+
 /** Figma "Portfolio v4" card preview (node 1:363): Default and Hover states. */
 export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPreviewCardProps) {
   const content = (
@@ -21,14 +24,18 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
         <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 200px, 300px" />
       ) : null}
       {title ? (
-        <>
-          <span className={styles.scrim} aria-hidden="true" />
-          <span className={styles.title}>{title}</span>
-        </>
+        <span className={styles.scrim} aria-hidden="true">
+          {blurLayers.map((layer) => <span key={layer} />)}
+        </span>
       ) : null}
-      {tags.length > 0 ? (
-        <span className={styles.tags}>
-          {tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+      {title || tags.length > 0 ? (
+        <span className={styles.content}>
+          {title ? <span className={styles.title}>{title}</span> : null}
+          {tags.length > 0 ? (
+            <span className={styles.tags}>
+              {tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+            </span>
+          ) : null}
         </span>
       ) : null}
     </>
