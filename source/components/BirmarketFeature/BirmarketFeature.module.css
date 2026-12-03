@@ -20,44 +20,6 @@
 .oldLogoTrigger:hover { filter: brightness(1.4); }
 .oldLogoTrigger:focus-visible { outline: 2px solid var(--v4-color-lime); outline-offset: 3px; }
 
-.oldLogoDialog {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 72px 24px 24px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  border: 0;
-  background: var(--color-background);
-  color: var(--color-text-primary);
-}
-
-.oldLogoDialog::backdrop { background: var(--color-background); }
-
-.oldLogoClose {
-  position: fixed;
-  z-index: 1;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  width: 40px;
-  height: 40px;
-  padding: 4px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-background);
-  cursor: pointer;
-}
-
-.oldLogoClose img { display: block; filter: invert(1); transition: opacity 160ms ease; }
-.oldLogoClose:hover img { opacity: 0.55; }
-.oldLogoClose:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 3px; }
-
 .oldLogoGrid {
   display: grid;
   width: min(1357px, 100%);
@@ -244,8 +206,4 @@
 @media (max-width: 700px) {
   .oldLogoGrid { grid-template-columns: minmax(0, 1fr); }
   .oldLogoRight { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .oldLogoClose img { transition: none; }
 }

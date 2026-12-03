@@ -1,0 +1,95 @@
+/* The dialog only holds the sliding page; the site stays visible behind it until the page covers it. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--v4-color-white);
+}
+
+.dialog::backdrop { background: transparent; }
+
+.sheet {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background: var(--v4-color-black);
+  will-change: transform;
+}
+
+/* Figma 6:84: graphite bar, 56 px, white 10% rule, Navigation type. */
+.bar {
+  display: flex;
+  flex: none;
+  height: var(--v4-nav-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--v4-color-white-10);
+  background: var(--v4-color-graphite);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-nav-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-nav-line-height);
+  letter-spacing: var(--v4-type-nav-letter-spacing);
+  white-space: nowrap;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.close:hover { opacity: 0.6; }
+.close:focus-visible { outline: 2px solid var(--v4-color-white); outline-offset: 4px; }
+
+/* Content waits for the page to arrive, then fades up; it disappears at once when closing starts. */
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 40px var(--v4-grid-margin) 60px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.sheet[data-revealed] .body {
+  opacity: 1;
+  transform: none;
+  transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1079px) {
+  .title { display: none; }
+  .body { padding-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .sheet[data-revealed] .body {
+    transform: none;
+    transition: none;
+  }
+
+  .close { transition: none; }
+}
