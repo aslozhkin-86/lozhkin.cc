@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
+import { DotParallax } from "../../app/DotParallax";
 import { CaseArticleReveal } from "../CaseStudyPage/CaseArticleReveal";
 import { PageCopyright } from "../PageCopyright/PageCopyright";
 import { PopupBar } from "../Popup";
@@ -26,6 +27,7 @@ export type CaseSheetProps = {
 export function CaseSheet({ barTitle, title, closeHref, readingTime, artwork, children }: CaseSheetProps) {
   return (
     <div className={styles.sheet} data-case-sheet="">
+      <DotParallax />
       <PopupBar className={styles.bar} title={barTitle} href={closeHref} />
       <main className={styles.content}>
         <header className={styles.hero} style={{ "--artwork-ratio": artwork.height / artwork.width } as CSSProperties}>
@@ -33,7 +35,7 @@ export function CaseSheet({ barTitle, title, closeHref, readingTime, artwork, ch
           <h1 className={styles.title}>{title}</h1>
           {readingTime ? (
             <p className={styles.meta}>
-              <Image src="/projects/shared/reading-time-watch.svg" alt="" width={20} height={20} />
+              <Image src="/projects/shared/reading-time-watch.svg" alt="" width={24} height={24} />
               {readingTime}
             </p>
           ) : null}
