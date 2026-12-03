@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: center;
   padding: 16px 36px;
-  border-radius: var(--v4-radius-button);
+  border-radius: calc(var(--v4-radius-button) * var(--v4-corner-scale));
+  corner-shape: var(--v4-corner-shape);
   background: var(--v4-color-lime);
   color: var(--v4-color-black);
   font-family: var(--v4-font-text);

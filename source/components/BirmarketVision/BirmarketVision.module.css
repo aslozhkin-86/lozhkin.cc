@@ -2,7 +2,7 @@
 .content { width: min(1160px, 100%); margin-inline: auto; }
 .grid { width: 100%; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px; margin-top: 8px; }
-.placeholder { position: relative; min-width: 0; overflow: hidden; border-radius: var(--v4-radius-media); corner-shape: var(--corner-shape); background: var(--color-panel); text-align: center; }
+.placeholder { position: relative; min-width: 0; overflow: hidden; border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale)); corner-shape: var(--v4-corner-shape); background: var(--color-panel); text-align: center; }
 .hero { aspect-ratio: 1160 / 652; }
 .tall { aspect-ratio: 576 / 824; padding: 48px 24px; }
 .purchase { aspect-ratio: 577 / 950; padding: 48px 24px; }

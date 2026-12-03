@@ -10,7 +10,7 @@ export const specimens = [
     id: "v4-elements",
     group: "Elements",
     name: "Portfolio v4 elements",
-    description: "The Figma v4 tag, project preview card (empty and with an image; hover or focus the second card for the Hover state), lime button and case text link.",
+    description: "The Figma v4 tag, project preview card (empty, and with an image and four tags: hover or focus it to see the progressive blur, the title and the remaining tags wrap in), lime button and case text link.",
     source: "components/Tag/ + components/ProjectPreviewCard/ + components/ProjectAction/ + components/CaseHeader/",
   },
   {
@@ -73,8 +73,8 @@ export const specimens = [
     id: "home-hero",
     group: "Homepage",
     name: "Homepage hero",
-    description: "The v4 hero: the gaze portrait in a rounded square (follow the pointer; on a phone, open the full view to enable motion), the heading, experience line and the row of project preview cards (hover for the title, click to scroll to the project).",
-    source: "components/HomeHero/HomeHero.tsx + components/WhiteboardHeader/GazePortrait.tsx",
+    description: "The v4 hero: the still profile photo with smoothed corners, the heading, experience line and the row of project preview cards. The row drifts slowly sideways until you hover, touch or scroll it; hover a card for the title, click to scroll to the project.",
+    source: "components/HomeHero/HomeHero.tsx + components/HomeHero/PreviewRail.tsx",
   },
   {
     id: "superpowers",

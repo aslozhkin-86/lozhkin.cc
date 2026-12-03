@@ -102,8 +102,8 @@
 .comparison {
   min-width: 0;
   overflow: hidden;
-  border-radius: var(--v4-radius-media);
-  corner-shape: var(--corner-shape);
+  border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
+  corner-shape: var(--v4-corner-shape);
 }
 
 .media > img {

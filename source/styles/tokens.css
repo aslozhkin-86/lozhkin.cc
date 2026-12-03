@@ -102,6 +102,9 @@
   --v4-radius-photo: 20px;
   --v4-radius-button: 18px;
   --v4-radius-pill: 30px;
+  /* Figma 60% corner smoothing for fluid shapes: a superellipse with a 1.63× radius where corner-shape is supported (Chrome, Edge), plain round corners elsewhere. Fixed-size cards and the portrait use the exact Figma path from components/SmoothCorners. */
+  --v4-corner-shape: round;
+  --v4-corner-scale: 1;
   --v4-drop-shadow: drop-shadow(0 4px 16px rgb(0 0 0 / 14%));
 
   /* Layout grid: 12 columns, 8 px gutter, 1160 px content at 1280 */
@@ -118,5 +121,12 @@
     --v4-type-heading-line-height: 48px;
     --v4-radius-photo: 24px;
     --v4-grid-margin: 16px;
+  }
+}
+
+@supports (corner-shape: superellipse(1.8)) {
+  :root {
+    --v4-corner-shape: superellipse(1.8);
+    --v4-corner-scale: 1.63;
   }
 }

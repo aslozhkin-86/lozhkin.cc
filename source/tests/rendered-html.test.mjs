@@ -40,7 +40,7 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /homepage\/birmarket\/vision-2027\/listing-promo\.mp4/);
   assert.match(html, /homepage\/birmarket\/checkout-demo\.mp4/);
   assert.match(html, /homepage\/birmarket\/vision-2027\/cart-snippets\.png/);
-  const portrait = html.match(/role="img"[^>]*aria-label="Alexander Lozhkin"/);
+  const portrait = html.match(/<img[^>]*alt="Alexander Lozhkin"/);
   assert.ok(portrait && portrait.index < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="yandex-market"') < html.indexOf('id="superpowers-title"'));
   assert.ok(html.indexOf('id="superpowers-title"') < html.indexOf('id="company-history-title"'));
@@ -91,7 +91,7 @@ test("server-renders the portfolio homepage", async () => {
   assert.doesNotMatch(html, /Case in progress/);
   assert.match(html, /id="other-projects"/);
   assert.match(html, /id="speaking-title"/);
-  assert.match(html, /role="img"[^>]*aria-label="Alexander Lozhkin"/);
+  assert.match(html, /homepage(\/|%2F)profile\.jpg/);
   assert.doesNotMatch(html, /id="approach"/);
   assert.ok(html.indexOf('id="birmarket"') < html.indexOf('id="m10"'));
   assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-feature-title"'));
