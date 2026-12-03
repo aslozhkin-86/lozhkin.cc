@@ -1,41 +1,62 @@
-.statusBlock { width: min(760px, 100%); margin: 0 auto 80px; }
-
-.statusCard {
-  overflow: hidden;
-  padding-bottom: 28px;
-  border-radius: 40px;
-  corner-shape: var(--corner-shape);
-  background: var(--color-panel);
-  text-align: center;
+/* Figma 6:6748: a 392 px goal callout and a 760 × 581 product overview, 8 px apart, on the 1160 px grid. */
+.statusBlock {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 392fr) minmax(0, 760fr);
+  gap: var(--v4-grid-gutter);
 }
 
-.statusTitle {
-  margin: 60px 24px 12px;
-  color: var(--color-text-primary);
-  font-size: var(--type-feature-size);
-  font-weight: var(--type-body-bold-weight);
-  line-height: var(--type-feature-line-height);
-  letter-spacing: -0.02em;
+.goalCard,
+.statusCard,
+.resultsPlaceholder {
+  border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
+  corner-shape: var(--v4-corner-shape);
+  background: var(--v4-color-graphite);
 }
-
-.statusSubtitle { margin: 0 24px 20px; color: var(--color-text-primary); font-size: var(--type-body-size); line-height: var(--type-body-line-height); letter-spacing: -0.02em; }
-.statusCard img { display: block; width: 100%; height: auto; }
 
 .goalCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 16px;
-  margin-top: 40px;
-  padding: 40px;
-  border-radius: 40px;
-  corner-shape: var(--corner-shape);
-  background: var(--color-panel);
-  text-align: center;
+  padding: 24px;
 }
 
-.goalCard p { margin: 0; color: var(--color-text-secondary); }
-.goalCard .goalTitle { color: var(--color-text-primary); font-size: var(--type-card-title-size); font-weight: var(--type-body-bold-weight); line-height: var(--type-card-title-line-height); letter-spacing: var(--type-body-letter-spacing); }
+.goalCard p { margin: 0; }
+
+.goalTitle {
+  font-family: var(--v4-font-display);
+  font-size: 36px;
+  font-weight: var(--v4-type-heading-weight);
+  line-height: 36px;
+  letter-spacing: 0;
+}
+
+.goalText { color: var(--v4-color-white-40); }
+
+.statusCard {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 760 / 581;
+}
+
+.statusSubtitle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: min(337px, calc(100% - 48px));
+  margin: 0;
+  text-align: right;
+}
+
+/* The device shot sits 124 px from the top at full width (760 × 440). */
+.statusCard img {
+  position: absolute;
+  top: calc(124 / 581 * 100%);
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 .resultsPlaceholder {
   display: grid;
@@ -43,18 +64,16 @@
   min-height: 400px;
   aspect-ratio: 3 / 2;
   place-items: center;
-  border-radius: 20px;
-  corner-shape: var(--corner-shape);
-  background: var(--color-panel);
 }
 
 .resultsPlaceholder img { display: block; width: 60px; height: 80px; }
 
 @media (max-width: 1079px) {
-  .statusBlock { margin-bottom: 48px; }
-  .statusCard, .goalCard { border-radius: 28px; }
-  .statusCard { padding-bottom: 16px; }
-  .statusTitle { margin-top: 32px; font-size: 30px; line-height: 38px; }
-  .statusSubtitle { font-size: 16px; line-height: 24px; }
-  .goalCard { margin-top: 24px; padding: 32px 24px; }
+  .statusBlock { grid-template-columns: minmax(0, 1fr); }
+  .goalCard { padding: 20px; }
+  .goalTitle { font-size: 32px; line-height: 34px; }
+  .statusCard { aspect-ratio: auto; }
+  .statusSubtitle { position: static; width: auto; padding: 20px 20px 0; text-align: left; }
+  .statusCard img { position: static; margin-top: 24px; }
+  .resultsPlaceholder { min-height: 0; }
 }

@@ -10,8 +10,8 @@ export const specimens = [
     id: "v4-elements",
     group: "Elements",
     name: "Portfolio v4 elements",
-    description: "The Figma v4 tag, project preview card (empty, and with an image and four tags: the first row of tags shows at rest; hover or focus it to see the progressive blur, the title and the second-row tag), lime button, case text link, and the full-screen popup (open it to check the rise and the late content fade).",
-    source: "components/Tag/ + components/ProjectPreviewCard/ + components/ProjectAction/ + components/CaseHeader/ + components/Popup/",
+    description: "The Figma v4 tag, project preview card (empty, and with an image and four tags: the first row of tags shows at rest; hover or focus it to see the progressive blur, the title and the second-row tag), lime button, case text link, the full-screen popup (open it to check the rise and the late content fade), and its bar as used on the v4 case page.",
+    source: "components/Tag/ + components/ProjectPreviewCard/ + components/ProjectAction/ + components/CaseHeader/ + components/Popup/ + components/CaseSheet/",
   },
   {
     id: "select-pill",

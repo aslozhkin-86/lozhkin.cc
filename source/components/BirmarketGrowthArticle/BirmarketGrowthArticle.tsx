@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { CaseBigImage, CaseParagraph, CaseSmallImage, CaseTextImageBlock } from "../CaseArticleBlocks/CaseArticleBlocks";
-import { CaseStudyPage } from "../CaseStudyPage/CaseStudyPage";
+import { CaseSheet } from "../CaseSheet/CaseSheet";
 import { birmarketCaseMedia } from "../../data/featuredProjectMedia";
 
 import styles from "./BirmarketGrowthArticle.module.css";
 
-export const birmarketGrowthTitle = "How design sped up company transformation";
+/* The same title and introduction as the homepage teaser (BirmarketAudit). */
+export const birmarketGrowthTitle = "Birmarket: from audit to action";
 
 const asset = (name: string) => `/projects/birmarket/inertia/${name}.png`;
 
@@ -21,17 +22,17 @@ const images = {
   brandTransition: { src: asset("brand-transition"), alt: "Birmarket icon changing from pink through a gradient to purple", width: 1200, height: 440 },
 };
 
+/* Figma 6:6748: the business goal callout beside the product overview (a custom block, built as drawn). */
 function BirmarketStatusBlock() {
   return (
     <div className={styles.statusBlock} data-case-block="feature">
-      <div className={styles.statusCard}>
-        <p className={styles.statusTitle}>Birmarket</p>
-        <p className={styles.statusSubtitle}>No updates for years<br />Outdated design and experience</p>
-        <Image src={asset("original-experience")} alt="Original Birmarket desktop and mobile shopping experience" width={1140} height={660} sizes="(max-width: 1079px) calc(100vw - 64px), 760px" />
-      </div>
       <div className={styles.goalCard}>
         <p className={styles.goalTitle}>Business goal — fix unit economics</p>
-        <p>As sales grew, poor unit economics were leading to bigger losses.</p>
+        <p className={styles.goalText}>As sales grew, poor unit economics were leading to bigger losses.</p>
+      </div>
+      <div className={styles.statusCard}>
+        <p className={styles.statusSubtitle}>No updates for years<br />Outdated design and experience</p>
+        <Image src={asset("original-experience")} alt="Original Birmarket desktop and mobile shopping experience" width={1140} height={660} sizes="(max-width: 1079px) calc(100vw - 32px), 760px" />
       </div>
     </div>
   );
@@ -39,9 +40,9 @@ function BirmarketStatusBlock() {
 
 export function BirmarketGrowthArticle() {
   return (
-    <CaseStudyPage title={birmarketGrowthTitle} image={birmarketCaseMedia.src} alt={birmarketCaseMedia.alt} returnHref="/#birmarket" returnLabel="Back to previous page" backToPrevious readingTime="6 min reading">
+    <CaseSheet barTitle="Birmarket" title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
-        <p>Birmarket had strong traffic, but too few visits turned into completed orders. I led a two-month design and research effort to find friction in the purchase journey, test potential fixes with customers, and help the product team decide what to change first.</p>
+        <p>We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first.</p>
       </CaseParagraph>
       <CaseParagraph>
         <h3 id="context">Context</h3>
@@ -127,6 +128,6 @@ export function BirmarketGrowthArticle() {
           <Image src="/projects/birmarket/inertia/results-lock.svg" alt="" width={60} height={80} />
         </div>
       </CaseTextImageBlock>
-    </CaseStudyPage>
+    </CaseSheet>
   );
 }

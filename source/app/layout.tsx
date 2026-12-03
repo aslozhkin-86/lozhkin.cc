@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   },
 };
 
+/* Marks a page that opened with a view transition, so its content can wait until the page has arrived (CaseSheet). */
+const pageTransitionScript = `addEventListener("pagereveal",function(e){document.documentElement.toggleAttribute("data-page-transition",!!e.viewTransition)})`;
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -44,7 +47,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: pageTransitionScript }} />
+      </head>
       <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
         {children}

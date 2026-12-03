@@ -6,6 +6,8 @@ export const featuredProjectMedia = {
 } as const;
 
 export const birmarketCaseMedia = {
-  src: "/projects/birmarket/inertia/research-visual.jpg",
-  alt: "Three Birmarket marketplace screens on phones against a dark purple background",
+  src: "/projects/birmarket/inertia/hero-artwork.jpg",
+  alt: "Birmarket search results, cart, and checkout screens on three phones",
+  width: 2038,
+  height: 1366,
 } as const;

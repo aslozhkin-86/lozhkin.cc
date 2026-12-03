@@ -1,0 +1,46 @@
+/* Figma 6:84: graphite bar, 56 px, white 10% rule, Navigation type. */
+.bar {
+  display: flex;
+  flex: none;
+  height: var(--v4-nav-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--v4-color-white-10);
+  background: var(--v4-color-graphite);
+  color: var(--v4-color-white);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-nav-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-nav-line-height);
+  letter-spacing: var(--v4-type-nav-letter-spacing);
+  white-space: nowrap;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.close:hover { opacity: 0.6; }
+.close:focus-visible { outline: 2px solid var(--v4-color-white); outline-offset: 4px; }
+
+@media (max-width: 1079px) {
+  .title { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close { transition: none; }
+}

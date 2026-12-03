@@ -1,0 +1,148 @@
+/* The whole page is the sheet; globals.css animates it by its view-transition name. */
+.sheet {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding-bottom: 60px;
+  background: var(--v4-color-black);
+  color: var(--v4-color-white);
+  view-transition-name: case-sheet;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/*
+ * Like the Popup, the content appears once the page has arrived: after the 760 ms rise when the page
+ * opened with the transition, at once on a direct visit. It is visible without JavaScript.
+ */
+.content { animation: contentIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+:global(html[data-page-transition]) .content { animation-delay: 760ms; }
+
+/* Figma 6:6740 and 6:8075: 1280 × 720 artwork under the bar, the title 41 px below the bar. */
+.hero {
+  position: relative;
+  z-index: 0;
+  min-height: min(56.25vw, 720px);
+  margin-top: calc(-1 * var(--v4-nav-height));
+  padding: calc(var(--v4-nav-height) + 41px) 40px 0;
+  background: #000; /* the artwork's top edge */
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-heading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-heading-line-height);
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  height: 80px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-caption-size);
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+/* Figma 6:6741: text sections 600 px wide on the 1160 px grid, 64 px apart. */
+.article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(var(--v4-grid-content), calc(100% - 2 * var(--v4-grid-margin)));
+  margin: 60px auto 0;
+  color: var(--v4-color-white);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+}
+
+.article > [data-case-block] { margin: 0 0 64px; }
+.article > [data-case-block]:last-child { margin-bottom: 0; }
+.article > [data-case-block][data-variant="lead"] { margin-bottom: 48px; font-size: inherit; line-height: inherit; }
+.article > [data-case-block="big-image"] { width: 100%; }
+
+.article h3,
+.article h4 {
+  margin: 0;
+  font-family: var(--v4-font-display);
+  font-size: 36px;
+  font-weight: var(--v4-type-heading-weight);
+  line-height: 36px;
+  letter-spacing: 0;
+}
+
+.article h4 { font-size: 28px; line-height: 30px; }
+
+.article figure img {
+  border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
+  corner-shape: var(--v4-corner-shape);
+}
+
+.article figure figcaption { margin-inline: 0; }
+
+/* Blocks below the first screen reveal once as they scroll in (CaseArticleReveal), as on the other case pages. */
+.article[data-reveal-ready="true"] > [data-case-block] { transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+.article[data-reveal-ready="true"] > [data-case-block]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+
+.copyright {
+  width: auto;
+  margin: 120px var(--v4-grid-margin) 0;
+  color: var(--v4-color-white);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-nav-size);
+  line-height: 26px;
+}
+
+@keyframes contentIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Mobile, like the homepage: 16 px margins, the artwork below the title with its dark top behind the text. */
+@media (max-width: 1079px) {
+  .hero {
+    min-height: 0;
+    padding: calc(var(--v4-nav-height) + 24px) var(--v4-grid-margin) calc(100vw * var(--artwork-ratio) * 0.62);
+  }
+
+  .artwork {
+    inset: auto 0 0;
+    height: auto;
+  }
+
+  .meta { height: auto; padding-top: 16px; }
+  .article { margin-top: 32px; }
+  .article > [data-case-block] { margin-bottom: 48px; }
+  .article > [data-case-block][data-variant="lead"] { margin-bottom: 32px; }
+  .article h3 { font-size: 32px; line-height: 34px; }
+  .article h4 { font-size: 26px; line-height: 28px; }
+  .copyright { margin-top: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content { animation: none; }
+  .article[data-reveal-ready="true"] > [data-case-block] { opacity: 1; transform: none; transition: none; }
+}

@@ -5,6 +5,7 @@ import { ProjectAction } from "@/components/ProjectAction/ProjectAction";
 import { ProjectPreviewCard } from "@/components/ProjectPreviewCard";
 import { Tag } from "@/components/Tag";
 import { PopupSpecimen } from "./PopupSpecimen";
+import { PopupBar } from "@/components/Popup";
 import footerStyles from "@/components/PortfolioFooter/PortfolioFooter.module.css";
 import storyStyles from "@/components/ProjectStoryCard/ProjectStoryCard.module.css";
 import styles from "./preview.module.css";
@@ -20,6 +21,7 @@ export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" |
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · FIRST TAG ROW, REST ON HOVER</span><ProjectPreviewCard href="/#birmarket-2027" title="Rethinking Birmarket for 2027" tags={["Marketplace", "B2C", "B2B", "Logistic"]}
           image={{ src: "/homepage/birmarket/vision-2027/hero-poster.jpg", alt: "Birmarket 2027 mobile concept", width: 1280, height: 720 }} /><code>ProjectPreviewCard image · title · tags · href</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / POPUP</span><PopupSpecimen /><code>Popup (open · onClose · title)</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / POPUP BAR · CASE PAGE</span><PopupBar title="Birmarket" onClose={() => {}} /><code>PopupBar (title · onClose | href); CaseSheet uses the href form</code></section>
       </div>
       <CaseHeader title="Birmarket: from audit to action" titleId="playground-case-header"
         columns={["We audited the main shopping journeys to see where people got stuck.", "A second column appears when a project has two paragraphs."]}

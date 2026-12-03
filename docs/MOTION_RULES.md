@@ -6,7 +6,7 @@ This file records the site's established motion behavior for Dev's changes. Read
 
 - Motion should clarify interaction, state, or page entry and feel consistent across the homepage and project pages. Preserve existing behavior outside the requested scope.
 - Reuse an existing motion component or interaction hook before creating another implementation. The shared draggable card and icon hooks, `PageCloseLink`, `DotParallax`, and `M10CaseMotion` are documented in `docs/PROJECT_CONTEXT.md`.
-- Keep route and hash navigation immediate. Do not add global smooth scrolling. The one exception, at the owner's request: a hero project card scrolls smoothly to its homepage section (instant under reduced motion). Full document navigation intentionally restarts page-entry motion.
+- Keep route and hash navigation immediate. Do not add global smooth scrolling. The one exception, at the owner's request: a hero project card scrolls smoothly to its homepage section (instant under reduced motion). Full document navigation intentionally restarts page-entry motion. The other exception: a v4 case page (`CaseSheet`) opens and closes like the Popup through a cross-document view transition; all other page changes stay immediate (see `docs/PROJECT_CONTEXT.md`).
 - Prefer explicit animated properties. Existing `filter: brightness()` and `drop-shadow()` feedback is part of the site's visual language; do not substitute `box-shadow`.
 
 ## Established site behavior

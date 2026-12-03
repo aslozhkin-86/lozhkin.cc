@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import styles from "./Popup.module.css";
+import { PopupBar } from "./PopupBar";
 
 /*
  * Opening: the bar appears at the bottom of the screen and rises fast, braking hard near the top and
@@ -106,15 +107,7 @@ export function Popup({ id, title, label, open, onClose, children }: PopupProps)
       }}
     >
       <div ref={sheetRef} className={styles.sheet} data-revealed={revealed ? "" : undefined}>
-        <div className={styles.bar}>
-          <span className={styles.title}>{title}</span>
-          <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
-            Close
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20.4141 20.4141" fill="currentColor">
-              <path d="M20.4141 1.41406L11.6211 10.207L20.4141 19L19 20.4141L10.207 11.6211L1.41406 20.4141L0 19L8.79297 10.207L0 1.41406L1.41406 0L10.207 8.79297L19 0L20.4141 1.41406Z" />
-            </svg>
-          </button>
-        </div>
+        <PopupBar title={title} onClose={onClose} closeRef={closeRef} />
         <div className={styles.body}>{children}</div>
       </div>
     </dialog>

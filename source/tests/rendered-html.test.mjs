@@ -199,11 +199,14 @@ test("the Birmarket article remains available from the homepage", async () => {
   const article = await render("/projects/birmarket/breaking-the-inertia");
   assert.equal(article.status, 200);
   const html = await article.text();
-  assert.match(html, /href="\/#birmarket"/);
-  assert.match(html, /Birmarket had strong traffic, but too few visits turned into completed orders/);
+  assert.match(html, /href="\/#birmarket-audit"/);
+  assert.match(html, /<h1[^>]*>Birmarket: from audit to action<\/h1>/);
+  assert.match(html, /data-case-sheet/);
+  assert.match(html, /We audited the main shopping journeys to see where people got stuck/);
+  assert.doesNotMatch(html, /Birmarket had strong traffic/);
   assert.doesNotMatch(html, /7 percentage points|500 responses|Image placeholder/);
   assert.match(html, /600 responses/);
-  assert.match(html, /6 min reading/);
+  assert.match(html, /6 minutes to read/);
   assert.match(html, /Business goal — fix unit economics/);
   assert.match(html, /Measured results/);
   assert.match(html, /This is a recent project, so I can’t share detailed results publicly yet/);
@@ -216,7 +219,7 @@ test("the Birmarket article remains available from the homepage", async () => {
   assert.equal((html.match(/data-case-block="paragraph"/g) ?? []).length, 13);
   assert.equal((html.match(/data-case-block="feature"/g) ?? []).length, 1);
   assert.match(html, /<h3 id="understand-the-problem">Understand the problem<\/h3>/);
-  assert.match(html, /\/projects\/birmarket\/inertia\/research-visual\.jpg/);
+  assert.match(html, /\/projects\/birmarket\/inertia\/hero-artwork\.jpg/);
   assert.match(html, /\/projects\/birmarket\/inertia\/impact-effort-matrix\.png/);
   assert.match(html, /\/projects\/birmarket\/inertia\/brand-transition\.png/);
   assert.doesNotMatch(html, /homepage-results/);
