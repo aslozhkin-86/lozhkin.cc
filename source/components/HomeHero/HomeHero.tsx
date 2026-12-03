@@ -45,6 +45,7 @@ export function HomeHero() {
         <div className={styles.experience} aria-label="Experience">
           <p>15 years in design</p>
           <p>6 years leading teams</p>
+          <p>B2B, B2C, 0→1 &amp; scale</p>
         </div>
       </div>
       <PreviewRail className={styles.previews} label="Featured projects at a glance">
