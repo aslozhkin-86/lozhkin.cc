@@ -8,6 +8,21 @@ type ColorStyle = { name: string; token: string };
 
 const colorGroups: { title: string; description: string; colors: ColorStyle[] }[] = [
   {
+    title: "Portfolio v4",
+    description: "Figma Portfolio v4 colors. New homepage blocks use only these.",
+    colors: [
+      { name: "v4 black", token: "--v4-color-black" },
+      { name: "v4 white", token: "--v4-color-white" },
+      { name: "v4 gray", token: "--v4-color-gray" },
+      { name: "v4 white 10%", token: "--v4-color-white-10" },
+      { name: "v4 white 40%", token: "--v4-color-white-40" },
+      { name: "v4 lime", token: "--v4-color-lime" },
+      { name: "v4 graphite", token: "--v4-color-graphite" },
+      { name: "v4 placeholder", token: "--v4-color-placeholder" },
+      { name: "v4 card scrim", token: "--v4-color-scrim" },
+    ],
+  },
+  {
     title: "Core and text",
     description: "Shared by the homepage, project pages, and their cards.",
     colors: [
@@ -48,6 +63,13 @@ type TypeStyle = {
   letterSpacing?: string;
   transform?: "uppercase";
 };
+
+const v4TypeStyles: TypeStyle[] = [
+  { name: "v4 Heading", detail: "Bricolage Grotesque ExtraBold · 68 / 70 · mobile 48 / 48", sample: "I am Alex, product design lead", family: "var(--v4-font-display)", size: "var(--v4-type-heading-size)", lineHeight: "var(--v4-type-heading-line-height)", weight: "var(--v4-type-heading-weight)" },
+  { name: "v4 Body", detail: "Inter Medium · 22 / 24 · −2%", sample: "We audited the main shopping journeys to see where people got stuck.", family: "var(--v4-font-text)", size: "var(--v4-type-body-size)", lineHeight: "var(--v4-type-body-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-body-letter-spacing)" },
+  { name: "v4 Navigation", detail: "Inter Medium · 18 / 20 · −2%", sample: "Contact   LinkedIn   For agents", family: "var(--v4-font-text)", size: "var(--v4-type-nav-size)", lineHeight: "var(--v4-type-nav-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-nav-letter-spacing)" },
+  { name: "v4 Caption", detail: "Inter Medium · 14 / 16 · −1%", sample: "Marketplace · B2C", family: "var(--v4-font-text)", size: "var(--v4-type-caption-size)", lineHeight: "var(--v4-type-caption-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-caption-letter-spacing)" },
+];
 
 const typeStyles: TypeStyle[] = [
   { name: "Display", detail: "Instrument Serif · 64 / 80", sample: "A better way forward", family: "var(--font-family-serif)", size: "var(--type-display-size)", lineHeight: "var(--type-display-line-height)" },
@@ -93,6 +115,17 @@ export function Foundations() {
         <div className={styles.sectionHeading}>
           <div><span className={styles.eyebrow}>01 / FOUNDATIONS</span><h2 id="type-title">Typography</h2></div>
           <p>Each row shows a recurring role from the shared type scale.</p>
+        </div>
+        <div className={styles.foundationGroup}>
+          <div className={styles.groupHeading}><h3>Portfolio v4</h3><p>Figma Portfolio v4 text styles. New homepage blocks use only these.</p></div>
+          <div className={styles.typeList}>
+            {v4TypeStyles.map((type) => (
+              <div className={styles.typeRow} key={type.name}>
+                <div className={styles.typeMeta}><strong>{type.name}</strong><span>{type.detail}</span></div>
+                <p className={styles.typeSample} style={{ fontFamily: type.family, fontSize: type.size, lineHeight: type.lineHeight, fontWeight: type.weight ?? 400, letterSpacing: type.letterSpacing }}>{type.sample}</p>
+              </div>
+            ))}
+          </div>
         </div>
         <div className={styles.foundationGroup}>
           <div className={styles.groupHeading}><h3>Shared type scale</h3><p>Instrument Serif, Inter, and the handwritten LORE accent.</p></div>

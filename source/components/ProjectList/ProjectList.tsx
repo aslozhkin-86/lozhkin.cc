@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { HoverTiltIcon } from "../HoverTiltIcon";
+import { CaseHeader } from "../CaseHeader";
 
 import { M10CampaignCard } from "./M10CampaignCard";
 import { M10CardFace } from "./M10CardFace";
@@ -23,13 +23,15 @@ export function ProjectList() {
         <BirmarketAudit />
         <div className={styles.projectItems}>
           <div className={styles.content}>
-            <article className={styles.project} id="m10">
-              <div className={styles.projectInfo}>
-                <HoverTiltIcon src="/homepage/project-pins/m10.png" label="m10" />
-                <h2 className={styles.projectTitle}>Digital wallet m10</h2>
-                <p className={styles.description}>I led m10’s design from day one, with one goal: a finance app unlike anything else on the market. I built the team and design culture, and shaped the core flows, design system and visual language.</p>
-                <p className={styles.description}>m10 reached 700K monthly active users in 18 months, becoming Azerbaijan’s third-largest finance app, and later grew to 2M registered users.</p>
-              </div>
+            <article className={styles.project} id="m10" aria-labelledby="m10-title">
+              <CaseHeader
+                title="Digital wallet m10"
+                titleId="m10-title"
+                columns={[
+                  "I led m10’s design from day one, with one goal: a finance app unlike anything else on the market. I built the team and design culture, and shaped the core flows, design system and visual language.",
+                  "m10 reached 700K monthly active users in 18 months, becoming Azerbaijan’s third-largest finance app, and later grew to 2M registered users.",
+                ]}
+              />
               <div className={styles.m10MediaGrid}>
                 <div className={styles.projectMedia}>
                   <ProjectPreviewVideo />
@@ -69,12 +71,12 @@ export function ProjectList() {
               </div>
             </article>
 
-            <article className={styles.project} id="yandex-market">
-              <div className={styles.projectInfo}>
-                <HoverTiltIcon src="/homepage/project-pins/market.png" label="Yandex Market" />
-                <h2 className={styles.projectTitle}>Yandex Market</h2>
-                <p className={styles.description}>I led the end-to-end purchase experience, from cart and checkout through delivery, tracking and returns. I created shared patterns that helped more than 10 product teams keep the journey consistent.</p>
-              </div>
+            <article className={styles.project} id="yandex-market" aria-labelledby="yandex-market-title">
+              <CaseHeader
+                title="Yandex Market"
+                titleId="yandex-market-title"
+                columns={["I led the end-to-end purchase experience, from cart and checkout through delivery, tracking and returns. I created shared patterns that helped more than 10 product teams keep the journey consistent."]}
+              />
               <StoreProof
                 ariaLabel="Yandex Market store recognition and ratings"
                 variant="homepage"

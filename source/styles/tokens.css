@@ -58,3 +58,64 @@
   --corner-shape: squircle;
   --accent-icon-filter: brightness(0) saturate(100%) invert(80%) sepia(89%) saturate(1150%) hue-rotate(63deg) brightness(106%);
 }
+
+/*
+  Portfolio v4 (Figma "Portfolio v4", file Lt7eKtwUQyLxGxg9YtewDe).
+  New homepage blocks (navigation, hero, featured project headers) use only these tokens.
+  The tokens above stay for the sections that have not been redesigned yet.
+*/
+:root {
+  /* Colors */
+  --v4-color-black: #161616;
+  --v4-color-white: #ffffff;
+  --v4-color-gray: #888995;
+  --v4-color-white-10: rgb(255 255 255 / 10%);
+  --v4-color-white-40: rgb(255 255 255 / 40%);
+  --v4-color-lime: #b7fa3e;
+  --v4-color-graphite: #27272b;
+  --v4-color-placeholder: #9d9d9d;
+  --v4-color-scrim: rgb(0 0 0 / 50%);
+
+  /* Type: Heading (Заголовок / mobile title) */
+  --v4-font-display: "Bricolage Grotesque", "Inter", Arial, sans-serif;
+  --v4-type-heading-size: 68px;
+  --v4-type-heading-line-height: 70px;
+  --v4-type-heading-weight: 800;
+
+  /* Type: Body (Основной текст), Navigation (Навигация), Caption (Подпись) */
+  --v4-font-text: "Inter", Arial, sans-serif;
+  --v4-type-text-weight: 500;
+  --v4-type-body-size: 22px;
+  --v4-type-body-line-height: 24px;
+  --v4-type-body-letter-spacing: -0.02em;
+  --v4-type-nav-size: 18px;
+  --v4-type-nav-line-height: 20px;
+  --v4-type-nav-letter-spacing: -0.02em;
+  --v4-type-caption-size: 14px;
+  --v4-type-caption-line-height: 16px;
+  --v4-type-caption-letter-spacing: -0.01em;
+
+  /* Shape */
+  --v4-radius-media: 32px;
+  --v4-radius-card: 24px;
+  --v4-radius-photo: 20px;
+  --v4-radius-button: 18px;
+  --v4-radius-pill: 30px;
+  --v4-drop-shadow: drop-shadow(0 4px 16px rgb(0 0 0 / 14%));
+
+  /* Layout grid: 12 columns, 8 px gutter, 1160 px content at 1280 */
+  --v4-grid-columns: 12;
+  --v4-grid-gutter: 8px;
+  --v4-grid-margin: 60px;
+  --v4-grid-content: 1160px;
+  --v4-nav-height: 56px;
+}
+
+@media (max-width: 1079px) {
+  :root {
+    --v4-type-heading-size: 48px;
+    --v4-type-heading-line-height: 48px;
+    --v4-radius-photo: 24px;
+    --v4-grid-margin: 16px;
+  }
+}

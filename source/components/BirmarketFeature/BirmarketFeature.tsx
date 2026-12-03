@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { HoverTiltIcon } from "../HoverTiltIcon";
+import { CaseHeader } from "../CaseHeader";
 import { BirmarketComparison } from "./BirmarketComparison";
 import { BirmarketIntro } from "./BirmarketIntro";
 import { ProductCloud } from "./ProductCloud";
@@ -9,11 +9,7 @@ import styles from "./BirmarketFeature.module.css";
 export function BirmarketFeature() {
   return (
     <section className={styles.section} id="birmarket" aria-labelledby="birmarket-feature-title">
-      <div className={styles.intro}>
-        <HoverTiltIcon src="/homepage/project-pins/birmarket-brand.png" label="Birmarket brand" />
-        <h2 className={styles.title} id="birmarket-feature-title">Brand refresh for Birmarket</h2>
-        <BirmarketIntro />
-      </div>
+      <CaseHeader title="Brand refresh for Birmarket" titleId="birmarket-feature-title" columns={[<BirmarketIntro key="intro" />]} />
       <div className={styles.gallery}>
         <div className={`${styles.media} ${styles.billboard}`}>
           <Image src="/homepage/birmarket/brand-billboard.jpg" width={1740} height={930} alt="Birmarket winter campaign on a purple outdoor billboard" sizes="(max-width: 1079px) calc(100vw - 48px), 1160px" />

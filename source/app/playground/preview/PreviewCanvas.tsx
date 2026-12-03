@@ -12,7 +12,8 @@ import { ProjectList } from "@/components/ProjectList";
 import { ProjectStoryCard } from "@/components/ProjectStoryCard/ProjectStoryCard";
 import { SpeakingSection } from "@/components/SpeakingSection";
 import { StoreProof } from "@/components/StoreProof/StoreProof";
-import { WhiteboardHeader } from "@/components/WhiteboardHeader";
+import { HomeHero } from "@/components/HomeHero";
+import { TopNavigation } from "@/components/TopNavigation";
 import { otherProjects } from "@/data/otherProjects";
 import { DotParallax } from "../../DotParallax";
 import homeStyles from "../../page.module.css";
@@ -23,15 +24,16 @@ import { ProductCloudSpecimen } from "./ProductCloudSpecimen";
 import { SelectPillSpecimen } from "./SelectPillSpecimen";
 import styles from "./preview.module.css";
 
-type HomeSpecimenId = Extract<SpecimenId, "whiteboard" | "superpowers" | "companies" | "featured" | "speaking" | "footer">;
+type HomeSpecimenId = Extract<SpecimenId, "home-hero" | "top-navigation" | "superpowers" | "companies" | "featured" | "speaking" | "footer">;
 
 function isHomeSpecimen(specimen: SpecimenId): specimen is HomeSpecimenId {
-  return specimen === "whiteboard" || specimen === "superpowers" || specimen === "companies" || specimen === "featured" || specimen === "speaking" || specimen === "footer";
+  return specimen === "home-hero" || specimen === "top-navigation" || specimen === "superpowers" || specimen === "companies" || specimen === "featured" || specimen === "speaking" || specimen === "footer";
 }
 
 function HomeSpecimen({ specimen }: { specimen: HomeSpecimenId }) {
   const component = {
-    whiteboard: <WhiteboardHeader />,
+    "home-hero": <HomeHero />,
+    "top-navigation": null,
     superpowers: <HomepageHighlights showScope={false} />,
     companies: <CompanyHistory />,
     featured: <ProjectList />,
@@ -42,6 +44,7 @@ function HomeSpecimen({ specimen }: { specimen: HomeSpecimenId }) {
   return (
     <div className={homeStyles.home} data-portfolio-home>
       <DotParallax />
+      {specimen === "home-hero" || specimen === "top-navigation" ? <TopNavigation /> : null}
       <main>{component}</main>
     </div>
   );
@@ -86,7 +89,7 @@ function subscribeToLocation() {
 
 function getRequestedSpecimen(): SpecimenId {
   const requested = new URLSearchParams(window.location.search).get("specimen");
-  return isSpecimenId(requested) ? requested : "whiteboard";
+  return isSpecimenId(requested) ? requested : "home-hero";
 }
 
 export function PreviewCanvas() {
@@ -94,7 +97,7 @@ export function PreviewCanvas() {
 
   if (!specimen) return <div className={styles.loading} aria-label="Loading component preview" />;
 
-  if (specimen === "actions" || specimen === "links") {
+  if (specimen === "actions" || specimen === "links" || specimen === "v4-elements") {
     return <ElementSpecimens specimen={specimen} />;
   }
 

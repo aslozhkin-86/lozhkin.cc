@@ -1,43 +1,16 @@
 .section {
   position: relative;
   width: 100%;
-  padding: 0 24px;
+  padding: 0 var(--v4-grid-margin) 80px;
   overflow-x: clip;
   color: var(--color-text-primary);
-}
-
-.intro {
-  display: flex;
-  width: min(560px, 100%);
-  margin: 0 auto;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.title {
-  margin: 32px 0 0;
-  font-family: var(--font-family-serif);
-  font-size: var(--type-heading-size);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-line-height);
-}
-
-.description {
-  margin: 16px 0 0;
-  color: var(--color-text-secondary);
-  font-family: var(--font-family-sans);
-  font-size: var(--type-body-size);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-line-height);
-  letter-spacing: var(--type-body-letter-spacing);
 }
 
 .oldLogoTrigger {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-accent);
+  color: var(--v4-color-lime);
   font: inherit;
   letter-spacing: inherit;
   text-decoration: none;
@@ -45,7 +18,7 @@
 }
 
 .oldLogoTrigger:hover { filter: brightness(1.4); }
-.oldLogoTrigger:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.oldLogoTrigger:focus-visible { outline: 2px solid var(--v4-color-lime); outline-offset: 3px; }
 
 .oldLogoDialog {
   position: fixed;
@@ -121,7 +94,7 @@
   width: min(1160px, 100%);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin: 80px auto 0;
+  margin: 0 auto;
 }
 
 .media,
@@ -129,7 +102,7 @@
 .comparison {
   min-width: 0;
   overflow: hidden;
-  border-radius: 40px;
+  border-radius: var(--v4-radius-media);
   corner-shape: var(--corner-shape);
 }
 
@@ -259,9 +232,8 @@
 .comparisonVideo[hidden] { display: none; }
 
 @media (max-width: 1079px) {
-  .section { padding: 0 24px; }
-  .title { font-size: var(--type-mobile-heading-size); line-height: var(--type-mobile-heading-line-height); }
-  .gallery { grid-template-columns: minmax(0, 1fr); margin-top: 80px; }
+  .section { padding-bottom: 48px; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
   .billboard { grid-column: auto; }
   .brandCard > p { bottom: 7%; font-size: clamp(12px, 3vw, 18px); }
   .comparison h3 { top: 5%; font-size: clamp(24px, 6.25vw, 36px); line-height: 1.15; }

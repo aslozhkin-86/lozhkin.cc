@@ -7,6 +7,13 @@ export const specimens = [
     source: "components/ProjectAction/ProjectAction.tsx + components/ProjectStoryCard/ProjectStoryCard.module.css + components/PageCloseLink/",
   },
   {
+    id: "v4-elements",
+    group: "Elements",
+    name: "Portfolio v4 elements",
+    description: "The Figma v4 tag, project preview card (empty and with an image; hover or focus the second card for the Hover state), lime button and case text link.",
+    source: "components/Tag/ + components/ProjectPreviewCard/ + components/ProjectAction/ + components/CaseHeader/",
+  },
+  {
     id: "select-pill",
     group: "Elements",
     name: "Select pill",
@@ -26,6 +33,13 @@ export const specimens = [
     name: "Store recognition",
     description: "The shared proof row as static homepage content and as linked ratings in the m10 hero.",
     source: "components/StoreProof/StoreProof.tsx",
+  },
+  {
+    id: "top-navigation",
+    group: "Navigation",
+    name: "Top navigation",
+    description: "The v4 sticky bar: inline links and location on desktop; below 1080 px a two-line button opens the links under the bar (Escape or a tap outside closes it).",
+    source: "components/TopNavigation/TopNavigation.tsx",
   },
   {
     id: "info-page",
@@ -56,11 +70,11 @@ export const specimens = [
     source: "components/BirmarketFeature/ProductCloud.tsx",
   },
   {
-    id: "whiteboard",
+    id: "home-hero",
     group: "Homepage",
     name: "Homepage hero",
-    description: "The live hero: follow the pointer, then pause over the years caption or near the bottom for the desktop speech bubbles. On a phone, open the full view to enable motion.",
-    source: "components/WhiteboardHeader/WhiteboardHeader.tsx + components/WhiteboardHeader/GazePortrait.tsx",
+    description: "The v4 hero: the gaze portrait in a rounded square (follow the pointer; on a phone, open the full view to enable motion), the heading, experience line and eight empty project preview slots.",
+    source: "components/HomeHero/HomeHero.tsx + components/WhiteboardHeader/GazePortrait.tsx",
   },
   {
     id: "superpowers",
@@ -80,7 +94,7 @@ export const specimens = [
     id: "featured",
     group: "Homepage",
     name: "Featured projects",
-    description: "Five project introductions with shared 3D pins, the audit action, store proof, Birmarket product cloud, media panels, purchase-journey marquee, and replayable delivery animation.",
+    description: "Five projects with v4 case headers (title, description columns, the audit text link), store proof, Birmarket product cloud, 32 px media panels, purchase-journey marquee, and replayable delivery animation.",
     source: "components/ProjectList/ProjectList.tsx",
   },
   {

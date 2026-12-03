@@ -1,0 +1,75 @@
+.card {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 300px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: var(--v4-radius-card);
+  background: var(--v4-color-placeholder);
+  color: var(--v4-color-white);
+  text-decoration: none;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Hover state: the image blurs behind a dark scrim and the title appears above the tags. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--v4-color-scrim);
+  opacity: 0;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  transition: opacity 240ms ease;
+}
+
+.title {
+  position: absolute;
+  right: 16px;
+  bottom: 64px;
+  left: 16px;
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.tags {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.card:focus-visible { outline: 2px solid var(--v4-color-lime); outline-offset: 4px; }
+
+.card[data-has-title]:focus-visible .scrim,
+.card[data-has-title]:focus-visible .title { opacity: 1; transform: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card[data-has-title]:hover .scrim,
+  .card[data-has-title]:hover .title { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1079px) {
+  .card { width: 200px; height: 267px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim, .title { transition: none; }
+  .title { transform: none; }
+}

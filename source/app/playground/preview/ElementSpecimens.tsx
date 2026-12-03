@@ -1,11 +1,30 @@
 import homeStyles from "@/app/page.module.css";
 import { PageCloseLink } from "@/components/PageCloseLink/PageCloseLink";
+import { CaseHeader } from "@/components/CaseHeader";
 import { ProjectAction } from "@/components/ProjectAction/ProjectAction";
+import { ProjectPreviewCard } from "@/components/ProjectPreviewCard";
+import { Tag } from "@/components/Tag";
 import footerStyles from "@/components/PortfolioFooter/PortfolioFooter.module.css";
 import storyStyles from "@/components/ProjectStoryCard/ProjectStoryCard.module.css";
 import styles from "./preview.module.css";
 
-export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" }) {
+export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" | "v4-elements" }) {
+  if (specimen === "v4-elements") {
+    return <div className={`${homeStyles.home} ${styles.elementCanvas}`}>
+      <header className={styles.elementIntro}><span>ELEMENTS / PORTFOLIO V4</span><h1>New blocks,<br />new styles.</h1></header>
+      <div className={styles.elementGrid}>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / TAG</span><span className={styles.tagRow}><Tag>Marketplace</Tag><Tag>B2C</Tag></span><code>Tag</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / BUTTON</span><ProjectAction href="/projects/birmarket/breaking-the-inertia">Read the case</ProjectAction><code>ProjectAction / action</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · EMPTY</span><ProjectPreviewCard /><code>ProjectPreviewCard (no props)</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · DEFAULT AND HOVER</span><ProjectPreviewCard href="/#birmarket-2027" title="Rethinking Birmarket for 2027" tags={["Marketplace", "B2C"]}
+          image={{ src: "/homepage/birmarket/vision-2027/hero-poster.jpg", alt: "Birmarket 2027 mobile concept", width: 1280, height: 720 }} /><code>ProjectPreviewCard image · title · tags · href</code></section>
+      </div>
+      <CaseHeader title="Birmarket: from audit to action" titleId="playground-case-header"
+        columns={["We audited the main shopping journeys to see where people got stuck.", "A second column appears when a project has two paragraphs."]}
+        link={{ href: "/projects/birmarket/breaking-the-inertia", label: "Read the case" }} />
+    </div>;
+  }
+
   if (specimen === "actions") {
     return <div className={`${homeStyles.home} ${styles.elementCanvas}`}>
       <header className={styles.elementIntro}><span>ELEMENTS / ACTIONS</span><h1>Small controls,<br />real states.</h1></header>

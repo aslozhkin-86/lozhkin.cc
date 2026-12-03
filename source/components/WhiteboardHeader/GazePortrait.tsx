@@ -20,7 +20,14 @@ function directionIndex(x: number, y: number, current: number, enter: number, ex
   return row * 3 + column;
 }
 
-export function GazePortrait() {
+type GazePortraitProps = {
+  /** Extra class for the wrapper, so a hero can resize and reshape the portrait. */
+  className?: string;
+  /** Desktop surprise photos and speech bubbles. The v4 homepage hero turns them off. */
+  reactions?: boolean;
+};
+
+export function GazePortrait({ className, reactions = true }: GazePortraitProps = {}) {
   const portraitRef = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState(4);
   const [reaction, setReaction] = useState<"age" | "bottom" | null>(null);
@@ -40,7 +47,7 @@ export function GazePortrait() {
     });
 
     const desktopMotion = window.matchMedia("(min-width: 1080px) and (hover: hover) and (pointer: fine)");
-    if (desktopMotion.matches) {
+    if (reactions && desktopMotion.matches) {
       for (const src of ["/hero/minimal/surprised-left.jpg", "/hero/minimal/interested-down.jpg"]) {
         const portrait = new window.Image();
         portrait.src = src;
@@ -76,7 +83,7 @@ export function GazePortrait() {
       setReaction((current) => current === "bottom" ? null : current);
       setBubbleReaction((current) => current === "bottom" ? null : current);
     };
-    const canReact = () => desktopMotion.matches && !reducedMotion.matches;
+    const canReact = () => reactions && desktopMotion.matches && !reducedMotion.matches;
     const onAgeEnter = (event: PointerEvent) => {
       if (!canReact() || (event.pointerType !== "mouse" && event.pointerType !== "pen")) return;
       clearBottom();
@@ -157,7 +164,7 @@ export function GazePortrait() {
       window.removeEventListener("resize", onWindowLeave);
       reducedMotion.removeEventListener("change", onReducedMotionChange);
     };
-  }, []);
+  }, [reactions]);
 
   useEffect(() => {
     if (!motionEnabled) return;
@@ -207,7 +214,7 @@ export function GazePortrait() {
     : reaction === "bottom" ? "/hero/minimal/interested-down.jpg" : null;
 
   return (
-    <div className={styles.portraitControl}>
+    <div className={className ? `${styles.portraitControl} ${className}` : styles.portraitControl}>
       <div ref={portraitRef} className={styles.portraitFrame} role="img" aria-label="Alexander Lozhkin">
         <span
           className={styles.gazeFrame}

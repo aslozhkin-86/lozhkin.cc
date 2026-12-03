@@ -41,7 +41,7 @@ export function BirmarketIntro() {
 
   return (
     <>
-      <p className={styles.description}>The <button ref={triggerRef} type="button" className={styles.oldLogoTrigger} aria-haspopup="dialog" aria-controls="birmarket-old-logo-gallery" onClick={openGallery}>old logo</button> got lost in ads. The bright pink felt too narrow for a broad marketplace and worked poorly in the app. Marketing wanted to keep Birmarket recognizable. We reworked the brand system, then brought the refresh into the app for the first time.</p>
+      <p>The <button ref={triggerRef} type="button" className={styles.oldLogoTrigger} aria-haspopup="dialog" aria-controls="birmarket-old-logo-gallery" onClick={openGallery}>old logo</button> got lost in ads. The bright pink felt too narrow for a broad marketplace and worked poorly in the app. Marketing wanted to keep Birmarket recognizable. We reworked the brand system, then brought the refresh into the app for the first time.</p>
       <dialog
         ref={dialogRef}
         className={styles.oldLogoDialog}

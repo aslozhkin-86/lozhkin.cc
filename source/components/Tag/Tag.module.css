@@ -1,0 +1,15 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--v4-radius-pill);
+  background: var(--v4-color-white);
+  color: var(--v4-color-black);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-caption-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-caption-line-height);
+  letter-spacing: var(--v4-type-caption-letter-spacing);
+  white-space: nowrap;
+}

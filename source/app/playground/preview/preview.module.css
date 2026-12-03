@@ -27,3 +27,4 @@
   .elementCanvas { padding: 36px 20px; }
   .elementGrid { grid-template-columns: 1fr; }
 }
+.tagRow { display: flex; gap: 8px; }

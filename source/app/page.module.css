@@ -37,3 +37,6 @@
 @media (prefers-reduced-motion: reduce) {
   .dotGrid { will-change: auto; }
 }
+
+/* Keeps hash targets clear of the sticky top navigation. */
+.home [id] { scroll-margin-top: var(--v4-nav-height); }

@@ -1,23 +1,24 @@
+/* Figma "Portfolio v4" lime button (node 1:443). */
 .action {
   display: inline-flex;
-  min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 11px 24px;
-  border-radius: 18px;
-  background: var(--color-action-lime);
-  color: var(--color-text-inverse);
-  font-family: var(--font-family-sans);
-  font-size: var(--type-body-size);
-  font-weight: 600;
-  line-height: var(--type-body-line-height);
-  letter-spacing: var(--type-body-letter-spacing);
+  padding: 16px 36px;
+  border-radius: var(--v4-radius-button);
+  background: var(--v4-color-lime);
+  color: var(--v4-color-black);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+  white-space: nowrap;
   text-decoration: none;
   transition: filter 160ms ease;
 }
 
 .action:hover { filter: brightness(1.1); }
-.action:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 4px; }
+.action:focus-visible { outline: 2px solid var(--v4-color-white); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .action { transition: none; }
