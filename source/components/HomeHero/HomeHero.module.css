@@ -87,3 +87,14 @@
 @media (prefers-reduced-motion: reduce) {
   .profile { animation: none; }
 }
+
+/* Mouse drag (PreviewRail): grab over the gaps, grabbing anywhere while dragging. */
+@media (hover: hover) and (pointer: fine) {
+  .previews { cursor: grab; }
+
+  .previews[data-dragging],
+  .previews[data-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+}

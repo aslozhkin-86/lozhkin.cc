@@ -38,8 +38,10 @@
 
 /*
  * Hover scrim (Figma 1:345): a progressive background blur from 0 at the top to 60 px at the bottom,
- * then an even 50% black. Each layer fades itself in: fading a shared parent would make the browser
- * blur nothing until the fade ends, which read as a delay.
+ * then an even 50% black. Each layer blurs what the layers before it already blurred and stays on
+ * from its band to the bottom, so the blur grows smoothly. (Separate bands that crossfade mix a sharp
+ * and a blurred copy of the photo, which shows as ghosted edges.) Each layer also fades itself in:
+ * fading a shared parent would make the browser blur nothing until the fade ends.
  */
 .scrim {
   position: absolute;
@@ -56,19 +58,19 @@
 }
 
 .blur {
-  -webkit-mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--peak), transparent var(--to));
-  mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--peak), transparent var(--to));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
+  mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
   backdrop-filter: blur(var(--blur));
   -webkit-backdrop-filter: blur(var(--blur));
 }
 
-.blur:nth-child(1) { --blur: 8.6px; --from: 0%; --peak: 14.3%; --to: 28.6%; }
-.blur:nth-child(2) { --blur: 17.1px; --from: 14.3%; --peak: 28.6%; --to: 42.9%; }
-.blur:nth-child(3) { --blur: 25.7px; --from: 28.6%; --peak: 42.9%; --to: 57.1%; }
-.blur:nth-child(4) { --blur: 34.3px; --from: 42.9%; --peak: 57.1%; --to: 71.4%; }
-.blur:nth-child(5) { --blur: 42.9px; --from: 57.1%; --peak: 71.4%; --to: 85.7%; }
-.blur:nth-child(6) { --blur: 51.4px; --from: 71.4%; --peak: 85.7%; --to: 100%; }
-.blur:nth-child(7) { --blur: 60px; --from: 85.7%; --peak: 100%; --to: 100%; }
+.blur:nth-child(1) { --blur: 8.6px; --from: 0.0%; --to: 14.3%; }
+.blur:nth-child(2) { --blur: 14.8px; --from: 14.3%; --to: 28.6%; }
+.blur:nth-child(3) { --blur: 19.2px; --from: 28.6%; --to: 42.9%; }
+.blur:nth-child(4) { --blur: 22.7px; --from: 42.9%; --to: 57.1%; }
+.blur:nth-child(5) { --blur: 25.7px; --from: 57.1%; --to: 71.4%; }
+.blur:nth-child(6) { --blur: 28.4px; --from: 71.4%; --to: 85.7%; }
+.blur:nth-child(7) { --blur: 30.9px; --from: 85.7%; --to: 100.0%; }
 
 .shade { background: var(--v4-color-scrim); }
 
@@ -115,18 +117,18 @@
 
 .card[data-has-title] .extraTag { transform: translateY(8px); }
 
-/* Hover or keyboard focus: blur in, the block rises, the title and then each extra tag come out of a light blur. */
-.card[data-has-title]:focus-visible :is(.blur, .shade) {
+/* Hover, keyboard focus, or the first tap on a touch screen: blur in, the block rises, the title and then each extra tag come out of a light blur. */
+.card[data-has-title]:is(:focus-visible, [data-active]) :is(.blur, .shade) {
   opacity: 1;
   transition: opacity var(--in);
 }
 
-.card[data-has-title]:focus-visible .content {
+.card[data-has-title]:is(:focus-visible, [data-active]) .content {
   transform: none;
   transition: transform var(--in);
 }
 
-.card[data-has-title]:focus-visible :is(.title, .extraTag) {
+.card[data-has-title]:is(:focus-visible, [data-active]) :is(.title, .extraTag) {
   opacity: 1;
   filter: none;
   transform: none;
@@ -134,7 +136,7 @@
   transition-delay: calc(60ms * var(--stagger));
 }
 
-.card[data-has-title]:focus-visible .extraTag { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
+.card[data-has-title]:is(:focus-visible, [data-active]) .extraTag { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
 
 @media (hover: hover) and (pointer: fine) {
   .card[data-has-title]:hover :is(.blur, .shade) {

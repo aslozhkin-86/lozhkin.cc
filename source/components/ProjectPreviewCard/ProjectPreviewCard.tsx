@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 
 import { smoothClipPath } from "../SmoothCorners/smoothCorners";
 import { Tag } from "../Tag";
@@ -24,13 +24,47 @@ const shape = {
   "--card-clip-compact": smoothClipPath(200, 267, 24),
 } as CSSProperties;
 
-/* Progressive blur (Figma: 0 at the top, 60 at the bottom): seven layers, each sharpest in its own band. */
+/* Progressive blur (Figma: 0 at the top, 60 at the bottom): seven compounding layers, see the CSS. */
 const blurLayers = [1, 2, 3, 4, 5, 6, 7];
+
+/** Scrolls to a same-page anchor smoothly (instantly under reduced motion) and records the hash without a jump. */
+function scrollToAnchor(hash: string) {
+  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!target) return false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  history.pushState(null, "", hash);
+  return true;
+}
 
 /** Figma "Portfolio v4" card preview (node 1:363): Default and Hover states. */
 export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPreviewCardProps) {
   const contentRef = useRef<HTMLSpanElement>(null);
   const firstTagRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  /* Touch screens have no hover: the first tap shows the Hover state, the second follows the link. */
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    if (!active) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!cardRef.current?.contains(event.target as Node)) setActive(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [active]);
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (title && !canHover && !active) {
+      event.preventDefault();
+      setActive(true);
+      return;
+    }
+    setActive(false);
+    if (href?.startsWith("#") && scrollToAnchor(href)) event.preventDefault();
+  };
 
   /* In the default state the block sits lower, so the first tag rests at the bottom; on hover it rises into place. */
   useLayoutEffect(() => {
@@ -81,5 +115,9 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
   );
 
   const shared = { className: styles.card, style: shape, "data-has-title": title ? "" : undefined };
-  return href ? <a {...shared} href={href}>{content}</a> : <div {...shared}>{content}</div>;
+  return href ? (
+    <a {...shared} ref={cardRef} href={href} data-active={active ? "" : undefined} draggable={false} onClick={handleClick}>{content}</a>
+  ) : (
+    <div {...shared}>{content}</div>
+  );
 }

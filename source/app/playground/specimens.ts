@@ -73,7 +73,7 @@ export const specimens = [
     id: "home-hero",
     group: "Homepage",
     name: "Homepage hero",
-    description: "The v4 hero: the still profile photo with smoothed corners, the heading, experience line and the row of project preview cards. The row drifts slowly sideways until you hover, touch or scroll it; hover a card for the title, click to scroll to the project.",
+    description: "The v4 hero: the still profile photo with smoothed corners, the heading, experience line and the row of project preview cards. The row drifts slowly sideways until you hover, touch, drag or scroll it; drag it with the mouse. Hover a card for the title (on a phone, the first tap), click to scroll smoothly to the project.",
     source: "components/HomeHero/HomeHero.tsx + components/HomeHero/PreviewRail.tsx",
   },
   {
