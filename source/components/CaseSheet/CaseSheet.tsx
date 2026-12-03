@@ -7,8 +7,6 @@ import { PageSheet } from "../PageSheet/PageSheet";
 import styles from "./CaseSheet.module.css";
 
 export type CaseSheetProps = {
-  /** Short project name in the bar (desktop only). */
-  barTitle: string;
   title: string;
   /** Where Close leads when the page was not opened from this site; otherwise Close goes back. */
   closeHref: string;
@@ -20,10 +18,11 @@ export type CaseSheetProps = {
 
 /**
  * Figma "Portfolio v4" case study page (node 6:6739), on a PageSheet: a separate route that looks and opens like the v4 Popup.
+ * The bar starts empty; the page title fades into it once the visitor has scrolled 200 px (desktop: the mobile bar has no title).
  */
-export function CaseSheet({ barTitle, title, closeHref, readingTime, artwork, children }: CaseSheetProps) {
+export function CaseSheet({ title, closeHref, readingTime, artwork, children }: CaseSheetProps) {
   return (
-    <PageSheet barTitle={barTitle} closeHref={closeHref} dots className={styles.sheet}>
+    <PageSheet barTitle={title} barTitleAfterScroll={200} closeHref={closeHref} dots className={styles.sheet}>
       <header className={styles.hero} style={{ "--artwork-ratio": artwork.height / artwork.width } as CSSProperties}>
         <Image className={styles.artwork} src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} sizes="100vw" priority />
         <h1 className={styles.title}>{title}</h1>

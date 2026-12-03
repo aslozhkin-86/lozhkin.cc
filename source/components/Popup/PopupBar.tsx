@@ -1,12 +1,14 @@
 "use client";
 
-import type { MouseEvent, Ref } from "react";
+import { useEffect, useState, type MouseEvent, type Ref } from "react";
 
 import styles from "./PopupBar.module.css";
 
 type PopupBarProps = {
   /** Shown on desktop only (Figma 6:83); the mobile bar (6:222) shows only Close. */
   title: string;
+  /** Hide the title until the page has scrolled this far (px), then fade it in; it fades out again above. */
+  titleAfterScroll?: number;
   className?: string;
 } & (
   | { onClose: () => void; closeRef?: Ref<HTMLButtonElement>; href?: never }
@@ -34,10 +36,31 @@ function backToPrevious(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 /** Figma "Portfolio v4" popup bar (node 6:84): graphite, 56 px, the title on the left and Close on the right. */
-export function PopupBar({ title, className, href, onClose, closeRef }: PopupBarProps) {
+export function PopupBar({ title, titleAfterScroll, className, href, onClose, closeRef }: PopupBarProps) {
+  const [scrolledPast, setScrolledPast] = useState(false);
+
+  useEffect(() => {
+    if (titleAfterScroll === undefined) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolledPast(window.scrollY >= titleAfterScroll);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [titleAfterScroll]);
+
+  const titleHidden = titleAfterScroll !== undefined && !scrolledPast;
   return (
     <div className={[styles.bar, className].filter(Boolean).join(" ")}>
-      <span className={styles.title}>{title}</span>
+      <span className={styles.title} data-hidden={titleHidden ? "" : undefined} aria-hidden={titleHidden || undefined}>{title}</span>
       {href !== undefined ? (
         <a className={styles.close} href={href} onClick={backToPrevious}><CloseLabel /></a>
       ) : (

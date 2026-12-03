@@ -40,7 +40,7 @@ function BirmarketStatusBlock() {
 
 export function BirmarketGrowthArticle() {
   return (
-    <CaseSheet barTitle="Birmarket" title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
+    <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
         <p>We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first.</p>
       </CaseParagraph>
