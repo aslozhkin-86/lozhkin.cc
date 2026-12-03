@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useRef, type ReactElement, type ReactNode } from "react";
 
 const SPEED = 18; // px per second: slow enough to read as a hint, not a carousel
 const START_DELAY = 1200; // after the hero has entered
-const EDGE_PAUSE = 1600; // rest at each end before turning back
 const IDLE_RESUME = 2500; // after the visitor's last hover, touch, wheel or scroll
+const COPIES = 3; // the cards, then two copies: the visitor stays in the middle one
 
 /**
- * The hero's row of project cards. It drifts slowly sideways, back and forth, to show that it scrolls.
- * Any hover, touch, focus, wheel, drag or manual scroll pauses it; it resumes from there after a short idle.
- * With a mouse, the row can be dragged sideways with the left button held; it glides on briefly after release.
- * Off when reduced motion is requested, while the row is out of view, or when everything fits.
+ * The hero's row of project cards. It loops: the cards repeat endlessly in both directions. The row holds three
+ * identical sets and keeps the visitor in the middle one, jumping by one set width (invisibly) when they scroll
+ * into an outer copy. The copies are hidden from screen readers and keyboard focus.
+ * It drifts slowly sideways to show that it scrolls. Any hover, touch, focus, wheel, drag or manual scroll pauses
+ * it; it resumes from there after a short idle. With a mouse, the row can be dragged sideways with the left button
+ * held; it glides on briefly after release. The drift is off when reduced motion is requested or while the row is
+ * out of view.
  */
 export function PreviewRail({ className, label, children }: { className?: string; label: string; children: ReactNode }) {
   const ref = useRef<HTMLUListElement>(null);
@@ -23,11 +26,39 @@ export function PreviewRail({ className, label, children }: { className?: string
 
     let frame = 0;
     let last = 0;
-    let position = rail.scrollLeft;
-    let direction = 1;
     let holdUntil = performance.now() + START_DELAY;
     let hovered = false;
     let visible = false;
+
+    /* One set of cards: from the first card to the first card of the next copy. */
+    let setWidth = 0;
+    const measure = () => {
+      const items = rail.children;
+      const count = items.length / COPIES;
+      const first = items[0] as HTMLElement | undefined;
+      const next = items[count] as HTMLElement | undefined;
+      const previous = setWidth;
+      setWidth = first && next ? next.offsetLeft - first.offsetLeft : 0;
+      if (!setWidth) return;
+      // Start in the middle copy, or keep the same place in it after a resize.
+      const offset = previous ? rail.scrollLeft - previous : 0;
+      rail.scrollLeft = setWidth + offset;
+      position = rail.scrollLeft;
+    };
+    let position = 0;
+    let drag: { id: number; x: number; scroll: number; moved: boolean; lastX: number; lastTime: number; velocity: number } | null = null;
+
+    /* Back to the middle copy when the visitor reaches half a set into an outer one. */
+    const wrap = () => {
+      if (!setWidth) return;
+      let shift = 0;
+      if (rail.scrollLeft < setWidth * 0.5) shift = setWidth;
+      else if (rail.scrollLeft > setWidth * 1.5) shift = -setWidth;
+      if (!shift) return;
+      rail.scrollLeft += shift;
+      position += shift;
+      if (drag) drag.scroll += shift;
+    };
 
     const running = () => visible && !hovered && !reducedMotion.matches && !document.hidden;
 
@@ -36,18 +67,13 @@ export function PreviewRail({ className, label, children }: { className?: string
       if (!running()) return;
       const elapsed = last ? Math.min(now - last, 64) : 0;
       last = now;
-      const max = rail.scrollWidth - rail.clientWidth;
       if (rail.querySelector("[data-active]")) holdUntil = now + IDLE_RESUME; // a tapped card stays put
-      if (max > 1 && now >= holdUntil) {
+      if (setWidth && now >= holdUntil) {
         // The visitor scrolled: continue from where they left it.
         if (Math.abs(rail.scrollLeft - position) > 2) position = rail.scrollLeft;
-        position += (direction * SPEED * elapsed) / 1000;
-        if (position >= max || position <= 0) {
-          position = Math.min(Math.max(position, 0), max);
-          direction = position >= max ? -1 : 1;
-          holdUntil = now + EDGE_PAUSE;
-        }
+        position += (SPEED * elapsed) / 1000;
         rail.scrollLeft = position;
+        wrap();
       }
       frame = requestAnimationFrame(tick);
     };
@@ -78,7 +104,6 @@ export function PreviewRail({ className, label, children }: { className?: string
     const sync = () => (running() ? start() : stop());
 
     /* Mouse drag. A drag of more than a few pixels swallows the click, so letting go over a card does not open it. */
-    let drag: { id: number; x: number; scroll: number; moved: boolean; lastX: number; lastTime: number; velocity: number } | null = null;
     let glide = 0;
     const stopGlide = () => {
       cancelAnimationFrame(glide);
@@ -133,12 +158,19 @@ export function PreviewRail({ className, label, children }: { className?: string
     };
     const preventNativeDrag = (event: DragEvent) => event.preventDefault();
 
+    // The copies stay out of the tab order (aria-hidden on their items keeps them from screen readers).
+    for (const link of Array.from(rail.querySelectorAll<HTMLElement>("[data-loop-copy] a, [data-loop-copy] button"))) link.tabIndex = -1;
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(rail);
+
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
     observer.observe(rail);
 
+    rail.addEventListener("scroll", wrap, { passive: true });
     rail.addEventListener("pointerenter", enter);
     rail.addEventListener("pointerleave", leave);
     rail.addEventListener("focusin", enter);
@@ -157,6 +189,8 @@ export function PreviewRail({ className, label, children }: { className?: string
       stop();
       stopGlide();
       observer.disconnect();
+      resize.disconnect();
+      rail.removeEventListener("scroll", wrap);
       rail.removeEventListener("pointerenter", enter);
       rail.removeEventListener("pointerleave", leave);
       rail.removeEventListener("focusin", enter);
@@ -173,5 +207,20 @@ export function PreviewRail({ className, label, children }: { className?: string
     };
   }, []);
 
-  return <ul ref={ref} className={className} aria-label={label}>{children}</ul>;
+  const items = Children.toArray(children);
+  const copy = (index: number) =>
+    items.map((item) =>
+      isValidElement(item)
+        ? cloneElement(item as ReactElement<Record<string, unknown>>, {
+            key: `${index}-${item.key}`,
+            ...(index === 1 ? {} : { "aria-hidden": true, "data-loop-copy": "" }),
+          })
+        : item,
+    );
+
+  return (
+    <ul ref={ref} className={className} aria-label={label}>
+      {Array.from({ length: COPIES }, (_, index) => copy(index))}
+    </ul>
+  );
 }
