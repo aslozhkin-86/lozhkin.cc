@@ -7,8 +7,7 @@
 }
 
 .goalCard,
-.statusCard,
-.resultsPlaceholder {
+.statusCard {
   border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
   corner-shape: var(--v4-corner-shape);
   background: var(--v4-color-graphite);
@@ -58,16 +57,6 @@
   height: auto;
 }
 
-.resultsPlaceholder {
-  display: grid;
-  width: 100%;
-  min-height: 400px;
-  aspect-ratio: 3 / 2;
-  place-items: center;
-}
-
-.resultsPlaceholder img { display: block; width: 60px; height: 80px; }
-
 @media (max-width: 1079px) {
   .statusBlock { grid-template-columns: minmax(0, 1fr); }
   .goalCard { padding: 20px; }
@@ -75,5 +64,4 @@
   .statusCard { aspect-ratio: auto; }
   .statusSubtitle { position: static; width: auto; padding: 20px 20px 0; text-align: left; }
   .statusCard img { position: static; margin-top: 24px; }
-  .resultsPlaceholder { min-height: 0; }
 }
