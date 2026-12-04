@@ -46,14 +46,14 @@ export function BirmarketGrowthArticle() {
       </CaseParagraph>
       <CaseParagraph>
         <h3 id="context">Context</h3>
-        <p>Birmarket was selling more, but growth was making its losses worse. New leadership needed to decide what to fix first. We reviewed the purchase journey from choosing a product to receiving an order.</p>
+        <p>Birmarket was selling more, but orders were unprofitable on average. As sales grew, so did the losses. The new leadership team didn’t yet know which parts of the purchase journey were driving those losses.</p>
       </CaseParagraph>
 
       <BirmarketStatusBlock />
 
       <CaseParagraph>
         <h3 id="my-role">My role</h3>
-        <p>As Head of Design, I led the audit across the buyer experience and fulfilment. I led the research and helped the team turn its findings into proposals we could test and take into planning.</p>
+        <p>As Head of Design, I led the audit of the purchase journey, from choosing a product to receiving an order. I oversaw the research and worked with the team to turn the findings into proposals we could test and take into planning.</p>
       </CaseParagraph>
 
       <CaseTextImageBlock>
