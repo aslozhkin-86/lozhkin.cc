@@ -59,9 +59,8 @@
 .m10StoreAward { position: absolute; top: 9.68%; left: 50%; width: 36.3%; height: auto; transform: translateX(-50%); }
 .m10StoreText { position: absolute; top: 25.48%; right: 24px; left: 24px; margin: 0; font-family: var(--v4-font-text); font-size: var(--v4-type-body-size); font-weight: var(--v4-type-text-weight); line-height: 32px; letter-spacing: var(--v4-type-body-letter-spacing); text-align: center; }
 .m10Mascot { position: absolute; top: 51.94%; left: 23.78%; width: 53.3%; height: auto; }
-.m10Transfers, .m10Reminders { position: absolute; left: 18.75%; width: 62.5%; height: auto; }
-.m10Transfers { top: 29.68%; }
-.m10Reminders { top: 31.29%; }
+/* Both app screens are 720 × 872: 360 px wide on the 576 px card, ending on its bottom edge. */
+.m10Transfers, .m10Reminders { position: absolute; top: 29.68%; left: 18.75%; width: 62.5%; height: auto; }
 .m10Art { position: absolute; inset: 0; }
 /* Animations card: no caption; four 210 px icons 20 px apart, centred in the card. */
 .m10Flows .m10Art { display: grid; place-items: center; }
@@ -143,17 +142,23 @@
   .m10MediaGrid { grid-template-columns: minmax(0, 1fr); }
   .m10MediaGrid > .projectMedia { aspect-ratio: 576 / 620; }
   /*
-   * Captions wrap on phones, so the two app screens follow the caption instead of a fixed offset. The card keeps its
-   * 576 : 620 shape (the screen is cropped at the bottom); the margin keeps the desktop position (29.68% and 31.29% of
-   * the card height) when the caption fits on the desktop number of lines. cqi here is the card's content width, which
-   * is 48 px narrower than the card, hence the px terms.
+   * Transfers and Payments cards (Figma "Portfolio v4" 23:3479): 24 px padding at the top and sides, the caption, a
+   * 24 px gap, then the app screen at the full content width, ending on the card's bottom edge. The card is as tall as
+   * its content instead of 576 : 620.
    */
-  .m10Blue { display: flex; flex-direction: column; align-items: center; padding: 24px 24px 0; }
-  .m10Blue .m10Caption { position: static; width: 100%; }
-  .m10Transfers, .m10Reminders { position: static; flex: none; width: calc(62.5cqi + 30px); }
-  .m10Transfers { margin-top: max(16px, calc(31.95cqi - 57px)); }
-  .m10Reminders { margin-top: max(16px, calc(33.68cqi - 80px)); }
-  .journey { height: 84px; border-radius: 28px; }
+  /*
+   * App Store card: a larger badge, 52% of the card instead of 36.3% (owner, 2026-12-04). The ratings wrap to three
+   * lines here, so the badge, ratings and mascot stack 24 px apart and the card is as tall as its content.
+   */
+  .m10MediaGrid > .m10Store { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 36px 24px; aspect-ratio: auto; }
+  .m10StoreAward, .m10StoreText, .m10Mascot { position: static; transform: none; }
+  .m10StoreAward { width: calc((100cqi + 48px) * 0.52); } /* cqi is the width inside the 24 px padding */
+  .m10Mascot { width: calc((100cqi + 48px) * 0.533); }
+  .m10MediaGrid > .m10Blue { display: flex; flex-direction: column; gap: 24px; padding: 24px 24px 0; aspect-ratio: auto; }
+  .m10Blue .m10Caption { position: static; }
+  /* The app screen is 80% of the card width, centred (owner, 2026-12-04); cqi is the width inside the 24 px padding. */
+  .m10Transfers, .m10Reminders { position: static; align-self: center; width: calc((100cqi + 48px) * 0.8); }
+  .journey { height: 84px; }
   .journeyItems { font-size: 24px; line-height: 32px; gap: 18px; padding-inline: 9px; }
   .journeyStep { gap: 18px; }
   .deliveryRow { grid-template-columns: minmax(0, 1fr); }

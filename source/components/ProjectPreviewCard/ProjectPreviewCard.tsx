@@ -23,10 +23,13 @@ export type ProjectPreviewCardProps = {
   linkLabel?: string;
 };
 
-/* Figma sizes with 24 px corners at 60% smoothing: 300 × 400, and 200 × 267 below 1080 px. */
+/*
+ * 270 × 360 with 24 px corners, and 240 × 320 with 20 px corners below 1080 px; 60% smoothing (owner, 2026-12-04).
+ * clip-path cannot read CSS variables, so the radii repeat --v4-radius-card from styles/tokens.css: change both together.
+ */
 const shape = {
-  "--card-clip": smoothClipPath(300, 400, 24),
-  "--card-clip-compact": smoothClipPath(200, 267, 24),
+  "--card-clip": smoothClipPath(270, 360, 24),
+  "--card-clip-compact": smoothClipPath(240, 320, 20),
 } as CSSProperties;
 
 /* Progressive blur (Figma: 0 at the top, 60 at the bottom): seven compounding layers, see the CSS. */
@@ -114,7 +117,7 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
   const content = (
     <span className={styles.frame} data-empty={image ? undefined : ""}>
       {image ? (
-        <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 200px, 300px" />
+        <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 240px, 270px" />
       ) : null}
       {title ? (
         <span className={styles.scrim} aria-hidden="true">

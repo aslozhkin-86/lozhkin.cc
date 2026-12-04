@@ -123,6 +123,9 @@
   :root {
     --v4-type-heading-size: 48px;
     --v4-type-heading-line-height: 48px;
+    /* Smaller corners below 1080 px on every page (owner, 2026-12-04). The fixed-size card and portrait paths in ProjectPreviewCard and HomeHero repeat these numbers. */
+    --v4-radius-media: 24px;
+    --v4-radius-card: 20px;
     --v4-radius-photo: 24px;
     --v4-grid-margin: 16px;
   }

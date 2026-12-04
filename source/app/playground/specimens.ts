@@ -45,7 +45,7 @@ export const specimens = [
     id: "info-page",
     group: "Navigation",
     name: "Information page",
-    description: "The shared reading shell used by Work, About, Speaking, and Contact.",
+    description: "The shared reading shell used by About and Speaking.",
     source: "components/InfoPage/InfoPage.tsx",
   },
   {

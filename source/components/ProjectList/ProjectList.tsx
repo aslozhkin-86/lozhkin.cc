@@ -43,11 +43,11 @@ export function ProjectList() {
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Blue}`}>
                   <M10CardCaption title="Transfer flow redesign">−40% support requests about transfers</M10CardCaption>
-                  <Image alt="m10 Transfers screen with recent transfers" className={styles.m10Transfers} src="/homepage/m10/transfers.png" width={720} height={872} sizes="(max-width: 1079px) 62vw, 360px" />
+                  <Image alt="m10 Transfers screen with recent transfers" className={styles.m10Transfers} src="/homepage/m10/transfers.png" width={720} height={872} sizes="(max-width: 1079px) 80vw, 360px" />
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Blue}`}>
                   <M10CardCaption title="Payment templates and reminders">+80% payments, +11% retention<br />82% of payments made via templates</M10CardCaption>
-                  <Image alt="Upcoming payments with reminders for a loan, a phone bill and rent" className={styles.m10Reminders} src="/homepage/m10/reminders.png" width={720} height={624} sizes="(max-width: 1079px) 62vw, 360px" />
+                  <Image alt="Upcoming payments with reminders for a loan, a phone bill and rent" className={styles.m10Reminders} src="/homepage/m10/reminders.png" width={720} height={872} sizes="(max-width: 1079px) 80vw, 360px" />
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Flows}`}>
                   <div className={styles.m10Art}>

@@ -16,7 +16,7 @@ export default function Home() {
       <main>
         <HomeHero />
         <ProjectList />
-        <HomepageHighlights showScope={false} />
+        <HomepageHighlights />
         <SpeakingSection />
         <OtherProjects />
       </main>

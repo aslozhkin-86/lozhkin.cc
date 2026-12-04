@@ -14,7 +14,7 @@ export default function AboutPage() {
     <p>I have 15+ years of experience across fintech, e-commerce, and data-heavy products. I work across strategy and hands-on product design, and I’ve built and led multidisciplinary design teams of up to 16 people.</p>
     <section>
       <h2>Explore</h2>
-      <p><a href="/work">Selected work</a> · <a href="/contact">Contact</a></p>
+      <p><a href="/contact">Contact</a></p>
     </section>
   </InfoPage>;
 }

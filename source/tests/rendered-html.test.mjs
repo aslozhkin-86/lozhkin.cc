@@ -30,7 +30,8 @@ test("server-renders the portfolio homepage", async () => {
   const html = await response.text();
   assert.match(html, /Alexander Lozhkin/);
   assert.match(html, /aria-label="Main navigation"/);
-  assert.match(html, /Hi! I am Alex/);
+  assert.match(html, /I’m Alex,<br\/?>product design lead/);
+  assert.doesNotMatch(html, /Hi! I am Alex/);
   assert.match(html, /Superpowers/);
   assert.match(html, /id="birmarket-2027"/);
   assert.match(html, /homepage\/birmarket\/vision-2027\/catalog\.png/);
@@ -59,6 +60,8 @@ test("server-renders the portfolio homepage", async () => {
     "yandex-delivery", "dolfin", "dota", "bright-view", "yandex-maps"]) {
     assert.match(heroRow, new RegExp(`homepage/previews/${name}\\.jpg`));
   }
+  // One card size for the hero row and Speaking (270 × 360, 240 × 320 below 1080 px): no size variants.
+  assert.doesNotMatch(html, /data-size=/);
   for (const [, anchor] of heroRow.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${anchor}"`));
   for (const link of [/dribbble\.com\/shots\/27360715-/, /dribbble\.com\/shots\/27361693-/, /www\.youtube\.com\/live\/O_4V_bdwSB8/]) {
     assert.match(heroRow, new RegExp(`href="https://${link.source}[^"]*"[^>]*target="_blank"`));
@@ -76,9 +79,9 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /Birmarket design audit/);
   assert.doesNotMatch(html, /from audit to action/);
   assert.match(html, /We audited the main shopping journeys/);
-  assert.match(html, /homepage\/birmarket\/audit-teaser\.png/);
-  // The audit teaser image opens the case as well as “Read the case”.
-  assert.match(html, /<a[^>]*href="\/projects\/birmarket\/breaking-the-inertia"[^>]*>(?:(?!<\/a>)[\s\S])*audit-teaser/);
+  // The audit teaser shows the case page's artwork and opens the case as well as “Read the case”.
+  assert.doesNotMatch(html, /audit-teaser/);
+  assert.match(html, /<a[^>]*href="\/projects\/birmarket\/breaking-the-inertia"[^>]*>(?:(?!<\/a>)[\s\S])*projects\/birmarket\/inertia\/hero-artwork\.jpg/);
   assert.match(html, /aria-haspopup="dialog"[^>]*>old pink logo<\/button> got lost in ads/);
   assert.match(html, /consistent across every touchpoint<\/p>/);
   assert.match(html, /<dialog[^>]+id="birmarket-old-logo-gallery"/);
@@ -287,7 +290,6 @@ test("the Birmarket article remains available from the homepage", async () => {
 test("public pages expose self canonicals and a factual person identity", async () => {
   for (const pathname of [
     "/",
-    "/work",
     "/about",
     "/speaking",
     "/contact",
@@ -319,19 +321,25 @@ test("discovery files list only released site pages", async () => {
   const sitemap = await readFile(new URL("../dist/client/sitemap.xml", import.meta.url), "utf8");
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Sitemap: https:\/\/lozhkin.cc\/sitemap.xml$/m);
-  for (const pathname of ["/", "/work", "/about", "/speaking", "/contact", "/projects/birmarket", "/projects/birmarket/breaking-the-inertia"]) {
+  for (const pathname of ["/", "/about", "/speaking", "/contact", "/projects/birmarket", "/projects/birmarket/breaking-the-inertia"]) {
     assert.ok(sitemap.includes(`<loc>https://lozhkin.cc${pathname}</loc>`));
   }
-  assert.doesNotMatch(sitemap, /playground|projects\/m10|vision-2027/);
+  assert.doesNotMatch(sitemap, /playground|projects\/m10|vision-2027|lozhkin\.cc\/work/);
 });
 
-test("the homepage navigation links to four readable pages", async () => {
+test("the homepage bar links to Contact and LinkedIn; the info pages stay readable", async () => {
   const home = await (await render()).text();
-  assert.match(home, /aria-label="Main navigation"/);
+  const nav = home.match(/<nav[^>]*aria-label="Main navigation"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav);
   assert.doesNotMatch(home, /<dialog[^>]+id="site-menu"/);
-  assert.match(home, /href="\/work"[^>]*>For agents<\/a>/);
-  assert.match(home, /href="\/contact"[^>]*>Contact<\/a>/);
-  for (const pathname of ["/work", "/about", "/speaking"]) {
+  assert.match(nav, /href="\/contact"[^>]*>Contact<\/a>/);
+  assert.match(nav, /href="https:\/\/www\.linkedin\.com\/in\/alexanderlozhkin\/"[^>]*>LinkedIn<\/a>/);
+  // No menu button: on mobile the bar keeps only Contact.
+  assert.doesNotMatch(nav, /<button\b/);
+  // The “For agents” page was removed on 2026-12-04.
+  assert.doesNotMatch(home, /href="\/work"|For agents/);
+  assert.equal((await render("/work")).status, 404);
+  for (const pathname of ["/about", "/speaking"]) {
     const response = await render(pathname);
     assert.equal(response.status, 200, `${pathname} should render`);
     const html = await response.text();
@@ -339,17 +347,8 @@ test("the homepage navigation links to four readable pages", async () => {
     assert.match(html, /aria-label="Portfolio pages"/);
     assert.equal((html.match(/aria-current="page"/g) ?? []).length, 1);
     assert.match(html, /<h1[^>]*>/);
+    assert.doesNotMatch(html, /href="\/work"/);
   }
-  const work = await (await render("/work")).text();
-  assert.match(work, /<h1>Projects over time<\/h1>/);
-  assert.match(work, /href="\/work" aria-current="page">Work<\/a>/);
-  assert.equal((work.match(/<li\b/g) ?? []).length, 47);
-  assert.match(work, /<h2 id="year-2026">2026<\/h2>/);
-  assert.match(work, /<h2 id="year-2011">2011<\/h2>/);
-  assert.ok(work.indexOf('id="year-2026"') < work.indexOf('id="year-2011"'));
-  assert.match(work, /product page, cart and checkout redesign/);
-  assert.match(work, /City entertainment portal centred on discussion forums and video/);
-  assert.doesNotMatch(work, /href="\/projects\//);
 });
 
 test("the dev-only Playground is absent from the production build", async () => {

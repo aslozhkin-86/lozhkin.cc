@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { CaseArticleReveal } from "../CaseStudyPage/CaseArticleReveal";
 import { PageCopyright } from "../PageCopyright/PageCopyright";
@@ -23,7 +23,7 @@ export type CaseSheetProps = {
 export function CaseSheet({ title, closeHref, readingTime, artwork, children }: CaseSheetProps) {
   return (
     <PageSheet barTitle={title} barTitleAfterScroll={200} closeHref={closeHref} dots className={styles.sheet}>
-      <header className={styles.hero} style={{ "--artwork-ratio": artwork.height / artwork.width } as CSSProperties}>
+      <header className={styles.hero}>
         <Image className={styles.artwork} src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} sizes="100vw" priority />
         <h1 className={styles.title}>{title}</h1>
         {readingTime ? (

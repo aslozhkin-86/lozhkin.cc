@@ -15,12 +15,9 @@
 }
 
 .title {
+  composes: heading from "../../styles/typography.module.css";
   grid-area: title;
   margin: 0;
-  font-family: var(--v4-font-display);
-  font-size: var(--v4-type-heading-size);
-  font-weight: var(--v4-type-heading-weight);
-  line-height: var(--v4-type-heading-line-height);
   text-wrap: balance;
 }
 

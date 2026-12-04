@@ -14,13 +14,16 @@ type CaseImage = {
 function ImageFigure({ image, size }: { image: CaseImage; size: "small" | "big" }) {
   return (
     <figure className={styles.figure}>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes={size === "small" ? "(max-width: 1079px) calc(100vw - 48px), 600px" : "(max-width: 1079px) calc(100vw - 48px), 1160px"}
-      />
+      {/* The frame, not the image, carries the rounded corners. */}
+      <span className={styles.frame}>
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          sizes={size === "small" ? "(max-width: 1079px) calc(100vw - 48px), 600px" : "(max-width: 1079px) calc(100vw - 48px), 1160px"}
+        />
+      </span>
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
   );

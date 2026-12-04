@@ -8,10 +8,11 @@ import { PreviewRail } from "../PreviewRail";
 
 const photo = (name: string) => ({ src: `/homepage/previews/${name}.jpg`, alt: "", width: 600, height: 800 });
 
-/* Figma portrait: 120 px with 20 px corners, 88 px with 24 px corners below 1080 px; 60% smoothing. */
+/* Figma portrait: 120 px with 20 px corners; 88 px with 20 px corners below 1080 px (owner, 2026-12-04); 60% smoothing.
+   clip-path cannot read CSS variables, so the radius is written here; --v4-radius-card in styles/tokens.css is its mobile twin. */
 const portraitShape = {
   "--portrait-clip": smoothClipPath(120, 120, 20),
-  "--portrait-clip-compact": smoothClipPath(88, 88, 24),
+  "--portrait-clip-compact": smoothClipPath(88, 88, 20),
 } as CSSProperties;
 
 const scroll = "Scroll";
@@ -31,7 +32,7 @@ const previews: (ProjectPreviewCardProps & { key: string })[] = [
   { key: "m10-digital-card", title: "Digital card that gives people nothing but fun", tags: ["Fintech"], linkLabel: "Soon", image: photo("m10-digital-card") },
   { key: "yandex-delivery", title: "One delivery model for Yandex Market, with clear rules for every option", tags: ["Marketplace"], href: "#yandex-market", linkLabel: scroll, image: photo("yandex-delivery") },
   { key: "dolfin", title: "White-label wealth management platform for the UK market", tags: ["Trading", "B2B"], href: "#dolfin-portfolio", linkLabel: scroll, image: photo("dolfin") },
-  { key: "dota", title: "Live Dota 2 tournament stats in a Twitch extension", tags: ["Gaming", "B2B"], href: "https://dribbble.com/shots/27360715-Live-analytics-for-Dota-2-tournaments", linkLabel: goTo, image: photo("dota") },
+  { key: "dota", title: "Live Dota 2 tournament stats in a Twitch extension", tags: ["Gaming"], href: "https://dribbble.com/shots/27360715-Live-analytics-for-Dota-2-tournaments", linkLabel: goTo, image: photo("dota") },
   { key: "bright-view", title: "Web app for deploying and managing HPC clusters", tags: ["Tools", "B2B"], href: "#bright-view", linkLabel: scroll, image: photo("bright-view") },
   { key: "yandex-maps", title: "Crowdsourced map editor for the Yandex Maps community", tags: ["Tools"], href: "#yandex-maps", linkLabel: scroll, image: photo("yandex-maps") },
 ];
@@ -44,7 +45,7 @@ export function HomeHero() {
         <span className={styles.portrait} style={portraitShape}>
           <Image src="/homepage/profile.jpg" alt="Alexander Lozhkin" width={240} height={240} sizes="120px" priority />
         </span>
-        <h1 className={styles.title}>Hi! I am Alex,<br />product design lead</h1>
+        <h1 className={styles.title}>I’m Alex,<br />product design lead</h1>
         <div className={styles.experience} aria-label="Experience">
           <p>15 years in design</p>
           <p>6 years leading teams</p>

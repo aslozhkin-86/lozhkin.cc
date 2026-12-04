@@ -11,11 +11,8 @@
 }
 
 .heading {
+  composes: heading from "../../styles/typography.module.css";
   padding-block: 64px;
-  font-family: var(--v4-font-display);
-  font-size: var(--v4-type-heading-size);
-  font-weight: var(--v4-type-heading-weight);
-  line-height: var(--v4-type-heading-line-height);
 }
 
 /* A 365 px text column, 24 px gap, then the artwork card (767 × 575 at 1280); 64 px between rows. */

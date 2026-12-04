@@ -6,13 +6,10 @@
 }
 
 .heading {
+  composes: heading from "../../styles/typography.module.css";
   width: min(var(--v4-grid-content), 100% - 2 * var(--v4-grid-margin));
   margin: 0 auto;
   padding-block: 64px 58px; /* the row adds 6 px of focus-ring room */
-  font-family: var(--v4-font-display);
-  font-size: var(--v4-type-heading-size);
-  font-weight: var(--v4-type-heading-weight);
-  line-height: var(--v4-type-heading-line-height);
 }
 
 /* The row bleeds to the screen edge: 8 px gaps and 8 px from the edge, as at 1280 in Figma. */

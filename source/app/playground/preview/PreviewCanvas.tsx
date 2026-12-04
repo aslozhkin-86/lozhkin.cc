@@ -34,7 +34,7 @@ function HomeSpecimen({ specimen }: { specimen: HomeSpecimenId }) {
   const component = {
     "home-hero": <HomeHero />,
     "top-navigation": null,
-    superpowers: <HomepageHighlights showScope={false} />,
+    superpowers: <HomepageHighlights />,
     companies: <CompanyHistory />,
     featured: <ProjectList />,
     speaking: <SpeakingSection />,
@@ -102,7 +102,7 @@ export function PreviewCanvas() {
       <p>Alexander Lozhkin is a Product Design Lead based in Batumi, Georgia.</p>
       <section>
         <h2>Explore</h2>
-        <p><a href="/work">Selected work</a> · <a href="/contact">Contact</a></p>
+        <p><a href="/contact">Contact</a></p>
       </section>
     </InfoPage>;
   }

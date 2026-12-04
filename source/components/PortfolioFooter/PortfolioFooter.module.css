@@ -18,11 +18,8 @@
 }
 
 .heading {
+  composes: heading from "../../styles/typography.module.css";
   margin: 77px 0 0;
-  font-family: var(--v4-font-display);
-  font-size: var(--v4-type-heading-size);
-  font-weight: var(--v4-type-heading-weight);
-  line-height: var(--v4-type-heading-line-height);
 }
 
 /* No mobile frame in Figma: the same composition on the 16 px margin with the 48/48 type and tighter spacing. */

@@ -5,11 +5,8 @@
 }
 
 .list {
+  composes: heading from "../../styles/typography.module.css";
   list-style: none;
-  font-family: var(--v4-font-display);
-  font-size: var(--v4-type-heading-size);
-  font-weight: var(--v4-type-heading-weight);
-  line-height: var(--v4-type-heading-line-height);
 }
 
 .line { overflow-wrap: anywhere; }

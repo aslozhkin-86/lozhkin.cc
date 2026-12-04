@@ -7,8 +7,8 @@
   position: relative;
   display: block;
   flex: none;
-  width: 300px;
-  height: 400px;
+  width: 270px;
+  height: 360px;
   /* Only shapes the focus ring; the frame below cuts the smoothed corners. */
   border-radius: var(--v4-radius-card);
   color: var(--v4-color-white);
@@ -25,7 +25,7 @@ button.card {
   cursor: default;
 }
 
-/* The exact Figma shape (24 px, 60% smoothing). No fill under the photo, so no light fringe at the corners. */
+/* The exact smoothed shape (24 px, 60% smoothing). No fill under the photo, so no light fringe at the corners. */
 .frame {
   position: absolute;
   inset: 0;
@@ -198,8 +198,8 @@ button.card {
 
 @media (max-width: 1079px) {
   .card {
-    width: 200px;
-    height: 267px;
+    width: 240px;
+    height: 320px;
   }
 
   .frame { clip-path: var(--card-clip-compact); }

@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import styles from "./InfoPage.module.css";
 
 const pages = [
-  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Speaking", href: "/speaking" },
   { label: "Contact", href: "/contact" },

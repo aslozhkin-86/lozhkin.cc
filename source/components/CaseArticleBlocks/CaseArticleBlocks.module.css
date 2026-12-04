@@ -27,7 +27,9 @@
 
 .bigImage { width: 100%; }
 .figure { width: 100%; margin: 0; }
-.figure img { display: block; width: 100%; height: auto; border-radius: 40px; corner-shape: var(--corner-shape); }
+/* The site's 32 px media corners at 60% smoothing, on the frame around the image. */
+.frame { display: block; overflow: hidden; border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale)); corner-shape: var(--v4-corner-shape); }
+.frame img { display: block; width: 100%; height: auto; }
 .figure figcaption { max-width: 600px; margin: 16px auto 0; font-size: var(--type-small-size); line-height: var(--type-small-line-height); }
 
 @media (max-width: 1079px) {

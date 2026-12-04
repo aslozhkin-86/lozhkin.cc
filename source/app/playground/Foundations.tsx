@@ -66,9 +66,9 @@ type TypeStyle = {
 };
 
 const v4TypeStyles: TypeStyle[] = [
-  { name: "v4 Heading", detail: "Bricolage Grotesque ExtraBold · 68 / 70 · mobile 48 / 48", sample: "I am Alex, product design lead", family: "var(--v4-font-display)", size: "var(--v4-type-heading-size)", lineHeight: "var(--v4-type-heading-line-height)", weight: "var(--v4-type-heading-weight)" },
+  { name: "v4 Heading", detail: "Bricolage Grotesque ExtraBold · 68 / 70 · mobile 48 / 48", sample: "I’m Alex, product design lead", family: "var(--v4-font-display)", size: "var(--v4-type-heading-size)", lineHeight: "var(--v4-type-heading-line-height)", weight: "var(--v4-type-heading-weight)" },
   { name: "v4 Body", detail: "Inter Medium · 22 / 24 · −2%", sample: "We audited the main shopping journeys to see where people got stuck.", family: "var(--v4-font-text)", size: "var(--v4-type-body-size)", lineHeight: "var(--v4-type-body-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-body-letter-spacing)" },
-  { name: "v4 Navigation", detail: "Inter Medium · 18 / 20 · −2%", sample: "Contact   LinkedIn   For agents", family: "var(--v4-font-text)", size: "var(--v4-type-nav-size)", lineHeight: "var(--v4-type-nav-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-nav-letter-spacing)" },
+  { name: "v4 Navigation", detail: "Inter Medium · 18 / 20 · −2%", sample: "Contact   LinkedIn", family: "var(--v4-font-text)", size: "var(--v4-type-nav-size)", lineHeight: "var(--v4-type-nav-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-nav-letter-spacing)" },
   { name: "v4 Caption", detail: "Inter Medium · 14 / 16 · −1%", sample: "Marketplace · B2C", family: "var(--v4-font-text)", size: "var(--v4-type-caption-size)", lineHeight: "var(--v4-type-caption-line-height)", weight: "var(--v4-type-text-weight)", letterSpacing: "var(--v4-type-caption-letter-spacing)" },
 ];
 

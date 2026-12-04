@@ -8,6 +8,8 @@
 .media {
   display: block;
   width: min(1160px, 100%);
+  /* The block keeps the earlier teaser's shape (1740 × 978); the artwork fills it from the centre. */
+  aspect-ratio: 1740 / 978;
   margin: 0 auto;
   overflow: hidden;
   border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
@@ -17,9 +19,13 @@
 .media img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 @media (max-width: 1079px) {
   .section { padding-bottom: 48px; }
+  /* Mobile: a square block (owner, 2026-12-04); the artwork still fills it from the centre. */
+  .media { aspect-ratio: 1; }
 }

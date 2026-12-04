@@ -9,5 +9,5 @@ export const birmarketCaseMedia = {
   src: "/projects/birmarket/inertia/hero-artwork.jpg",
   alt: "Birmarket cart on a phone, surrounded by sticky notes with customer requests",
   width: 2000,
-  height: 1030,
+  height: 1372,
 } as const;
