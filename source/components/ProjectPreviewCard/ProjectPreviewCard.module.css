@@ -70,8 +70,10 @@ button.card {
 .blur {
   -webkit-mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
   mask-image: linear-gradient(to bottom, transparent var(--from), #000 var(--to));
-  backdrop-filter: blur(var(--blur));
+  /* Prefixed line first: the production minifier keeps only the last of the two when the value uses var(),
+     and Chrome ignores the -webkit- one, so the standard property must come last. */
   -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
 }
 
 .blur:nth-child(1) { --blur: 8.6px; --from: 0.0%; --to: 14.3%; }
