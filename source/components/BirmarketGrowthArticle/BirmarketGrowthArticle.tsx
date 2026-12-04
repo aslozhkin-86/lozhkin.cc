@@ -6,7 +6,7 @@ import { birmarketCaseMedia } from "../../data/featuredProjectMedia";
 import styles from "./BirmarketGrowthArticle.module.css";
 
 /* The same title and introduction as the homepage teaser (BirmarketAudit). */
-export const birmarketGrowthTitle = "Birmarket: from audit to action";
+export const birmarketGrowthTitle = "Birmarket design audit";
 
 const asset = (name: string) => `/projects/birmarket/inertia/${name}.png`;
 
@@ -42,7 +42,7 @@ export function BirmarketGrowthArticle() {
   return (
     <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
-        <p>We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first.</p>
+        <p>We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first</p>
       </CaseParagraph>
       <CaseParagraph>
         <h3 id="context">Context</h3>

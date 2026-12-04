@@ -1,44 +1,79 @@
+/* Figma "Portfolio v4" nodes 8:598 (heading) and 8:830 (project row). */
 .section {
   width: 100%;
-  padding: 48px 0 0;
-  scroll-margin-top: 24px;
-  color: var(--color-text-primary);
-  background-color: var(--color-background);
-  background-image: radial-gradient(circle, var(--dot-color) 1.14px, transparent 1.3px);
-  background-position: var(--dot-origin-x) var(--dot-origin-y);
-  background-size: var(--dot-spacing) var(--dot-spacing);
+  color: var(--v4-color-white);
 }
 
-.content {
-  width: min(1160px, calc(100% - 120px));
+.heading,
+.list {
+  width: min(var(--v4-grid-content), 100% - 2 * var(--v4-grid-margin));
   margin: 0 auto;
 }
 
 .heading {
-  max-width: 706px;
-  margin: 0 auto;
-  font-family: var(--font-family-serif);
-  font-size: var(--type-heading-size);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-line-height);
-  letter-spacing: var(--type-heading-letter-spacing);
-  text-align: center;
+  padding-block: 64px;
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-heading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-heading-line-height);
 }
 
-.grid {
+/* A 365 px text column, 24 px gap, then the artwork card (767 × 575 at 1280); 64 px between rows. */
+.project {
+  display: grid;
+  grid-template-columns: 365px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+.info {
   display: flex;
   flex-direction: column;
-  margin-top: 60px;
+  gap: 16px;
 }
 
+.title,
+.text { margin: 0; }
+
+.title {
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-subheading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-subheading-line-height);
+}
+
+.text {
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+}
+
+.media {
+  aspect-ratio: 767 / 575;
+  overflow: hidden;
+  border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
+  corner-shape: var(--v4-corner-shape);
+  background: var(--v4-color-media-light);
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media[data-fit="contain"] img { object-fit: contain; }
+.media[data-fit="cover"] img { object-fit: cover; }
+
 @media (max-width: 1079px) {
-  .section { padding-top: 64px; }
-  .content { width: min(760px, calc(100% - 48px)); }
+  .heading { padding-block: 48px; }
 
-  .heading {
-    font-size: var(--type-mobile-heading-size);
-    line-height: var(--type-mobile-heading-line-height);
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-bottom: 48px;
   }
-
-  .grid { margin-top: 40px; }
 }

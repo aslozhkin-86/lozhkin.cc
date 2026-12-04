@@ -4,33 +4,36 @@ import type { CSSProperties } from "react";
 
 import { smoothClipPath } from "../SmoothCorners/smoothCorners";
 import styles from "./HomeHero.module.css";
-import { PreviewRail } from "./PreviewRail";
+import { PreviewRail } from "../PreviewRail";
 
-const photo = (index: number, width: number, height: number) => ({
-  src: `/homepage/previews/preview-${index}.jpg`,
-  alt: "",
-  width,
-  height,
-});
+const photo = (name: string) => ({ src: `/homepage/previews/${name}.jpg`, alt: "", width: 600, height: 800 });
 
-/*
- * One card per featured project, in the order of the project list, each scrolling to its section.
- * The last two cards only show the owner's photos until they get projects of their own.
- */
 /* Figma portrait: 120 px with 20 px corners, 88 px with 24 px corners below 1080 px; 60% smoothing. */
 const portraitShape = {
   "--portrait-clip": smoothClipPath(120, 120, 20),
   "--portrait-clip-compact": smoothClipPath(88, 88, 24),
 } as CSSProperties;
 
+const scroll = "Scroll";
+const goTo = "Go to";
+
+/*
+ * Figma "Portfolio v4" Section 2 (node 15:1656): one card per project. “Scroll” cards scroll to the project on this
+ * page; “Go to” cards open another site; “Soon” cards have no link yet. Until the owner supplies their addresses, the
+ * communication guidelines, delivery model, Bright View and map editor cards scroll to the matching section here instead.
+ */
 const previews: (ProjectPreviewCardProps & { key: string })[] = [
-  { key: "audit", title: "Birmarket: from audit to action", tags: ["Marketplace", "B2C"], href: "#birmarket-audit", image: photo(1, 300, 400) },
-  { key: "vision", title: "Rethinking Birmarket for 2027", tags: ["Marketplace", "Concept"], href: "#birmarket-2027", image: photo(2, 600, 843) },
-  { key: "brand", title: "Brand refresh for Birmarket", tags: ["Marketplace", "Brand"], href: "#birmarket", image: photo(3, 600, 721) },
-  { key: "m10", title: "Digital wallet m10", tags: ["Fintech", "B2C"], href: "#m10", image: photo(4, 600, 686) },
-  { key: "yandex", title: "Yandex Market", tags: ["Marketplace", "B2C"], href: "#yandex-market", image: photo(5, 600, 792) },
-  { key: "photo-6", image: photo(6, 600, 764) },
-  { key: "photo-7", image: photo(7, 600, 766) },
+  { key: "birmarket-vision", title: "Future marketplace and brand refresh for Birmarket", tags: ["Marketplace", "Brand"], href: "#birmarket-2027", linkLabel: scroll, image: photo("birmarket-vision") },
+  { key: "m10-guidelines", title: "Communication guidelines that immediately lifted digital ad CTR by 20%", tags: ["Guidelines"], href: "#m10", linkLabel: scroll, image: photo("m10-guidelines") },
+  { key: "m10-illustrations", title: "Guidelines for creating and using illustrations", tags: ["Guidelines"], href: "https://dribbble.com/shots/27361693-m10-Illustration-Style-Guide", linkLabel: goTo, image: photo("m10-illustrations") },
+  { key: "m10", title: "Digital wallet m10, with 700K monthly users in 18 months", tags: ["Fintech"], href: "#m10", linkLabel: scroll, image: photo("m10") },
+  { key: "m10-brand", title: "Rebrand of the m10 digital wallet, from my DigitalHeights talk", tags: ["Brand"], href: "https://www.youtube.com/live/O_4V_bdwSB8?si=ZYEeleple7Oya2kz&t=3285", linkLabel: "Watch video", image: photo("m10-brand") },
+  { key: "m10-digital-card", title: "Digital card that gives people nothing but fun", tags: ["Fintech"], linkLabel: "Soon", image: photo("m10-digital-card") },
+  { key: "yandex-delivery", title: "One delivery model for Yandex Market, with clear rules for every option", tags: ["Marketplace"], href: "#yandex-market", linkLabel: scroll, image: photo("yandex-delivery") },
+  { key: "dolfin", title: "White-label wealth management platform for the UK market", tags: ["Trading", "B2B"], href: "#dolfin-portfolio", linkLabel: scroll, image: photo("dolfin") },
+  { key: "dota", title: "Live Dota 2 tournament stats in a Twitch extension", tags: ["Gaming", "B2B"], href: "https://dribbble.com/shots/27360715-Live-analytics-for-Dota-2-tournaments", linkLabel: goTo, image: photo("dota") },
+  { key: "bright-view", title: "Web app for deploying and managing HPC clusters", tags: ["Tools", "B2B"], href: "#bright-view", linkLabel: scroll, image: photo("bright-view") },
+  { key: "yandex-maps", title: "Crowdsourced map editor for the Yandex Maps community", tags: ["Tools"], href: "#yandex-maps", linkLabel: scroll, image: photo("yandex-maps") },
 ];
 
 /** Figma "Portfolio v4" header (nodes 1:444 and 1:451 desktop, 1:1178 and 1:1190 mobile). */
@@ -50,7 +53,7 @@ export function HomeHero() {
       </div>
       <PreviewRail className={styles.previews} label="Featured projects at a glance">
         {previews.map(({ key, ...card }) => (
-          <li key={key} aria-hidden={card.href ? undefined : true}>
+          <li key={key}>
             <ProjectPreviewCard {...card} />
           </li>
         ))}

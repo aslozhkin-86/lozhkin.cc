@@ -5,14 +5,27 @@
   color: var(--color-text-primary);
 }
 
+/* v4 Superpowers (Figma node 8:561): two halves of the 1160 px column, 64 px above and 80 px below. */
 .superpowers {
-  min-height: 628px;
-  padding: 80px 24px;
+  padding: 64px var(--v4-grid-margin) 80px;
+  color: var(--v4-color-white);
 }
 
 .strengthsInner {
-  width: min(760px, 100%);
+  display: grid;
+  width: min(var(--v4-grid-content), 100%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--v4-grid-gutter);
+  align-items: start;
   margin: 0 auto;
+}
+
+.superpowersHeading {
+  margin: 0;
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-heading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-heading-line-height);
 }
 
 .heading {
@@ -26,10 +39,9 @@
 }
 
 .strengthsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
-  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .strength {
@@ -39,22 +51,25 @@
   align-items: flex-start;
 }
 
+/* Title and description in Body type with no gap; the text starts 24 px down the 80 px icon. */
 .strengthCopy {
   min-width: 0;
   padding-top: 24px;
-  font-family: var(--font-family-sans);
-  font-size: var(--type-body-size);
-  line-height: var(--type-body-line-height);
-  letter-spacing: var(--type-body-letter-spacing);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
 }
 
 .strengthTitle,
-.strengthDescription { margin: 0; }
-.strengthTitle { font-weight: var(--type-body-weight); }
 .strengthDescription {
-  color: var(--color-text-secondary);
-  font-weight: var(--type-body-weight);
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
 }
+
+.strengthDescription { color: var(--v4-color-gray); }
 
 .scope {
   min-height: 840px;
@@ -156,7 +171,8 @@
 }
 
 @media (max-width: 1079px) {
-  .superpowers { min-height: 0; padding: 64px 24px 80px; }
+  .superpowers { padding-block: 48px 64px; }
+  .strengthsInner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .scope { min-height: 0; padding: 64px 24px 80px; }
   .heading { font-size: var(--type-mobile-heading-size); line-height: var(--type-mobile-heading-line-height); }
   .scopeCards { grid-template-columns: 1fr; margin-top: 64px; }
@@ -167,7 +183,6 @@
 }
 
 @media (max-width: 700px) {
-  .strengthsGrid { grid-template-columns: 1fr; gap: 32px; }
   .scopeIntro { width: min(480px, 100%); }
 }
 

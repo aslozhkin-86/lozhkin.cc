@@ -15,6 +15,16 @@
   text-decoration: none;
 }
 
+/* A card without a link but with a title is a button (see the component); it looks like the others. */
+button.card {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+
 /* The exact Figma shape (24 px, 60% smoothing). No fill under the photo, so no light fringe at the corners. */
 .frame {
   position: absolute;
@@ -93,6 +103,22 @@
   letter-spacing: var(--v4-type-body-letter-spacing);
 }
 
+/* Figma “Go to →” (node 5:82): the link label in the top-right corner, in Body type. */
+.linkLabel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+  white-space: nowrap;
+}
+
+/* Figma “Soon” (50% white): a status, not a link. */
+.linkLabel[data-muted] { color: var(--v4-color-white-40); }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -107,7 +133,7 @@
   transition: transform var(--out);
 }
 
-.card[data-has-title] .title,
+.card[data-has-title] :is(.title, .linkLabel),
 .card[data-has-title] .tags > [data-extra] {
   opacity: 0;
   filter: blur(6px);
@@ -131,7 +157,7 @@
   transition: transform var(--in);
 }
 
-.card[data-has-title]:is(:focus-visible, [data-active]) :is(.title, .tags > [data-extra]) {
+.card[data-has-title]:is(:focus-visible, [data-active]) :is(.title, .linkLabel, .tags > [data-extra]) {
   opacity: 1;
   filter: none;
   transform: none;
@@ -152,7 +178,7 @@
     transition: transform var(--in);
   }
 
-  .card[data-has-title]:hover :is(.title, .tags > [data-extra]) {
+  .card[data-has-title]:hover :is(.title, .linkLabel, .tags > [data-extra]) {
     opacity: 1;
     filter: none;
     transform: none;
@@ -184,7 +210,7 @@
     --stagger: 0;
   }
 
-  .card[data-has-title] :is(.title, .tags > [data-extra]) {
+  .card[data-has-title] :is(.title, .linkLabel, .tags > [data-extra]) {
     filter: none;
     transform: none;
   }

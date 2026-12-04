@@ -1,4 +1,3 @@
-import { CompanyHistory } from "@/components/CompanyHistory";
 import { OtherProjects } from "@/components/OtherProjects";
 import { PortfolioFooter } from "@/components/PortfolioFooter";
 import { ProjectList } from "@/components/ProjectList";
@@ -18,7 +17,6 @@ export default function Home() {
         <HomeHero />
         <ProjectList />
         <HomepageHighlights showScope={false} />
-        <CompanyHistory />
         <SpeakingSection />
         <OtherProjects />
       </main>

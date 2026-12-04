@@ -7,7 +7,7 @@
   min-height: min(56.25vw, 720px);
   margin-top: calc(-1 * var(--v4-nav-height));
   padding: calc(var(--v4-nav-height) + 41px) var(--v4-grid-margin) 0;
-  background: #000; /* the artwork's top edge */
+  background: var(--v4-color-black); /* the page colour; on mobile the artwork fades into it */
 }
 
 .artwork {
@@ -70,9 +70,9 @@
 .article h4 {
   margin: 0;
   font-family: var(--v4-font-display);
-  font-size: 36px;
+  font-size: var(--v4-type-subheading-size);
   font-weight: var(--v4-type-heading-weight);
-  line-height: 36px;
+  line-height: var(--v4-type-subheading-line-height);
   letter-spacing: 0;
 }
 
@@ -98,16 +98,19 @@
   line-height: 26px;
 }
 
-/* Mobile, like the homepage: 16 px margins, the artwork below the title with its dark top behind the text. */
+/* Mobile, like the homepage: 16 px margins, the artwork below the title with its faded dark top behind the text. */
 @media (max-width: 1079px) {
   .hero {
     min-height: 0;
     padding: calc(var(--v4-nav-height) + 24px) var(--v4-grid-margin) calc(100vw * var(--artwork-ratio) * 0.62);
   }
 
+  /* The artwork's top edge is not one flat colour, so it fades into the hero background instead of ending on a line. */
   .artwork {
     inset: auto 0 0;
     height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
   }
 
   .meta { height: auto; padding-top: 16px; }

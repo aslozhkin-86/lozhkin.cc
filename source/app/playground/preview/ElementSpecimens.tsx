@@ -6,7 +6,7 @@ import { ProjectPreviewCard } from "@/components/ProjectPreviewCard";
 import { Tag } from "@/components/Tag";
 import { PopupSpecimen } from "./PopupSpecimen";
 import { PopupBar } from "@/components/Popup";
-import footerStyles from "@/components/PortfolioFooter/PortfolioFooter.module.css";
+import contactStyles from "@/components/ContactLines/ContactLines.module.css";
 import storyStyles from "@/components/ProjectStoryCard/ProjectStoryCard.module.css";
 import styles from "./preview.module.css";
 
@@ -20,10 +20,16 @@ export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" |
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · EMPTY</span><ProjectPreviewCard /><code>ProjectPreviewCard (no props)</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · FIRST TAG ROW, REST ON HOVER</span><ProjectPreviewCard href="/#birmarket-2027" title="Rethinking Birmarket for 2027" tags={["Marketplace", "B2C", "B2B", "Logistic"]}
           image={{ src: "/homepage/birmarket/vision-2027/hero-poster.jpg", alt: "Birmarket 2027 mobile concept", width: 1280, height: 720 }} /><code>ProjectPreviewCard image · title · tags · href</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · EVENT, LINK LABEL ON HOVER</span><ProjectPreviewCard href="https://www.youtube.com/live/O_4V_bdwSB8?si=ZYEeleple7Oya2kz&t=3285" linkLabel="Watch"
+          title={<>DigitalHeights IT conference. Spoke about rebranding a digital wallet in “Branding for Dummies”<br />Baku, 2023</>}
+          image={{ src: "/homepage/speaking/digitalheights.jpg", alt: "Alexander on stage at DigitalHeights", width: 600, height: 800 }} /><code>ProjectPreviewCard image · title · external href · linkLabel</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / CARD PREVIEW · EVENT WITHOUT LINK (FOCUS OR TAP)</span><ProjectPreviewCard
+          title={<>GeekBrains. Taught an open class for a cohort of design students<br />Moscow, 2022</>}
+          image={{ src: "/homepage/speaking/geekbrains.jpg", alt: "Alexander teaching an open class for GeekBrains", width: 600, height: 800 }} /><code>ProjectPreviewCard image · title (no href)</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / POPUP</span><PopupSpecimen /><code>Popup (open · onClose · title)</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>V4 / POPUP BAR · CASE PAGE</span><PopupBar title="Birmarket" onClose={() => {}} /><code>PopupBar (title · onClose | href); PageSheet (case page, Contact) uses the href form</code></section>
       </div>
-      <CaseHeader title="Birmarket: from audit to action" titleId="playground-case-header"
+      <CaseHeader title="Birmarket design audit" titleId="playground-case-header"
         columns={["We audited the main shopping journeys to see where people got stuck.", "A second column appears when a project has two paragraphs."]}
         link={{ href: "/projects/birmarket/breaking-the-inertia", label: "Read the case" }} />
     </div>;
@@ -44,7 +50,7 @@ export function ElementSpecimens({ specimen }: { specimen: "actions" | "links" |
   return <div className={`${homeStyles.home} ${styles.elementCanvas}`}>
       <header className={styles.elementIntro}><span>ELEMENTS / LINKS</span><h1>Ways through<br />the site.</h1></header>
       <div className={styles.elementGrid}>
-        <section className={styles.elementCard}><span className={styles.elementLabel}>FOOTER / CONTACT</span><a className={footerStyles.link} href="mailto:a.s.lozhkin@gmail.com">Email</a><code>PortfolioFooter / link</code></section>
+        <section className={styles.elementCard}><span className={styles.elementLabel}>CONTACT LINE / LINK</span><a className={contactStyles.link} href="mailto:a.s.lozhkin@gmail.com">E-mail</a><code>ContactLines / link (footer, /contact)</code></section>
         <section className={styles.elementCard}><span className={styles.elementLabel}>CASE / TITLE</span><h2 className={storyStyles.title}><a href="/projects/birmarket/breaking-the-inertia">How design sped up company transformation</a></h2><code>ProjectStoryCard / title link</code></section>
       </div>
   </div>;

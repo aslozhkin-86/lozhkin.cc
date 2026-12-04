@@ -49,8 +49,8 @@ export function YandexDeliveryVideo() {
       <div className={`${styles.deliveryCard} ${styles.deliveryTextCard}`}>
         <Image className={styles.deliveryIcon} src="/homepage/yandex/delivery-icon.svg" alt="" width={48} height={50} />
         <div className={styles.deliveryCopy}>
-          <p>Delivery options and tariffs had grown through one-off decisions, creating inconsistencies across the purchase journey.</p>
-          <p>Working with a product manager,<br />I brought them into one model for courier delivery and pickup, with clear rules for express, on-demand and standard options.</p>
+          <p>Legacy tariffs made delivery inconsistent</p>
+          <p>With a product manager, I proposed and built one model with clear rules for express, on-demand and standard delivery</p>
         </div>
       </div>
     </div>

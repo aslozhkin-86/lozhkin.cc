@@ -7,7 +7,7 @@ import styles from "./TopNavigation.module.css";
 const links = [
   { label: "Contact", href: "/contact" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/alexanderlozhkin/", external: true },
-  { label: "For agents", href: "/work" },
+  { label: "For agents", href: "/work", secondary: true },
 ] as const;
 
 /**
@@ -62,6 +62,7 @@ export function TopNavigation() {
               <a
                 href={link.href}
                 {...("external" in link ? { target: "_blank", rel: "noreferrer" } : {})}
+                data-secondary={"secondary" in link ? "" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {link.label}

@@ -6,6 +6,7 @@ import { CompanyHistory } from "@/components/CompanyHistory";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { InfoPage } from "@/components/InfoPage/InfoPage";
 import { HomepageHighlights } from "@/components/HomepageHighlights/HomepageHighlights";
+import { OtherProjects } from "@/components/OtherProjects";
 import { PortfolioFooter } from "@/components/PortfolioFooter";
 import { ProjectHero } from "@/components/ProjectHero/ProjectHero";
 import { ProjectList } from "@/components/ProjectList";
@@ -14,7 +15,6 @@ import { SpeakingSection } from "@/components/SpeakingSection";
 import { StoreProof } from "@/components/StoreProof/StoreProof";
 import { HomeHero } from "@/components/HomeHero";
 import { TopNavigation } from "@/components/TopNavigation";
-import { otherProjects } from "@/data/otherProjects";
 import { DotParallax } from "../../DotParallax";
 import homeStyles from "../../page.module.css";
 import { isSpecimenId, type SpecimenId } from "../specimens";
@@ -24,10 +24,10 @@ import { ProductCloudSpecimen } from "./ProductCloudSpecimen";
 import { SelectPillSpecimen } from "./SelectPillSpecimen";
 import styles from "./preview.module.css";
 
-type HomeSpecimenId = Extract<SpecimenId, "home-hero" | "top-navigation" | "superpowers" | "companies" | "featured" | "speaking" | "footer">;
+type HomeSpecimenId = Extract<SpecimenId, "home-hero" | "top-navigation" | "superpowers" | "companies" | "featured" | "speaking" | "other-projects" | "footer">;
 
 function isHomeSpecimen(specimen: SpecimenId): specimen is HomeSpecimenId {
-  return specimen === "home-hero" || specimen === "top-navigation" || specimen === "superpowers" || specimen === "companies" || specimen === "featured" || specimen === "speaking" || specimen === "footer";
+  return specimen === "home-hero" || specimen === "top-navigation" || specimen === "superpowers" || specimen === "companies" || specimen === "featured" || specimen === "speaking" || specimen === "other-projects" || specimen === "footer";
 }
 
 function HomeSpecimen({ specimen }: { specimen: HomeSpecimenId }) {
@@ -38,6 +38,7 @@ function HomeSpecimen({ specimen }: { specimen: HomeSpecimenId }) {
     companies: <CompanyHistory />,
     featured: <ProjectList />,
     speaking: <SpeakingSection />,
+    "other-projects": <OtherProjects />,
     footer: <PortfolioFooter />,
   }[specimen];
 
@@ -66,21 +67,12 @@ function ProjectSpecimen({ specimen }: { specimen: SpecimenId }) {
     </div></div>;
   }
 
-  if (specimen === "story-soon") {
-    return <div className={styles.projectCanvas}><div className={styles.storyWrap}>
+  return <div className={styles.projectCanvas}><div className={styles.storyWrap}>
       <ProjectStoryCard id="playground-soon" category="Product vision" title="Marketplace Vision 2027"
         description="A shared direction for buyer, seller, and logistics experiences."
         image="/homepage/birmarket/vision-2027/hero-poster.jpg" alt="Birmarket Vision 2027 mobile marketplace concept"
         imageWidth={1280} imageHeight={720} disabledLabel="soon" />
     </div></div>;
-  }
-
-  const earlierProject = otherProjects[0];
-  return <div className={styles.projectCanvas}><div className={styles.storyWrap}>
-    <ProjectStoryCard id="playground-earlier" title={earlierProject.company} description={earlierProject.text}
-      image={earlierProject.image} alt={earlierProject.alt} imageWidth={earlierProject.width}
-      imageHeight={earlierProject.height} showRead={false} preserveImage />
-  </div></div>;
 }
 
 function subscribeToLocation() {

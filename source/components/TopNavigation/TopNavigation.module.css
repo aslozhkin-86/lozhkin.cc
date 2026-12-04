@@ -35,6 +35,9 @@
   transition: opacity 160ms ease;
 }
 
+/* “For agents” is secondary: gray at rest, white on hover (the inverse of the other links, which fade). */
+.links a[data-secondary] { color: var(--v4-color-gray); transition: color 160ms ease; }
+
 .links a:focus-visible,
 .menuButton:focus-visible { outline: 2px solid var(--v4-color-white); outline-offset: 4px; }
 
@@ -45,6 +48,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .links a:hover { opacity: 0.65; }
+  .links a[data-secondary]:hover { opacity: 1; color: var(--v4-color-white); }
 }
 
 @media (max-width: 1079px) {

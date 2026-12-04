@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from "react";
 
 import { smoothClipPath } from "../SmoothCorners/smoothCorners";
 import { Tag } from "../Tag";
@@ -10,12 +10,17 @@ import styles from "./ProjectPreviewCard.module.css";
 export type ProjectPreviewCardProps = {
   /** Cover image. Without it the card shows the placeholder fill. */
   image?: { src: string; alt: string; width: number; height: number };
-  /** Shown over the blurred image on hover (Figma state=Hover). */
-  title?: string;
+  /** Shown over the blurred image on hover (Figma state=Hover). Line breaks inside it are kept. */
+  title?: ReactNode;
   /** With a title, only the first row of tags shows until hover; tags on later rows appear with the title. */
   tags?: readonly string[];
-  /** Project anchor or page. Without it the card is not interactive. */
+  /** Project anchor, page or external address (opens in a new tab). Without it the card is not a link. */
   href?: string;
+  /**
+   * Label in the top-right corner, shown with the title on hover: “Scroll →” for a same-page anchor, “Go to →” for
+   * another site (Figma node 5:82). Without an href it is a status such as “Soon”, dimmed and with no arrow.
+   */
+  linkLabel?: string;
 };
 
 /* Figma sizes with 24 px corners at 60% smoothing: 300 × 400, and 200 × 267 below 1080 px. */
@@ -38,10 +43,10 @@ function scrollToAnchor(hash: string) {
 }
 
 /** Figma "Portfolio v4" card preview (node 1:363): Default and Hover states. */
-export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPreviewCardProps) {
+export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }: ProjectPreviewCardProps) {
   const contentRef = useRef<HTMLSpanElement>(null);
   const firstTagRef = useRef<HTMLSpanElement>(null);
-  const cardRef = useRef<HTMLAnchorElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
   /* Touch screens have no hover: the first tap shows the Hover state, the second follows the link. */
   const [active, setActive] = useState(false);
 
@@ -53,6 +58,11 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [active]);
+
+  /* A card with a title but no link is a toggle button: hover or keyboard focus shows the Hover state, and so does a tap. */
+  const handleToggle = () => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive((value) => !value);
+  };
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -126,12 +136,21 @@ export function ProjectPreviewCard({ image, title, tags = [], href }: ProjectPre
           ) : null}
         </span>
       ) : null}
+      {title && linkLabel ? (
+        <span className={styles.linkLabel} aria-hidden="true" data-muted={href ? undefined : ""}>
+          {linkLabel}{href ? <> <span>→</span></> : null}
+        </span>
+      ) : null}
     </span>
   );
 
-  const shared = { className: styles.card, style: shape, "data-has-title": title ? "" : undefined };
+  const external = href ? /^https?:/.test(href) : false;
+  const shared = { className: styles.card, style: shape, "data-has-title": title ? "" : undefined, "data-active": active ? "" : undefined };
   return href ? (
-    <a {...shared} ref={cardRef} href={href} data-active={active ? "" : undefined} draggable={false} onClick={handleClick}>{content}</a>
+    <a {...shared} ref={cardRef as Ref<HTMLAnchorElement>} href={href} draggable={false} onClick={handleClick}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{content}</a>
+  ) : title ? (
+    <button {...shared} ref={cardRef as Ref<HTMLButtonElement>} type="button" aria-pressed={active} onClick={handleToggle}>{content}</button>
   ) : (
     <div {...shared}>{content}</div>
   );

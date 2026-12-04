@@ -12,7 +12,7 @@ export function BirmarketIntro() {
 
   return (
     <>
-      <p>The <button ref={triggerRef} type="button" className={styles.oldLogoTrigger} aria-haspopup="dialog" aria-controls="birmarket-old-logo-gallery" onClick={() => setOpen(true)}>old logo</button> got lost in ads. The bright pink felt too narrow for a broad marketplace and worked poorly in the app. Marketing wanted to keep Birmarket recognizable. We reworked the brand system, then brought the refresh into the app for the first time.</p>
+      <p>The <button ref={triggerRef} type="button" className={styles.oldLogoTrigger} aria-haspopup="dialog" aria-controls="birmarket-old-logo-gallery" onClick={() => setOpen(true)}>old pink logo</button> got lost in ads and didn’t work in the app. We refreshed the logo and colours but kept the brand recognisable, then finally brought it into the app, so the brand is consistent across every touchpoint</p>
       <Popup
         id="birmarket-old-logo-gallery"
         title="Birmarket"

@@ -1,0 +1,38 @@
+/* Three 68/70 display lines (48/48 below 1080 px). Callers set the padding: the reset has zero specificity so theirs wins in any stylesheet order. */
+:where(.list) {
+  margin: 0;
+  padding: 0;
+}
+
+.list {
+  list-style: none;
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-heading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-heading-line-height);
+}
+
+.line { overflow-wrap: anywhere; }
+
+/* The label works as a link: white at rest, lime on hover (Figma text/link), as the LinkedIn line shows. */
+.link {
+  color: var(--v4-color-white);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.link:hover { color: var(--v4-color-lime); }
+.link:focus-visible { color: var(--v4-color-lime); outline: 2px solid var(--v4-color-lime); outline-offset: 4px; }
+
+/* Plain text to select and copy; the separator stays out of the selection. */
+.handle { color: var(--v4-color-white-40); }
+.separator { user-select: none; }
+
+/* Figma 6:222: links only below 1080 px. */
+@media (max-width: 1079px) {
+  .handle { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+}

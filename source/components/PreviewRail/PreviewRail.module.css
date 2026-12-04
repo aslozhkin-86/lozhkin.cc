@@ -1,0 +1,27 @@
+/* A full-bleed, horizontally scrolling row. Callers set --rail-gap and --rail-inset (the first card's distance from the screen edge). */
+.rail {
+  display: flex;
+  gap: var(--rail-gap, var(--v4-grid-gutter));
+  margin: 0;
+  /* Room for the card focus ring inside the scroll area. */
+  padding-block: 6px;
+  padding-inline: var(--rail-inset, var(--v4-grid-gutter));
+  scroll-padding-inline: var(--rail-inset, var(--v4-grid-gutter)); /* a focused card stops at the inset, not the screen edge */
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar { display: none; }
+
+/* Mouse drag: grab over the gaps, grabbing anywhere while dragging. */
+@media (hover: hover) and (pointer: fine) {
+  .rail { cursor: grab; }
+
+  .rail[data-dragging],
+  .rail[data-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+}

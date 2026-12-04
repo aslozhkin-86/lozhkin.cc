@@ -30,9 +30,10 @@ const strengths = [
 export function HomepageHighlights({ showScope = true }: { showScope?: boolean }) {
   return (
     <>
+      {/* Figma "Portfolio v4" node 8:561: the heading in the left half, the four strengths in the right half. */}
       <section className={styles.superpowers} aria-labelledby="superpowers-title">
         <div className={styles.strengthsInner}>
-          <h2 className={styles.heading} id="superpowers-title">Superpowers</h2>
+          <h2 className={styles.superpowersHeading} id="superpowers-title">Superpowers</h2>
           <div className={styles.strengthsGrid}>
             {strengths.map((strength) => (
               <div className={styles.strength} key={strength.title}>

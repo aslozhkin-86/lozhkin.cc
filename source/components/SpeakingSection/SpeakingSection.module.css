@@ -1,131 +1,27 @@
+/* Figma "Portfolio v4" node 8:601: heading block with 64 px above and below, the card row, 80 px under it. */
 .section {
-  position: relative;
-  isolation: isolate;
   width: 100%;
-  padding: 48px 0 64px;
-  overflow: hidden;
-  color: var(--color-text-primary);
-  background-color: var(--color-background);
-  background-image: radial-gradient(
-    circle,
-    var(--dot-color) 1.14px,
-    transparent 1.3px
-  );
-  background-position: var(--dot-origin-x) var(--dot-origin-y);
-  background-size: var(--dot-spacing) var(--dot-spacing);
+  padding-bottom: 74px; /* 80 px under the cards, minus the row's focus-ring room */
+  color: var(--v4-color-white);
 }
 
-.title {
-  width: min(1040px, calc(100% - 64px));
+.heading {
+  width: min(var(--v4-grid-content), 100% - 2 * var(--v4-grid-margin));
   margin: 0 auto;
-  font-family: var(--font-family-serif);
-  font-size: var(--type-heading-size);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-line-height);
-  letter-spacing: var(--type-heading-letter-spacing);
-  text-align: center;
+  padding-block: 64px 58px; /* the row adds 6 px of focus-ring room */
+  font-family: var(--v4-font-display);
+  font-size: var(--v4-type-heading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-heading-line-height);
 }
 
-.gallery {
-  position: relative;
-  width: 100%;
-  height: clamp(390px, 37vw, 470px);
-  margin-top: 48px;
+/* The row bleeds to the screen edge: 8 px gaps and 8 px from the edge, as at 1280 in Figma. */
+.rail {
+  --rail-gap: var(--v4-grid-gutter);
+  --rail-inset: var(--v4-grid-gutter);
 }
-
-.restack {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 50%;
-  padding: 12px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-family: var(--font-family-marker);
-  font-size: 32px;
-  cursor: pointer;
-  transform: translate(-50%, -50%);
-}
-
-.talkLink {
-  display: block;
-  position: relative;
-  z-index: 20;
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 24px auto 0;
-  color: var(--color-accent);
-  font-family: var(--font-family-sans);
-  font-size: var(--type-body-size);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-line-height);
-  letter-spacing: -0.02em;
-  text-align: center;
-  text-decoration: none;
-}
-
-.talkLink:hover { filter: brightness(1.5); }
-
-.restack:focus-visible,
-.talkLink:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid currentcolor;
-  outline-offset: 4px;
-}
-
-.section[data-dragging="true"] { cursor: url("/hero/cursors/drag.svg") 45 45, grabbing; }
-
-.section .speakingCard {
-  transition: transform var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
-}
-
-.section .cardSurface {
-  border: 0;
-  transition:
-    filter 180ms ease,
-    transform var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
-}
-
-.cardImage {
-  object-fit: cover;
-  pointer-events: none;
-}
-
-.section .speakingCard[data-dragging="true"] { transition: none; }
-.section .speakingCard[data-dragging="true"] .cardSurface { transition: none; }
 
 @media (max-width: 1079px) {
-  .section {
-    padding: 44px 0 72px;
-  }
-
-  .title {
-    width: calc(100% - 32px);
-    font-size: var(--type-mobile-heading-size);
-    line-height: var(--type-mobile-heading-line-height);
-  }
-
-  .gallery {
-    height: clamp(480px, 110vw, 560px);
-    margin-top: 32px;
-  }
-
-  .restack {
-    left: calc(50% - 10px);
-  }
-
-  .talkLink {
-    margin-top: 16px;
-  }
-
-  .section[data-dragging="true"] { cursor: auto; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section .speakingCard,
-  .section .cardSurface {
-    transition-delay: 0ms;
-    transition-duration: 1ms;
-  }
+  .section { padding-bottom: 42px; }
+  .heading { padding-block: 48px 42px; }
 }

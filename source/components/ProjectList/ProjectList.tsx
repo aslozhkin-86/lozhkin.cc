@@ -27,30 +27,29 @@ export function ProjectList() {
                 title="Digital wallet m10"
                 titleId="m10-title"
                 columns={[
-                  "I led m10’s design from day one, with one goal: a finance app unlike anything else on the market. I built the team and design culture, and shaped the core flows, design system and visual language.",
-                  "m10 reached 700K monthly active users in 18 months, becoming Azerbaijan’s third-largest finance app, and later grew to 2M registered users.",
+                  "I led m10’s design from day one, with one goal: a finance app unlike anything else on the market. I built the team and design culture, and shaped the core flows, design system and visual language",
+                  "m10 reached 700K monthly active users in 18 months, becoming Azerbaijan’s third-largest finance app, and later grew to 2M registered users",
                 ]}
               />
               <div className={styles.m10MediaGrid}>
                 <div className={styles.projectMedia}>
                   <ProjectPreviewVideo />
                 </div>
-                <M10CampaignCard caption={<M10CardCaption title="Visual Style & Communication Guidelines Update">Digital ad CTR +20%</M10CardCaption>} />
+                <M10CampaignCard caption={<M10CardCaption title="Visual style and communication guidelines">Digital ad CTR +20%</M10CardCaption>} />
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Store}`}>
                   <Image alt="App of the Day on the App Store" className={styles.m10StoreAward} src="/homepage/m10/app-of-the-day.svg" width={209} height={74} />
                   <p className={styles.m10StoreText}>4.9 App Store, 4.6 Google Play<br />#1 in Finance in both stores</p>
                   <Image alt="" className={styles.m10Mascot} src="/homepage/m10/mascot.svg" width={307} height={226} />
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Blue}`}>
-                  <M10CardCaption title="Transfer Flow Redesign">−40% support requests about transfers</M10CardCaption>
+                  <M10CardCaption title="Transfer flow redesign">−40% support requests about transfers</M10CardCaption>
                   <Image alt="m10 Transfers screen with recent transfers" className={styles.m10Transfers} src="/homepage/m10/transfers.png" width={720} height={872} sizes="(max-width: 1079px) 62vw, 360px" />
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Blue}`}>
-                  <M10CardCaption title="Payment Templates and Reminders">Payments +80%, retention +11%<br />82% of payments made via templates within 3 months</M10CardCaption>
+                  <M10CardCaption title="Payment templates and reminders">+80% payments, +11% retention<br />82% of payments made via templates</M10CardCaption>
                   <Image alt="Upcoming payments with reminders for a loan, a phone bill and rent" className={styles.m10Reminders} src="/homepage/m10/reminders.png" width={720} height={624} sizes="(max-width: 1079px) 62vw, 360px" />
                 </div>
                 <div className={`${styles.projectMedia} ${styles.m10Card} ${styles.m10Flows}`}>
-                  <M10CardCaption title="Animation in Key User Flows" />
                   <div className={styles.m10Art}>
                     <div className={styles.m10Animations}>
                       <M10FlowAnimation label="Folder with documents" src="/homepage/m10/animations/documents-folder.svg" />
@@ -65,7 +64,7 @@ export function ProjectList() {
                     <Image alt="m10 digital card screen with balance and card controls" className={styles.projectImage} src="/homepage/m10/digital-card.webp" width={1536} height={1938} sizes="(max-width: 1079px) calc(100vw - 48px), 576px" />
                     <M10CardFace />
                   </div>
-                  <M10CardCaption title="Digital Card">92% activation rate • 20× more in-store payments</M10CardCaption>
+                  <M10CardCaption title="Digital card">92% activation rate, 20× more in-store payments</M10CardCaption>
                 </div>
               </div>
             </article>
@@ -74,7 +73,7 @@ export function ProjectList() {
               <CaseHeader
                 title="Yandex Market"
                 titleId="yandex-market-title"
-                columns={["I led the end-to-end purchase experience, from cart and checkout through delivery, tracking and returns. I created shared patterns that helped more than 10 product teams keep the journey consistent."]}
+                columns={["I led the end-to-end purchase experience, from cart and checkout through delivery, tracking and returns. I created shared patterns that helped more than 10 product teams keep the journey consistent"]}
               />
               <div className={styles.yandexContent}>
                 <div className={styles.yandexTeaser}>

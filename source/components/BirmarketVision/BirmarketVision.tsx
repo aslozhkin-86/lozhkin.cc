@@ -12,7 +12,7 @@ export function BirmarketVision() {
         <CaseHeader
           title="Rethinking Birmarket for 2027"
           titleId="birmarket-2027-title"
-          columns={["Based on our audit and user research, the mobile concept explores solutions to long-standing user problems. It gives stakeholders a shared vision and the product team a basis for rethinking the roadmap."]}
+          columns={["Based on our audit and user research, the mobile concept explores solutions to long-standing user problems. It gives stakeholders a shared vision and the product team a basis for rethinking the roadmap"]}
         />
         <div className={styles.grid}>
           <VisionHeroVideo />

@@ -43,12 +43,27 @@ test("server-renders the portfolio homepage", async () => {
   const portrait = html.match(/<img[^>]*alt="Alexander Lozhkin"/);
   assert.ok(portrait && portrait.index < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="yandex-market"') < html.indexOf('id="superpowers-title"'));
-  assert.ok(html.indexOf('id="superpowers-title"') < html.indexOf('id="company-history-title"'));
+  assert.ok(html.indexOf('id="superpowers-title"') < html.indexOf('id="speaking-title"'));
+  assert.ok(html.indexOf('id="speaking-title"') < html.indexOf('id="other-projects-title"'));
+  assert.ok(html.indexOf('id="other-projects-title"') < html.indexOf('id="footer-title"'));
+  // Company History left the homepage in the v4 redesign; it stays in the Playground for its icon dragging.
+  assert.doesNotMatch(html, /id="company-history-title"/);
   assert.ok(html.indexOf('aria-label="Featured projects"') < html.indexOf('id="birmarket-audit-title"'));
   assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="birmarket-2027"') < html.indexOf('id="birmarket-feature-title"'));
   assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="m10"'));
-  for (const index of [1, 2, 3, 4, 5, 6, 7]) assert.match(html, new RegExp(`homepage/previews/preview-${index}\\.jpg`));
+  // Hero row (Figma node 15:1656): eleven project cards; “Scroll” cards target a section on this page.
+  const heroRow = html.match(/<ul[^>]*aria-label="Featured projects at a glance"[\s\S]*?<\/ul>/)?.[0];
+  assert.ok(heroRow);
+  for (const name of ["birmarket-vision", "m10-guidelines", "m10-illustrations", "m10", "m10-brand", "m10-digital-card",
+    "yandex-delivery", "dolfin", "dota", "bright-view", "yandex-maps"]) {
+    assert.match(heroRow, new RegExp(`homepage/previews/${name}\\.jpg`));
+  }
+  for (const [, anchor] of heroRow.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${anchor}"`));
+  for (const link of [/dribbble\.com\/shots\/27360715-/, /dribbble\.com\/shots\/27361693-/, /www\.youtube\.com\/live\/O_4V_bdwSB8/]) {
+    assert.match(heroRow, new RegExp(`href="https://${link.source}[^"]*"[^>]*target="_blank"`));
+  }
+  assert.match(heroRow, /<button[^>]*aria-pressed="false"[\s\S]*?Digital card that gives people nothing but fun[\s\S]*?Soon/);
   const yandex = html.match(/<article[^>]*id="yandex-market"[\s\S]*?<\/article>/)?.[0];
   assert.ok(yandex);
   assert.doesNotMatch(yandex, /App Store|Google Play/);
@@ -58,10 +73,14 @@ test("server-renders the portfolio homepage", async () => {
   assert.doesNotMatch(html, /Alexander-Lozhkin-CV\.pdf/);
   assert.match(html, /Featured projects/);
   assert.match(html, /Brand refresh for Birmarket/);
-  assert.match(html, /Birmarket: from audit to action/);
+  assert.match(html, /Birmarket design audit/);
+  assert.doesNotMatch(html, /from audit to action/);
   assert.match(html, /We audited the main shopping journeys/);
   assert.match(html, /homepage\/birmarket\/audit-teaser\.png/);
-  assert.match(html, /aria-haspopup="dialog"[^>]*>old logo<\/button> got lost in ads/);
+  // The audit teaser image opens the case as well as “Read the case”.
+  assert.match(html, /<a[^>]*href="\/projects\/birmarket\/breaking-the-inertia"[^>]*>(?:(?!<\/a>)[\s\S])*audit-teaser/);
+  assert.match(html, /aria-haspopup="dialog"[^>]*>old pink logo<\/button> got lost in ads/);
+  assert.match(html, /consistent across every touchpoint<\/p>/);
   assert.match(html, /<dialog[^>]+id="birmarket-old-logo-gallery"/);
   for (const name of ["campaign", "wordmark", "advert", "app", "promotion"]) {
     assert.match(html, new RegExp(`homepage/birmarket/old-logo-${name}\\.jpg`));
@@ -86,7 +105,9 @@ test("server-renders the portfolio homepage", async () => {
   assert.doesNotMatch(html, /data-birmarket-access-trigger=/);
   assert.doesNotMatch(html, /Enter the password to open this project/);
   assert.match(html, /href="\/projects\/birmarket\/breaking-the-inertia"/);
-  assert.equal((html.match(/href="\/projects\/birmarket\/breaking-the-inertia"/g) ?? []).length, 1);
+  // “Read the case” plus the teaser image link, which is hidden from keyboard and screen readers.
+  assert.equal((html.match(/href="\/projects\/birmarket\/breaking-the-inertia"/g) ?? []).length, 2);
+  assert.equal((html.match(/href="\/projects\/birmarket\/breaking-the-inertia" tabindex="-1" aria-hidden="true"/gi) ?? []).length, 1);
   assert.doesNotMatch(html, /projects\/whiteboard\/yandex-market-teaser\.png/);
   assert.doesNotMatch(html, /Case in progress/);
   assert.match(html, /id="other-projects"/);
@@ -96,7 +117,6 @@ test("server-renders the portfolio homepage", async () => {
   assert.ok(html.indexOf('id="birmarket"') < html.indexOf('id="m10"'));
   assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-feature-title"'));
   assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="m10"'));
-  assert.ok(html.indexOf('id="m10"') < html.indexOf('id="company-history-title"'));
 });
 
 test("m10 lives only on the homepage", async () => {
@@ -108,9 +128,11 @@ test("m10 lives only on the homepage", async () => {
   assert.doesNotMatch(home, /href="\/projects\/m10"/);
   assert.doesNotMatch(m10, /About the project/);
   assert.match(m10, /third-largest finance app/);
-  for (const title of ["Visual Style &amp; Communication Guidelines Update", "Transfer Flow Redesign", "Payment Templates and Reminders", "Animation in Key User Flows", "Digital Card"]) {
+  // Figma 15:2361 captions: sentence case; the flow animations card has no caption.
+  for (const title of ["Visual style and communication guidelines", "Transfer flow redesign", "Payment templates and reminders", "Digital card"]) {
     assert.ok(m10.includes(title), title);
   }
+  assert.doesNotMatch(m10, /Animation in Key User Flows/);
   assert.match(m10, /aria-label="Show all campaign banners"[^>]*aria-pressed="false"|aria-pressed="false"[^>]*aria-label="Show all campaign banners"/);
   for (const asset of ["campaign/loan.svg", "campaign/climber.png", "campaign/click.png", "campaign/vat-refund.png", "app-of-the-day.svg", "mascot.svg", "transfers.png", "reminders.png", "digital-card.webp"]) {
     assert.ok(m10.includes(`homepage/m10/${asset}`), asset);
@@ -138,14 +160,14 @@ test("server-renders the Birmarket role page without an image hero or case cards
   assert.doesNotMatch(html, /Hey, let/);
 });
 
-test("exposes the header contact links", async () => {
-  const response = await render();
-  const html = await response.text();
-
-  assert.match(html, /linkedin\.com\/in\/alexanderlozhkin/);
-  assert.match(html, /t\.me\/Leshey/);
-  assert.match(html, />Email<\/span>/);
-  assert.match(html, /mailto:a\.s\.lozhkin@gmail\.com/);
+test("the homepage footer lists the contact lines", async () => {
+  const html = await (await render()).text();
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer);
+  assert.match(footer, /<h2[^>]*id="footer-title"[^>]*>Let’s talk<\/h2>/);
+  assert.match(footer, /href="mailto:a\.s\.lozhkin@gmail\.com"[^>]*>E-mail<\/a>/);
+  assert.match(footer, /href="https:\/\/www\.linkedin\.com\/in\/alexanderlozhkin\/"[^>]*>Linkedin<\/a>/);
+  assert.match(footer, /href="https:\/\/t\.me\/Leshey"[^>]*>Telegram<\/a>/);
 });
 
 test("the contact page is a popup-style sheet with linked labels and copyable handles", async () => {
@@ -202,6 +224,25 @@ test("earlier projects are display cards without navigation or status icons", as
 });
 
 
+test("speaking is a looping row of event cards with one talk link", async () => {
+  const home = await (await render()).text();
+  const section = home.match(/<section[^>]*id="speaking"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  for (const photo of ["pasha-meetup", "monodiza", "baku-design-academy", "digitalheights", "geekbrains"]) {
+    assert.ok(section.includes(`/homepage/speaking/${photo}.jpg`), photo);
+  }
+  // Five copies of five cards; only the middle copy is exposed to assistive tech.
+  assert.equal((section.match(/<li\b/g) ?? []).length, 25);
+  assert.equal((section.match(/<li aria-hidden="true"/g) ?? []).length, 20);
+  const links = section.match(/<a\b[^>]*>/g) ?? [];
+  assert.equal(links.length, 5);
+  for (const link of links) {
+    assert.match(link, /href="https:\/\/www\.youtube\.com\/live\/O_4V_bdwSB8/);
+    assert.match(link, /target="_blank"/);
+  }
+});
+
+
 test("the Birmarket article remains available from the homepage", async () => {
   const overview = await (await render("/projects/birmarket")).text();
   assert.doesNotMatch(overview, /How design sped up company transformation/);
@@ -215,7 +256,7 @@ test("the Birmarket article remains available from the homepage", async () => {
   assert.equal(article.status, 200);
   const html = await article.text();
   assert.match(html, /href="\/#birmarket-audit"/);
-  assert.match(html, /<h1[^>]*>Birmarket: from audit to action<\/h1>/);
+  assert.match(html, /<h1[^>]*>Birmarket design audit<\/h1>/);
   assert.match(html, /data-page-sheet/);
   assert.match(html, /We audited the main shopping journeys to see where people got stuck/);
   assert.doesNotMatch(html, /Birmarket had strong traffic/);

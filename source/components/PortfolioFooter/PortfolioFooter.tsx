@@ -1,29 +1,14 @@
+import { ContactLines } from "../ContactLines";
 import styles from "./PortfolioFooter.module.css";
 
-const links = [
-  { label: "Telegram", href: "https://t.me/Leshey" },
-  { label: "Email", href: "mailto:a.s.lozhkin@gmail.com" },
-  { label: "Linkedin", href: "https://www.linkedin.com/in/alexanderlozhkin/" },
-] as const;
-
+/** Figma "Portfolio v4" homepage footer (node 8:1220): a rule, “Let’s talk”, then the contact lines. */
 export function PortfolioFooter() {
   return (
     <footer className={styles.footer} aria-labelledby="footer-title">
-      <div className={styles.content}>
-        <h2 className={styles.heading} id="footer-title">Hey, let&apos;s chat!</h2>
-        <nav className={styles.links} aria-label="Footer contact links">
-          {links.map((link) => (
-            <a
-              className={styles.link}
-              href={link.href}
-              key={link.label}
-              rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
-              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-            >
-              <span>{link.label}</span>
-            </a>
-          ))}
-        </nav>
+      <div className={styles.inner}>
+        <div className={styles.rule} aria-hidden="true" />
+        <h2 className={styles.heading} id="footer-title">Let’s talk</h2>
+        <ContactLines />
       </div>
     </footer>
   );

@@ -25,9 +25,9 @@
 
 .goalTitle {
   font-family: var(--v4-font-display);
-  font-size: 36px;
+  font-size: var(--v4-type-subheading-size);
   font-weight: var(--v4-type-heading-weight);
-  line-height: 36px;
+  line-height: var(--v4-type-subheading-line-height);
   letter-spacing: 0;
 }
 
