@@ -27,8 +27,8 @@ function BirmarketStatusBlock() {
   return (
     <div className={styles.statusBlock} data-case-block="feature">
       <div className={styles.goalCard}>
-        <p className={styles.goalTitle}>Scope of the audit</p>
-        <p className={styles.goalText}>From choosing a product to delivery and pickup.</p>
+        <p className={styles.goalTitle}>Business goal</p>
+        <p className={styles.goalText}>Improve unit economics.</p>
       </div>
       <div className={styles.statusCard}>
         <p className={styles.statusSubtitle}>No updates for years<br />Outdated design and experience</p>
@@ -42,11 +42,11 @@ export function BirmarketGrowthArticle() {
   return (
     <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
-        <p>I led an audit of Birmarket’s purchase journey to find where design could help reduce costly orders that never reached the customer. It changed what went into the roadmap. After four changes went live, the team reported a 7% relative drop in customer-initiated cancellations and uncollected orders combined.</p>
+        <p>I led an audit of Birmarket’s purchase journey to find ways to improve unit economics. The findings changed what went into the roadmap. After four changes went live, the team reported a 7% relative drop in customer-initiated cancellations and uncollected orders combined.</p>
       </CaseParagraph>
       <CaseParagraph>
         <h3 id="context">Context</h3>
-        <p>Birmarket was selling more, but growth was making its losses worse. New leadership needed to decide what to fix first. We looked beyond checkout to understand what happened between choosing a product and receiving an order.</p>
+        <p>Birmarket was selling more, but growth was making its losses worse. New leadership needed to decide what to fix first. We reviewed the purchase journey from choosing a product to receiving an order.</p>
       </CaseParagraph>
 
       <BirmarketStatusBlock />
@@ -67,12 +67,13 @@ export function BirmarketGrowthArticle() {
       <CaseParagraph>
         <h3 id="understand-the-problem">Understand the problem</h3>
         <p>We reviewed the purchase journey on mobile and desktop. We compared product analytics with support requests, app reviews, social media complaints and earlier research, then interviewed product teams. We also visited warehouses and pickup points with the research team to see how orders were handled after checkout.</p>
+        <p>The research pointed us towards two priorities: reducing returns and reducing the number of orders that never reached the customer.</p>
       </CaseParagraph>
       <CaseBigImage image={images.audit} />
 
       <CaseParagraph>
         <h3 id="find-opportunities">Find opportunities</h3>
-        <p>I brought the design team and a product manager together for a two-week sprint. We used the audit to identify what we could change at each step of the journey and which metrics those changes might affect. We prototyped the most promising ideas and got quick feedback from shoppers and customer support colleagues as we went.</p>
+        <p>I brought the design team and a product manager together for a two-week design sprint. We used the audit to identify what we could change at each step of the journey and which metrics those changes might affect. We prototyped the most promising ideas and got quick feedback from shoppers and customer support colleagues as we went.</p>
       </CaseParagraph>
       <CaseBigImage image={images.sprint} />
 
@@ -85,20 +86,25 @@ export function BirmarketGrowthArticle() {
       <CaseTextImageBlock>
         <CaseParagraph>
           <h3 id="make-trade-offs">Make trade-offs</h3>
-          <p>We ran a workshop to compare the value of each idea with the effort it would take to build.</p>
-          <p>One decision was where to give shoppers more information and where to ask less of them. A delivery date helps when you’re comparing products or sellers. But once you’ve hit Buy, making you pick a seller every time adds a step. We proposed showing more about each offer while preselecting one for shoppers who wanted to move straight to the cart.</p>
+          <p>We ran a workshop to compare the value of each idea with the effort it would take to build. Four ideas came out on top:</p>
+          <ul>
+            <li>Show delivery dates in search results.</li>
+            <li>Show delivery dates and seller ratings when comparing offers.</li>
+            <li>Preselect an offer on the product page.</li>
+            <li>Make payment options clearer.</li>
+          </ul>
         </CaseParagraph>
         <CaseSmallImage image={images.matrix} />
         <CaseParagraph>
           <h4 id="plan-the-next-steps">Plan the next steps</h4>
-          <p>We presented the direction to leadership and got their support for a phased rollout. The concept showed how the wider app could work. The roadmap broke that vision into changes the product teams could deliver in stages.</p>
+          <p>We turned the audit findings into an app concept so product teams and leadership could see how the proposed changes would work together. We used it to agree on what to ship first and what to roll out later.</p>
         </CaseParagraph>
       </CaseTextImageBlock>
       <CaseBigImage image={images.rollout} />
 
       <CaseParagraph>
         <h3 id="my-contribution">Visual direction</h3>
-        <p>Alongside the audit, I led the UI work and worked with Marketing on a brand refresh. I proposed a new colour for digital and print and set the direction for the graphic style.</p>
+        <p>Refreshing the visual style was one of the goals of the concept. I led the UI work with Marketing, and we tested the new visuals in the same prototypes as the purchase-flow changes. For example, with the redesigned catalogue icons, participants took about 20% less time to find a category.</p>
       </CaseParagraph>
       <CaseBigImage image={images.visualDirection} />
 
