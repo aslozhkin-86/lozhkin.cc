@@ -5,7 +5,7 @@ import { birmarketCaseMedia } from "../../data/featuredProjectMedia";
 
 import styles from "./BirmarketGrowthArticle.module.css";
 
-/* The same title and introduction as the homepage teaser (BirmarketAudit). */
+/* Keep the title aligned with the homepage teaser (BirmarketAudit). */
 export const birmarketGrowthTitle = "Birmarket design audit";
 
 const asset = (name: string) => `/projects/birmarket/inertia/${name}.png`;
@@ -27,8 +27,8 @@ function BirmarketStatusBlock() {
   return (
     <div className={styles.statusBlock} data-case-block="feature">
       <div className={styles.goalCard}>
-        <p className={styles.goalTitle}>Business goal — fix unit economics</p>
-        <p className={styles.goalText}>As sales grew, poor unit economics were leading to bigger losses.</p>
+        <p className={styles.goalTitle}>Scope of the audit</p>
+        <p className={styles.goalText}>From choosing a product to delivery and pickup.</p>
       </div>
       <div className={styles.statusCard}>
         <p className={styles.statusSubtitle}>No updates for years<br />Outdated design and experience</p>
@@ -42,92 +42,95 @@ export function BirmarketGrowthArticle() {
   return (
     <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
-        <p>We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first</p>
+        <p>I led an audit of Birmarket’s purchase journey to find where design could help reduce costly orders that never reached the customer. It changed what went into the roadmap. After four changes went live, the team reported a 7% relative drop in customer-initiated cancellations and uncollected orders combined.</p>
       </CaseParagraph>
       <CaseParagraph>
         <h3 id="context">Context</h3>
-        <p>New leadership had joined the company. They were under pressure, and the holding company expected visible results quickly. A few managers and I were invited to lead the product transformation.</p>
-        <p>The designers worked in separate teams and rarely worked together. There was no shared design team structure or design system, and some user flows were inconsistent.</p>
+        <p>Birmarket was selling more, but growth was making its losses worse. New leadership needed to decide what to fix first. We looked beyond checkout to understand what happened between choosing a product and receiving an order.</p>
       </CaseParagraph>
 
       <BirmarketStatusBlock />
 
       <CaseParagraph>
         <h3 id="my-role">My role</h3>
-        <p>My task was to identify and address UX issues that directly affected the marketplace’s unit economics. My mandate included shaping product team practices, leading research, and drawing on analytics and customer support resources to inform product proposals.</p>
+        <p>As Head of Design, I led the audit across the buyer experience and fulfilment. I led the research and helped the team turn its findings into proposals we could test and take into planning.</p>
       </CaseParagraph>
 
       <CaseTextImageBlock>
         <CaseParagraph>
           <h3 id="timing">Timing</h3>
-          <p>We agreed with leadership on two months of discovery so we could share our findings in time for Q2 planning.</p>
+          <p>We agreed with leadership on two months of discovery so we could bring recommendations into Q2 planning.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.timeline} />
       </CaseTextImageBlock>
 
       <CaseParagraph>
         <h3 id="understand-the-problem">Understand the problem</h3>
-        <p>We reviewed the mobile and desktop experience. We combined product data with customer support questions, app reviews, social media complaints, earlier research, and interviews with product teams. Together with the research team, we also looked at how orders were handled at warehouses and pickup points to understand the full purchase experience.</p>
+        <p>We reviewed the purchase journey on mobile and desktop. We compared product analytics with support requests, app reviews, social media complaints and earlier research, then interviewed product teams. We also visited warehouses and pickup points with the research team to see how orders were handled after checkout.</p>
       </CaseParagraph>
       <CaseBigImage image={images.audit} />
 
       <CaseParagraph>
         <h3 id="find-opportunities">Find opportunities</h3>
-        <p>I brought the design team and a product manager together for a two-week design sprint. We turned the audit findings into ideas to test at key steps in the purchase journey. We estimated which metrics each idea could affect and built prototypes for the most important parts.</p>
-        <p>We worked in short cycles. A small group of users and customer support colleagues gave us quick feedback as we developed the ideas.</p>
+        <p>I brought the design team and a product manager together for a two-week sprint. We used the audit to identify what we could change at each step of the journey and which metrics those changes might affect. We prototyped the most promising ideas and got quick feedback from shoppers and customer support colleagues as we went.</p>
       </CaseParagraph>
       <CaseBigImage image={images.sprint} />
 
       <CaseParagraph>
         <h3 id="test-the-ideas">Test the ideas</h3>
-        <p>We built a prototype to address the problems we had found. We then ran qualitative research sessions with 12 participants to understand what they thought of our solution and what problems we might have missed. These sessions revealed details that the audit alone could not show.</p>
-        <p>Next, we tested the updated version with a larger group in a quantitative study that received 600 responses. This gave us stronger evidence about customer problems and our proposed designs for the next round of discussions.</p>
+        <p>We tested the prototype with 12 participants to see where the proposed flows made sense and what we’d missed in the audit. We revised the prototype, then ran a quantitative study that received 600 responses. We brought those findings into planning alongside the audit and interviews.</p>
       </CaseParagraph>
       <CaseBigImage image={images.research} />
 
       <CaseTextImageBlock>
         <CaseParagraph>
           <h3 id="make-trade-offs">Make trade-offs</h3>
-          <p>We wrapped up the project in two months and were ready to move into planning. We shared our findings with the wider team and then ran a workshop. We used an Impact–Effort Matrix to compare the value each idea could bring to customers and the business with how much effort it would take to build.</p>
+          <p>We ran a workshop to compare the value of each idea with the effort it would take to build.</p>
+          <p>One decision was where to give shoppers more information and where to ask less of them. A delivery date helps when you’re comparing products or sellers. But once you’ve hit Buy, making you pick a seller every time adds a step. We proposed showing more about each offer while preselecting one for shoppers who wanted to move straight to the cart.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.matrix} />
         <CaseParagraph>
           <h4 id="plan-the-next-steps">Plan the next steps</h4>
-          <p>We presented our concept to leadership and gained their support. The team finally had a shared vision of where we were going. We agreed with the product team to introduce the changes in stages. The main sections of the app followed a similar structure. Most of these changes were planned for 2027.</p>
+          <p>We presented the direction to leadership and got their support for a phased rollout. The concept showed how the wider app could work. The roadmap broke that vision into changes the product teams could deliver in stages.</p>
         </CaseParagraph>
       </CaseTextImageBlock>
       <CaseBigImage image={images.rollout} />
 
       <CaseParagraph>
-        <h3 id="my-contribution">Visual part</h3>
-        <p>Alongside the research, I took full ownership of the new UI and a modest brand refresh. I worked with the marketing team on this. I proposed a new color that works better in digital and print, and set the direction for the graphic style.</p>
+        <h3 id="my-contribution">Visual direction</h3>
+        <p>Alongside the audit, I led the UI work and worked with Marketing on a brand refresh. I proposed a new colour for digital and print and set the direction for the graphic style.</p>
       </CaseParagraph>
       <CaseBigImage image={images.visualDirection} />
 
       <CaseTextImageBlock>
         <CaseParagraph>
-          <p>We prepared the first concepts for testing to see how users perceived them. We wanted to know whether they would recognize the new color. Together with the icon and graphic style, it made Birmarket unmistakable to them.</p>
-          <p>The new style helped us guide users’ attention in the app and distinguish the product from competitors, including Temu, AliExpress, and Trendyol.</p>
+          <p>We tested whether shoppers still recognised Birmarket with the new colour and icon. We also compared the design with other marketplace apps to see how it stood out.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.comparison} />
       </CaseTextImageBlock>
 
       <CaseTextImageBlock>
         <CaseParagraph>
-          <p>To make the change recognizable, we agreed on a transition period: pink would first appear in a gradient before the brand moved fully to the new color.</p>
+          <p>To make the change gradual, we planned to keep pink in a transitional gradient before moving fully to purple.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.brandTransition} />
       </CaseTextImageBlock>
 
-      <CaseTextImageBlock>
-        <CaseParagraph>
-          <h3 id="measured-results">Measured results</h3>
-          <p>This is a recent project, so I can’t share detailed results publicly yet. I’d be happy to walk you through the numbers in a conversation...</p>
-        </CaseParagraph>
-        <div className={styles.resultsPlaceholder} role="img" aria-label="Detailed results available in a conversation">
-          <Image src="/projects/birmarket/inertia/results-lock.svg" alt="" width={60} height={80} />
-        </div>
-      </CaseTextImageBlock>
+      <CaseParagraph>
+        <h3 id="what-shipped">What shipped</h3>
+        <ul>
+          <li><strong>Delivery dates in search results.</strong> Shoppers could see when an item would arrive before adding it to the cart. Previously, the date first appeared in the cart.</li>
+          <li><strong>Delivery dates and seller ratings in offer comparison.</strong> Shoppers had more to go on than price.</li>
+          <li><strong>A default offer on the product page.</strong> Tapping Buy added the recommended offer to the cart without requiring a separate seller choice.</li>
+          <li><strong>A redesigned payment selection screen.</strong> We made the options clearer after shoppers reported selecting the wrong payment method.</li>
+        </ul>
+      </CaseParagraph>
+
+      <CaseParagraph>
+        <h3 id="measured-results">What changed after launch</h3>
+        <p>The team reported <strong>7% fewer customer-initiated cancellations and uncollected orders combined</strong> after all four changes went live.</p>
+        <p>By change, showing delivery dates in search was associated with <strong>+3% in add-to-cart</strong>. The default offer was associated with <strong>+7% in add-to-cart and +2% in purchase conversion</strong>. All figures are relative changes.</p>
+      </CaseParagraph>
     </CaseSheet>
   );
 }

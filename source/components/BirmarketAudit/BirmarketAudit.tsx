@@ -11,7 +11,7 @@ export function BirmarketAudit() {
       <CaseHeader
         title="Birmarket design audit"
         titleId="birmarket-audit-title"
-        columns={["We audited the main shopping journeys to see where people got stuck. Then we rebuilt the product roadmap, putting the problems most likely to affect unit economics first"]}
+        columns={["I led an audit of Birmarket’s purchase journey. We used the findings to shift the roadmap toward reducing returns and undelivered orders."]}
         link={{ href: caseHref, label: "Read the case" }}
       />
       {/* The teaser opens the case too; keyboard and screen reader users get the same link once, from “Read the case”. */}
