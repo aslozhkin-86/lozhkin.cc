@@ -265,11 +265,15 @@ test("the Birmarket article remains available from the homepage", async () => {
   assert.match(html, /5 minutes to read/);
   assert.match(html, /Business goal/);
   assert.match(html, /Improve unit economics\./);
-  assert.match(html, /The research pointed us towards two priorities: reducing returns/);
+  assert.match(html, /The research pointed us toward two priorities: reducing returns/);
   assert.match(html, /two-week design sprint/);
-  assert.match(html, /Four ideas came out on top:/);
+  assert.match(html, /Four ideas came out ahead\./);
+  assert.match(html, /Birmarket before the audit/);
+  assert.match(html, /prioritize changes to the marketplace/);
+  assert.doesNotMatch(html, /No updates for years|redesigned catalogue icons|shoppers still recognised|new colour/);
+  assert.equal((html.match(/<li>/g) ?? []).length, 4);
   assert.match(html, /We turned the audit findings into an app concept/);
-  assert.match(html, /For example, with the redesigned catalogue icons, participants took about 20% less time to find a category/);
+  assert.match(html, /For example, with the redesigned catalog icons, participants took about 20% less time to find a category/);
   assert.match(html, /What shipped/);
   assert.match(html, /What changed after launch/);
   assert.match(html, /7% fewer customer-initiated cancellations and uncollected orders combined/);

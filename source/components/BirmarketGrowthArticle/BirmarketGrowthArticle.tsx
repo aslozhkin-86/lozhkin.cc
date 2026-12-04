@@ -31,7 +31,7 @@ function BirmarketStatusBlock() {
         <p className={styles.goalText}>Improve unit economics.</p>
       </div>
       <div className={styles.statusCard}>
-        <p className={styles.statusSubtitle}>No updates for years<br />Outdated design and experience</p>
+        <p className={styles.statusSubtitle}>Birmarket before the audit</p>
         <Image src={asset("original-experience")} alt="Original Birmarket desktop and mobile shopping experience" width={1140} height={660} sizes="(max-width: 1079px) calc(100vw - 32px), 760px" />
       </div>
     </div>
@@ -67,7 +67,7 @@ export function BirmarketGrowthArticle() {
       <CaseParagraph>
         <h3 id="understand-the-problem">Understand the problem</h3>
         <p>We reviewed the purchase journey on mobile and desktop. We compared product analytics with support requests, app reviews, social media complaints and earlier research, then interviewed product teams. We also visited warehouses and pickup points with the research team to see how orders were handled after checkout.</p>
-        <p>The research pointed us towards two priorities: reducing returns and reducing the number of orders that never reached the customer.</p>
+        <p>The research pointed us toward two priorities: reducing returns and reducing the number of orders that never reached the customer.</p>
       </CaseParagraph>
       <CaseBigImage image={images.audit} />
 
@@ -86,13 +86,7 @@ export function BirmarketGrowthArticle() {
       <CaseTextImageBlock>
         <CaseParagraph>
           <h3 id="make-trade-offs">Make trade-offs</h3>
-          <p>We ran a workshop to compare the value of each idea with the effort it would take to build. Four ideas came out on top:</p>
-          <ul>
-            <li>Show delivery dates in search results.</li>
-            <li>Show delivery dates and seller ratings when comparing offers.</li>
-            <li>Preselect an offer on the product page.</li>
-            <li>Make payment options clearer.</li>
-          </ul>
+          <p>In a workshop, we weighed each idea’s expected impact against the effort to build it. Four ideas came out ahead.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.matrix} />
         <CaseParagraph>
@@ -104,13 +98,13 @@ export function BirmarketGrowthArticle() {
 
       <CaseParagraph>
         <h3 id="my-contribution">Visual direction</h3>
-        <p>Refreshing the visual style was one of the goals of the concept. I led the UI work with Marketing, and we tested the new visuals in the same prototypes as the purchase-flow changes. For example, with the redesigned catalogue icons, participants took about 20% less time to find a category.</p>
+        <p>Refreshing the visual style was one of the goals of the concept. I led the UI work with Marketing, and we tested the new visuals in the same prototypes as the purchase-flow changes. For example, with the redesigned catalog icons, participants took about 20% less time to find a category.</p>
       </CaseParagraph>
       <CaseBigImage image={images.visualDirection} />
 
       <CaseTextImageBlock>
         <CaseParagraph>
-          <p>We tested whether shoppers still recognised Birmarket with the new colour and icon. We also compared the design with other marketplace apps to see how it stood out.</p>
+          <p>We tested whether shoppers still recognized Birmarket with the new color and icon. We also compared the design with other marketplace apps to see how it stood out.</p>
         </CaseParagraph>
         <CaseSmallImage image={images.comparison} />
       </CaseTextImageBlock>
