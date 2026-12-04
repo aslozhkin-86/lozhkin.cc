@@ -40,7 +40,7 @@ function BirmarketStatusBlock() {
 
 export function BirmarketGrowthArticle() {
   return (
-    <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="6 minutes to read" artwork={birmarketCaseMedia}>
+    <CaseSheet title={birmarketGrowthTitle} closeHref="/#birmarket-audit" readingTime="5 minutes to read" artwork={birmarketCaseMedia}>
       <CaseParagraph variant="lead">
         <p>I led an audit of Birmarket’s purchase journey to find ways to improve unit economics. The findings changed what went into the roadmap. After four changes went live, the team reported a 7% relative drop in customer-initiated cancellations and uncollected orders combined.</p>
       </CaseParagraph>

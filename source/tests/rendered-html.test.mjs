@@ -262,7 +262,7 @@ test("the Birmarket article remains available from the homepage", async () => {
   assert.doesNotMatch(html, /Birmarket had strong traffic/);
   assert.doesNotMatch(html, /7 percentage points|500 responses|Image placeholder/);
   assert.match(html, /600 responses/);
-  assert.match(html, /6 minutes to read/);
+  assert.match(html, /5 minutes to read/);
   assert.match(html, /Business goal/);
   assert.match(html, /Improve unit economics\./);
   assert.match(html, /The research pointed us towards two priorities: reducing returns/);
