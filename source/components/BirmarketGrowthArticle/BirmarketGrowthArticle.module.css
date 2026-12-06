@@ -24,6 +24,7 @@
 
 .goalTitle {
   font-family: var(--v4-font-display);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-size: var(--v4-type-subheading-size);
   font-weight: var(--v4-type-heading-weight);
   line-height: var(--v4-type-subheading-line-height);

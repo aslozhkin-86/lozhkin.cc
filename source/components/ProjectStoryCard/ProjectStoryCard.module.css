@@ -32,6 +32,7 @@
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-family-serif);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-size: var(--type-heading-size);
   font-weight: 400;
   line-height: var(--type-heading-line-height);

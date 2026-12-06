@@ -9,6 +9,7 @@
 
 .overviewTitle {
   font-family: var(--font-family-serif);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-weight: 400;
   letter-spacing: 0;
 }

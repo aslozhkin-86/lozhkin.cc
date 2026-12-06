@@ -47,6 +47,7 @@
   margin: 0;
   color: var(--color-text-primary);
   font-family: var(--font-family-serif);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-size: clamp(44px, 5vw, var(--type-display-size));
   font-weight: 400;
   line-height: clamp(54px, 6.25vw, var(--type-display-line-height));

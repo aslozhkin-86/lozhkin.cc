@@ -7,7 +7,7 @@
 .tall { aspect-ratio: 576 / 824; padding: 48px 24px; }
 .purchase { aspect-ratio: 577 / 950; padding: 48px 24px; }
 .cart { aspect-ratio: 575 / 700; padding: 48px 24px; }
-.cardTitle { position: relative; z-index: 1; margin: 0; color: var(--color-text-primary); font-family: var(--font-family-serif); font-size: var(--type-subheading-size); font-weight: 400; line-height: var(--type-subheading-line-height); }
+.cardTitle { position: relative; z-index: 1; margin: 0; color: var(--color-text-primary); font-family: var(--font-family-serif); font-feature-settings: normal; font-size: var(--type-subheading-size); font-weight: 400; line-height: var(--type-subheading-line-height); }
 .cardCaption { position: relative; z-index: 1; width: min(370px, 100%); margin: 16px auto 0; color: var(--color-text-secondary); font-family: var(--font-family-sans); font-size: var(--type-body-size); line-height: var(--type-body-line-height); letter-spacing: var(--type-body-letter-spacing); }
 .cart .cardCaption { margin-top: 0; }
 .catalogImage { position: absolute; bottom: 0; left: 50%; display: block; width: min(363px, 63%); height: auto; transform: translateX(-50%); }

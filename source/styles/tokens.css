@@ -24,6 +24,10 @@
   --dot-origin-y: 72px;
 
   --font-family-sans: "Inter", Arial, sans-serif;
+  /* Inter alternates from the Figma Типографика/body style: open digits (ss01), round quotes and commas (ss03),
+     open 4/6/9 (cv02–cv04), simplified u (cv06), serifed capital I (cv08), flat-top 3 (cv09).
+     Applied on body; non-Inter faces reset it to normal next to their font-family. */
+  --font-features-inter: "ss01", "ss03", "cv02", "cv03", "cv04", "cv06", "cv08", "cv09";
   --font-family-marker: "LORE Alternates", cursive;
   --font-family-serif: "Instrument Serif", Georgia, serif;
 

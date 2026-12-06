@@ -1,24 +1,24 @@
 {
-  "_BirmarketFeature.CrzZn3sT.css": {
-    "file": "_next/static/css/BirmarketFeature.CrzZn3sT.css",
-    "src": "_BirmarketFeature.CrzZn3sT.css"
+  "_BirmarketFeature.BESWygmj.css": {
+    "file": "_next/static/css/BirmarketFeature.BESWygmj.css",
+    "src": "_BirmarketFeature.BESWygmj.css"
   },
-  "_BirmarketFeature.module-DPzSoRdu.js": {
-    "file": "_next/static/chunks/BirmarketFeature.module-DPzSoRdu.js",
+  "_BirmarketFeature.module-Cf1uu2KF.js": {
+    "file": "_next/static/chunks/BirmarketFeature.module-Cf1uu2KF.js",
     "name": "BirmarketFeature.module",
     "css": [
-      "_next/static/css/BirmarketFeature.CrzZn3sT.css"
+      "_next/static/css/BirmarketFeature.BESWygmj.css"
     ]
   },
-  "_BirmarketVision.DRuCnNlj.css": {
-    "file": "_next/static/css/BirmarketVision.DRuCnNlj.css",
-    "src": "_BirmarketVision.DRuCnNlj.css"
+  "_BirmarketVision.CY7g3dHN.css": {
+    "file": "_next/static/css/BirmarketVision.CY7g3dHN.css",
+    "src": "_BirmarketVision.CY7g3dHN.css"
   },
-  "_BirmarketVision.module-MSYI2--V.js": {
-    "file": "_next/static/chunks/BirmarketVision.module-MSYI2--V.js",
+  "_BirmarketVision.module-Ba6K1c08.js": {
+    "file": "_next/static/chunks/BirmarketVision.module-Ba6K1c08.js",
     "name": "BirmarketVision.module",
     "css": [
-      "_next/static/css/BirmarketVision.DRuCnNlj.css"
+      "_next/static/css/BirmarketVision.CY7g3dHN.css"
     ]
   },
   "_Popup-Cpmd9pq9.js": {
@@ -88,13 +88,13 @@
     ]
   },
   "components/BirmarketFeature/BirmarketComparison.tsx": {
-    "file": "_next/static/chunks/BirmarketComparison-BIEp4HsS.js",
+    "file": "_next/static/chunks/BirmarketComparison-DkjWWlQm.js",
     "name": "BirmarketComparison",
     "src": "components/BirmarketFeature/BirmarketComparison.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_BirmarketFeature.module-DPzSoRdu.js",
+      "_BirmarketFeature.module-Cf1uu2KF.js",
       "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js",
       "_framework-BgSIrAUN.js"
     ],
@@ -103,13 +103,13 @@
     ]
   },
   "components/BirmarketFeature/BirmarketIntro.tsx": {
-    "file": "_next/static/chunks/BirmarketIntro-Din35Ae1.js",
+    "file": "_next/static/chunks/BirmarketIntro-BT_YTRdD.js",
     "name": "BirmarketIntro",
     "src": "components/BirmarketFeature/BirmarketIntro.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_BirmarketFeature.module-DPzSoRdu.js",
+      "_BirmarketFeature.module-Cf1uu2KF.js",
       "_Popup-Cpmd9pq9.js",
       "_PopupBar-DOInHqOg.js",
       "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js",
@@ -117,7 +117,7 @@
     ]
   },
   "components/BirmarketFeature/ProductCloud.tsx": {
-    "file": "_next/static/chunks/ProductCloud-pQ0TlgNd.js",
+    "file": "_next/static/chunks/ProductCloud-C5gR7Pxl.js",
     "name": "ProductCloud",
     "src": "components/BirmarketFeature/ProductCloud.tsx",
     "isDynamicEntry": true,
@@ -127,29 +127,29 @@
       "_framework-BgSIrAUN.js"
     ],
     "css": [
-      "_next/static/css/ProductCloud.CK4LvRpX.css"
+      "_next/static/css/ProductCloud.CoBHLYq2.css"
     ]
   },
   "components/BirmarketVision/VisionHeroVideo.tsx": {
-    "file": "_next/static/chunks/VisionHeroVideo-Du1gaBUr.js",
+    "file": "_next/static/chunks/VisionHeroVideo-CsVvrtoL.js",
     "name": "VisionHeroVideo",
     "src": "components/BirmarketVision/VisionHeroVideo.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_BirmarketVision.module-MSYI2--V.js",
+      "_BirmarketVision.module-Ba6K1c08.js",
       "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "components/BirmarketVision/VisionVideo.tsx": {
-    "file": "_next/static/chunks/VisionVideo-CHtJ7Tep.js",
+    "file": "_next/static/chunks/VisionVideo-2lvSwk_N.js",
     "name": "VisionVideo",
     "src": "components/BirmarketVision/VisionVideo.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_BirmarketVision.module-MSYI2--V.js",
+      "_BirmarketVision.module-Ba6K1c08.js",
       "_framework-BgSIrAUN.js"
     ]
   },
@@ -164,7 +164,7 @@
     ]
   },
   "components/HoverTiltIcon/HoverTiltIcon.tsx": {
-    "file": "_next/static/chunks/HoverTiltIcon-BkXkV6Jh.js",
+    "file": "_next/static/chunks/HoverTiltIcon-B7hCmWVG.js",
     "name": "HoverTiltIcon",
     "src": "components/HoverTiltIcon/HoverTiltIcon.tsx",
     "isDynamicEntry": true,
@@ -188,7 +188,7 @@
     ]
   },
   "components/PageCloseLink/PageCloseLink.tsx": {
-    "file": "_next/static/chunks/PageCloseLink-C_2XEPy1.js",
+    "file": "_next/static/chunks/PageCloseLink-CfG7qpL8.js",
     "name": "PageCloseLink",
     "src": "components/PageCloseLink/PageCloseLink.tsx",
     "isDynamicEntry": true,
@@ -214,7 +214,7 @@
     ]
   },
   "components/ProjectList/M10CampaignCard.tsx": {
-    "file": "_next/static/chunks/M10CampaignCard-DrXSTteC.js",
+    "file": "_next/static/chunks/M10CampaignCard-BmBarwik.js",
     "name": "M10CampaignCard",
     "src": "components/ProjectList/M10CampaignCard.tsx",
     "isDynamicEntry": true,
@@ -226,7 +226,7 @@
     ]
   },
   "components/ProjectList/M10CardFace.tsx": {
-    "file": "_next/static/chunks/M10CardFace-wu9FJCVb.js",
+    "file": "_next/static/chunks/M10CardFace-BPKPna3b.js",
     "name": "M10CardFace",
     "src": "components/ProjectList/M10CardFace.tsx",
     "isDynamicEntry": true,
@@ -263,7 +263,7 @@
     ]
   },
   "components/ProjectList/YandexDeliveryVideo.tsx": {
-    "file": "_next/static/chunks/YandexDeliveryVideo-SfMtmG44.js",
+    "file": "_next/static/chunks/YandexDeliveryVideo-BxkSflx7.js",
     "name": "YandexDeliveryVideo",
     "src": "components/ProjectList/YandexDeliveryVideo.tsx",
     "isDynamicEntry": true,
@@ -275,7 +275,7 @@
     ]
   },
   "components/ProjectPreviewCard/ProjectPreviewCard.tsx": {
-    "file": "_next/static/chunks/ProjectPreviewCard-3vShEio1.js",
+    "file": "_next/static/chunks/ProjectPreviewCard-CY-ZRrVr.js",
     "name": "ProjectPreviewCard",
     "src": "components/ProjectPreviewCard/ProjectPreviewCard.tsx",
     "isDynamicEntry": true,
@@ -298,7 +298,7 @@
     ]
   },
   "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js": {
-    "file": "_next/static/chunks/image-CjkhvkXr.js",
+    "file": "_next/static/chunks/image-DnhAkmJF.js",
     "name": "image",
     "src": "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js",
     "isDynamicEntry": true,
@@ -309,7 +309,7 @@
     ]
   },
   "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-B5QTs4QG.js",
+    "file": "_next/static/chunks/layout-segment-context-NEDtXsx3.js",
     "name": "layout-segment-context",
     "src": "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -320,7 +320,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-BenGCkwy.js",
+    "file": "_next/static/chunks/index-BO2XBtAB.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,

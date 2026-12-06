@@ -6,6 +6,7 @@
 /* Figma Heading: Bricolage 68/70, 48/48 below 1080 px (the sizes switch in styles/tokens.css). */
 .heading {
   font-family: var(--v4-font-display);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-size: var(--v4-type-heading-size);
   font-weight: var(--v4-type-heading-weight);
   line-height: var(--v4-type-heading-line-height);

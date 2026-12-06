@@ -21,6 +21,7 @@
   width: min(466px, calc(100% - 48px));
   margin: 0;
   font-family: var(--font-family-serif);
+  font-feature-settings: normal; /* keep Inter alternates off this face */
   font-size: var(--type-subheading-size);
   font-weight: 400;
   line-height: var(--type-subheading-line-height);

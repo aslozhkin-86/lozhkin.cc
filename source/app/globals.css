@@ -57,6 +57,7 @@ body {
   overflow-x: clip;
   color: var(--color-black);
   font-family: var(--font-family-sans);
+  font-feature-settings: var(--font-features-inter);
 }
 
 @media (max-width: 1079px), (hover: none), (pointer: coarse) {
