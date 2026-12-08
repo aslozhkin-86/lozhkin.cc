@@ -101,14 +101,14 @@ export const specimens = [
     id: "speaking",
     group: "Homepage",
     name: "Speaking",
-    description: "The v4 row of event cards: it loops, drifts and drags like the hero row. Hover a card (on a phone, tap it; with the keyboard, focus it) for the event, what happened there, and the place and year. The DigitalHeights card links to the talk.",
+    description: "The v4 row of event cards: it loops, drifts and drags like the hero row. Hover a card (on a phone, tap it; with the keyboard, focus it) for the talk, then the event, place and year. The DigitalHeights card links to the talk (“Watch the talk”).",
     source: "components/SpeakingSection/SpeakingSection.tsx + components/PreviewRail/PreviewRail.tsx + components/ProjectPreviewCard/",
   },
   {
     id: "other-projects",
     group: "Homepage",
     name: "Other projects",
-    description: "Six earlier projects: a short project title (36/36 subheading) and who it was for on the left, the artwork in a 32 px media card on the right; stacked below 1080 px.",
+    description: "Six earlier projects: a short project title (36/36 subheading), what it is and a dimmed client · city line on the left, the artwork in a 32 px media card on the right; stacked below 1080 px.",
     source: "components/OtherProjects/OtherProjects.tsx + data/otherProjects.ts",
   },
   {

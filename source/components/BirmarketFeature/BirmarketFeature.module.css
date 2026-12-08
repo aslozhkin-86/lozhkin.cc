@@ -51,158 +51,105 @@
 
 .oldLogoAdvert { grid-column: 1 / -1; }
 
+/* Figma 34:1267: three 381 px columns with 8 px gaps; the second card spans two. Every card is 440 px tall at 1160. */
 .gallery {
   display: grid;
   width: min(1160px, 100%);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0 auto;
 }
 
-.media,
-.brandCard,
-.comparison {
+/* Empty cards until the owner supplies the artwork. */
+.slot {
   min-width: 0;
+  aspect-ratio: 381 / 440;
   overflow: hidden;
   border-radius: calc(var(--v4-radius-media) * var(--v4-corner-scale));
   corner-shape: var(--v4-corner-shape);
+  background: var(--color-panel);
 }
 
-.media > img {
+/* Media fill their card; the supplied artwork is drawn at the card's proportions. */
+.slot { position: relative; }
+
+.slotMedia {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
-.billboard { grid-column: 1 / -1; }
-
-.brandStack {
-  display: grid;
-  min-width: 0;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.brandCard {
-  position: relative;
-  aspect-ratio: 6 / 5;
-  background-color: var(--color-panel);
-  isolation: isolate;
-}
-
-.brandCard::before,
-.comparison::before {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background: var(--card-border);
-  content: "";
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-.brandCard > img {
-  position: absolute;
-  z-index: 1;
-  top: 12.1%;
-  left: 10.1%;
-  width: 79.9%;
-  height: auto;
-}
-
-.brandCard > p {
-  position: absolute;
-  z-index: 1;
-  right: 12px;
-  bottom: 38px;
-  left: 12px;
-  margin: 0;
-  color: color-mix(in srgb, var(--color-text-primary) 40%, transparent);
-  font: var(--type-body-weight) var(--type-body-size)/var(--type-body-line-height) var(--font-family-sans);
-  font-feature-settings: var(--font-features-inter); /* the font shorthand resets it */
-  letter-spacing: var(--type-body-letter-spacing);
-  text-align: center;
-}
-
-.logoCard {
-  --card-border:
-    linear-gradient(55.94deg, rgb(234 32 126 / 40%) 7.14%, rgb(234 32 126 / 0%) 24.01%),
-    linear-gradient(231.15deg, rgb(185 22 226 / 60%) 18.08%, rgb(185 22 226 / 0%) 56.53%);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 480' preserveAspectRatio='none'><defs><radialGradient id='purple' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-24.9 25.25 -30.3 -29.88 528.5 133)'><stop stop-color='%23b916e2'/><stop offset='1' stop-color='%23b916e2' stop-opacity='0'/></radialGradient><radialGradient id='pink' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(17.45 -12.3 14.76 20.94 -32 501)'><stop stop-color='%23ea207e'/><stop offset='1' stop-color='%23ea207e' stop-opacity='0'/></radialGradient></defs><rect width='576' height='480' fill='url(%23purple)' opacity='.3'/><rect width='576' height='480' fill='url(%23pink)' opacity='.2'/></svg>");
-}
-
-.contrastCard {
-  --card-border: linear-gradient(127.33deg, rgb(133 36 83 / 60%) 5.25%, rgb(133 36 83 / 0%) 52.38%);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 480' preserveAspectRatio='none'><defs><radialGradient id='burgundy' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(11.9 14 -16.8 14.28 -14 -10)'><stop stop-color='%23422636'/><stop offset='1' stop-color='%23422636' stop-opacity='0'/></radialGradient></defs><rect width='576' height='480' fill='url(%23burgundy)'/></svg>");
-}
-
-.contrastCard p span {
-  display: inline-block;
-  margin-inline: 8px;
-  padding: 1px 8px 3px;
-  border-radius: 10px;
-  background: #d5f057;
-  color: var(--color-text-inverse);
-}
-
-.comparison {
-  position: relative;
-  aspect-ratio: 576 / 968;
-  --card-border: linear-gradient(132.78deg, rgb(185 22 226 / 60%) 10.55%, rgb(185 22 226 / 0%) 48.81%);
-  background-color: var(--color-panel);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 968' preserveAspectRatio='none'><defs><radialGradient id='purple' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(24.8 30.5 -31.641 25.727 89.5 78.5)'><stop stop-color='%23b916e2'/><stop offset='1' stop-color='%23b916e2' stop-opacity='0'/></radialGradient></defs><rect width='576' height='968' fill='url(%23purple)' opacity='.3'/></svg>");
-  text-align: center;
-}
-
-.comparison h3 {
-  position: absolute;
-  z-index: 1;
-  top: 48px;
-  right: 16px;
-  left: 16px;
-  margin: 0;
-  font-family: var(--font-family-serif);
-  font-feature-settings: normal; /* keep Inter alternates off this face */
-  font-size: var(--type-subheading-size);
-  font-weight: 400;
-  line-height: var(--type-subheading-line-height);
-}
-
-.comparisonControls {
-  position: absolute;
-  z-index: 2;
-  top: 116px;
-  left: 50%;
-  display: flex;
-  gap: 8px;
-  transform: translateX(-50%);
-}
-
-.comparisonPhone {
-  position: absolute;
-  top: 20.35%;
-  left: 50%;
+/* The logo video is a button: a click replays it. */
+.replay {
   display: block;
-  width: 59%;
-  height: auto;
-  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
 }
 
-.comparisonVideo[hidden] { display: none; }
+.replay:focus-visible {
+  outline: 2px solid var(--v4-color-lime);
+  outline-offset: -4px;
+}
+
+/* Bottom-right card (Figma 34:1276): the task text, Body type in white, top-left with a 24 px inset. */
+.slotText {
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  color: var(--v4-color-white);
+  font-family: var(--v4-font-text);
+  font-size: var(--v4-type-body-size);
+  font-weight: var(--v4-type-text-weight);
+  line-height: var(--v4-type-body-line-height);
+  letter-spacing: var(--v4-type-body-letter-spacing);
+}
+
+/* Campaign banners: stacked; the active one dissolves in over 60 ms (owner, 2026-12-08), instantly under reduced motion. */
+.banners {
+  position: absolute;
+  inset: 0;
+}
+
+.banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 60ms linear;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.banner[data-active] {
+  z-index: 1;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner { transition: none; }
+}
+
+.wideSlot {
+  grid-column: span 2;
+  aspect-ratio: auto; /* takes the row height from its neighbour */
+}
 
 @media (max-width: 1079px) {
   .section { padding-bottom: 48px; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
-  .billboard { grid-column: auto; }
-  .brandCard > p { bottom: 7%; font-size: clamp(12px, 3vw, 18px); }
-  .comparison h3 { top: 5%; font-size: clamp(24px, 6.25vw, 36px); line-height: 1.15; }
-  .comparisonControls { top: 16%; }
-  .comparisonPhone { top: 24%; }
+  .wideSlot { grid-column: auto; aspect-ratio: 771 / 440; }
+  /* The task-text card is half as tall as the image cards (owner, 2026-12-08). */
+  /* A minimum height rather than a fixed ratio, so on very narrow screens the card grows instead of cutting the text. */
+  .slot:has(> .slotText) { aspect-ratio: auto; container-type: inline-size; }
+  .slotText { height: auto; min-height: calc(100cqw * 220 / 381); }
 }
 
 @media (max-width: 700px) {

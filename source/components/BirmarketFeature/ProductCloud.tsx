@@ -6,23 +6,25 @@ import Image from "next/image";
 import styles from "./ProductCloud.module.css";
 
 /**
- * Figma 1× slots on the 1920 × 620 design canvas (node 1284:49151), adjusted so that
- * no two images touch while they drift at different parallax speeds.
+ * Slots on the 1920 × 542 design canvas, from the owner's layout in Figma node 48:8420 (Portfolio v4, 2026-12-08).
+ * That frame is 1920 × 532 and the book starts 10 px above it, so every y here is the Figma y + 10.
+ * Each slot is the visible object box; the PNG fills it. The laptop sits 28 px left and 20 px lower than in Figma,
+ * and the drill moves faster than its size gives it (owner, 2026-12-08). `speed` overrides the size-based speed.
  */
-const icons = [
-  { name: "medicine", alt: "Medicine and health products", x: 86, y: 140, width: 122, height: 134 },
-  { name: "washing_machine", alt: "Washing machine", x: 231, y: 134, width: 129, height: 131 },
-  { name: "laptop", alt: "Laptop", x: 70, y: 313, width: 136, height: 131 },
-  { name: "chair", alt: "Armchair", x: 532, y: 257, width: 128, height: 140 },
-  { name: "teddy_bear", alt: "Teddy bear", x: 360, y: 398, width: 132, height: 163 },
-  { name: "drill", alt: "Power drill", x: 742, y: 379, width: 94, height: 113 },
-  { name: "shirt", alt: "Clothing", x: 893, y: 228, width: 94, height: 118 },
-  { name: "drink", alt: "Food and drinks", x: 974, y: 436, width: 151, height: 161 },
-  { name: "makeup", alt: "Cosmetics", x: 1120, y: 273, width: 122, height: 135 },
-  { name: "bicycle", alt: "Bicycle", x: 1327, y: 288, width: 246, height: 232 },
-  { name: "book", alt: "Book", x: 1690, y: 430, width: 96, height: 120 },
-  { name: "tv", alt: "Television", x: 1731, y: 278, width: 136, height: 122 },
-] as const;
+const icons: readonly { name: string; alt: string; x: number; y: number; width: number; height: number; speed?: number }[] = [
+  { name: "medicine", alt: "Medicine and health products", x: 12, y: 76, width: 122, height: 134 },
+  { name: "washing_machine", alt: "Washing machine", x: 259, y: 176, width: 129, height: 131 },
+  { name: "laptop", alt: "Laptop", x: 70, y: 263, width: 136, height: 131 },
+  { name: "chair", alt: "Armchair", x: 560, y: 187, width: 128, height: 140 },
+  { name: "teddy_bear", alt: "Teddy bear", x: 388, y: 328, width: 132, height: 163 },
+  { name: "drill", alt: "Power drill", x: 770, y: 309, width: 94, height: 113, speed: 0.85 },
+  { name: "shirt", alt: "Clothing", x: 909, y: 53, width: 143, height: 180 },
+  { name: "drink", alt: "Food and drinks", x: 988, y: 332, width: 169, height: 180 },
+  { name: "makeup", alt: "Cosmetics", x: 1177, y: 153, width: 129, height: 143 },
+  { name: "bicycle", alt: "Bicycle", x: 1382, y: 252, width: 279, height: 263 },
+  { name: "book", alt: "Book", x: 1395, y: 0, width: 121, height: 151 },
+  { name: "tv", alt: "Television", x: 1713, y: 167, width: 182, height: 163 },
+];
 
 export const PRODUCT_CLOUD_DEFAULT_MOTION = {
   travel: 320,
@@ -81,8 +83,8 @@ export function ProductCloud({
     <div className={styles.section} ref={sectionRef} style={{ "--cloud-travel": travel } as CSSProperties}>
       <h3>Consistent style and creation rules for 3D product imagery</h3>
       <div className={styles.viewport}>
-        {icons.map(({ name, alt, x, y, width, height }) => {
-          const speed = speedFor(width, height, depthSpread);
+        {icons.map(({ name, alt, x, y, width, height, speed: fixedSpeed }) => {
+          const speed = fixedSpeed ?? speedFor(width, height, depthSpread);
           return (
             <span
               className={styles.icon}

@@ -16,7 +16,10 @@ export function OtherProjects() {
           <article className={styles.project} id={project.id} key={project.id}>
             <div className={styles.info}>
               <h3 className={styles.title}>{project.title}</h3>
-              <p className={styles.text}>{project.text}</p>
+              <div>
+                <p className={styles.text}>{project.text}</p>
+                <p className={styles.meta}>{project.meta}</p>
+              </div>
             </div>
             {/* Screenshots sit whole on a light panel; the Dota overlay fills its card. */}
             <div className={styles.media} data-fit={project.id === "dota" ? "cover" : "contain"}>

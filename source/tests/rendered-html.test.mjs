@@ -53,10 +53,12 @@ test("server-renders the portfolio homepage", async () => {
   assert.ok(html.indexOf('id="birmarket-audit-title"') < html.indexOf('id="birmarket-2027"'));
   assert.ok(html.indexOf('id="birmarket-2027"') < html.indexOf('id="birmarket-feature-title"'));
   assert.ok(html.indexOf('id="birmarket-feature-title"') < html.indexOf('id="m10"'));
-  // Hero row (Figma node 15:1656): eleven project cards; “Scroll” cards target a section on this page.
+  // Hero row (Figma node 15:1656): twelve project cards; “Scroll” cards target a section on this page.
   const heroRow = html.match(/<ul[^>]*aria-label="Featured projects at a glance"[\s\S]*?<\/ul>/)?.[0];
   assert.ok(heroRow);
-  for (const name of ["birmarket-vision", "m10-guidelines", "m10-illustrations", "m10", "m10-brand", "m10-digital-card",
+  assert.ok(heroRow.indexOf("previews/birmarket-vision") < heroRow.indexOf("previews/birmarket-brand"));
+  assert.ok(heroRow.indexOf("previews/birmarket-brand") < heroRow.indexOf("previews/m10-guidelines"));
+  for (const name of ["birmarket-vision", "birmarket-brand", "m10-guidelines", "m10-illustrations", "m10", "m10-brand", "m10-digital-card",
     "yandex-delivery", "dolfin", "dota", "bright-view", "yandex-maps"]) {
     assert.match(heroRow, new RegExp(`homepage/previews/${name}\\.jpg`));
   }
@@ -88,21 +90,24 @@ test("server-renders the portfolio homepage", async () => {
   for (const name of ["campaign", "wordmark", "advert", "app", "promotion"]) {
     assert.match(html, new RegExp(`homepage/birmarket/old-logo-${name}\\.jpg`));
   }
-  for (const name of ["new-logo", "sale", "old-app"]) {
-    assert.match(html, new RegExp(`homepage/birmarket/${name}\\.png`));
+  // The brand grid: logo video, four campaign banners, the icon preview, the new main screen and the task text.
+  assert.match(html, /homepage\/birmarket\/brand\/logo-update-first\.jpg/);
+  assert.match(html, /Replay the logo update/);
+  assert.match(html, /I brought the Refresh brand into the app/);
+  for (const name of ["new-season", "winter-sale-phone", "black-friday", "new-jacket"]) {
+    assert.match(html, new RegExp(`homepage/birmarket/brand/banners/${name}\\.jpg`));
+  }
+  assert.match(html, /homepage\/birmarket\/brand\/icon-preview\.png/);
+  assert.match(html, /homepage\/birmarket\/brand\/new-main\.png/);
+  for (const slot of ["brand-1", "brand-2", "brand-3", "brand-4", "brand-5"]) {
+    assert.match(html, new RegExp(`data-slot="${slot}"`));
   }
   for (const name of ["medicine", "washing_machine", "laptop", "chair", "teddy_bear", "drill", "shirt", "drink", "makeup", "bicycle", "book", "tv"]) {
     assert.match(html, new RegExp(`homepage/birmarket/product-cloud/${name}\\.png`));
   }
-  assert.match(html, /homepage\/birmarket\/brand-billboard\.jpg/);
-  assert.match(html, /Strengthening the brand’s presence/);
-  assert.match(html, /aria-pressed="true"[^>]*>Old<\/button>/);
-  assert.match(html, /aria-pressed="false"[^>]*>New<\/button>/);
-  assert.match(html, /homepage\/birmarket\/cloth-drop\.mp4/);
+  assert.doesNotMatch(html, /Strengthening the brand’s presence/);
   assert.match(html, /homepage\/yandex\/delivery-icon\.svg/);
-  assert.ok(html.indexOf('alt="Birmarket winter campaign') < html.indexOf('alt="Old pink Birmarket icon'));
-  assert.ok(html.indexOf('alt="Old pink Birmarket icon') < html.indexOf("Strengthening the brand’s presence"));
-  assert.ok(html.indexOf("Strengthening the brand’s presence") < html.indexOf("Consistent style and creation rules for 3D product imagery"));
+  assert.ok(html.indexOf('data-slot="brand-5"') < html.indexOf("Consistent style and creation rules for 3D product imagery"));
   assert.doesNotMatch(html, /homepage\/birmarket\/brand-catalog\.png/);
   assert.match(html, /<section[^>]+id="birmarket"/);
   assert.doesNotMatch(html, /data-birmarket-access-trigger=/);

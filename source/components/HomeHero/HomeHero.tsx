@@ -24,7 +24,8 @@ const goTo = "Go to";
  * communication guidelines, delivery model, Bright View and map editor cards scroll to the matching section here instead.
  */
 const previews: (ProjectPreviewCardProps & { key: string })[] = [
-  { key: "birmarket-vision", title: "Future marketplace and brand refresh for Birmarket", tags: ["Marketplace", "Brand"], href: "#birmarket-2027", linkLabel: scroll, image: photo("birmarket-vision") },
+  { key: "birmarket-vision", title: "Birmarket 2027, a mobile concept that tackles long-standing user problems", tags: ["Marketplace"], href: "#birmarket-2027", linkLabel: scroll, image: photo("birmarket-vision") },
+  { key: "birmarket-brand", title: "Birmarket brand refresh, carried into the app", tags: ["Brand"], href: "#birmarket", linkLabel: scroll, image: photo("birmarket-brand") },
   { key: "m10-guidelines", title: "Communication guidelines that immediately lifted digital ad CTR by 20%", tags: ["Guidelines"], href: "#m10", linkLabel: scroll, image: photo("m10-guidelines") },
   { key: "m10-illustrations", title: "Guidelines for creating and using illustrations", tags: ["Guidelines"], href: "https://dribbble.com/shots/27361693-m10-Illustration-Style-Guide", linkLabel: goTo, image: photo("m10-illustrations") },
   { key: "m10", title: "Digital wallet m10, with 700K monthly users in 18 months", tags: ["Fintech"], href: "#m10", linkLabel: scroll, image: photo("m10") },

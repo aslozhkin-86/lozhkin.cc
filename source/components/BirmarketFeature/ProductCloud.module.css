@@ -1,5 +1,5 @@
 /*
- * The cloud is laid out on a 1920 × 620 design canvas centered in the viewport.
+ * The cloud is laid out on a 1920 × 542 design canvas centered in the viewport (Figma 48:8420).
  * --cloud-unit converts horizontal design pixels to screen pixels and shrinks faster than
  * --cloud-scale (image size), so narrower screens pack the images closer and crop the edges.
  */
@@ -11,29 +11,29 @@
   position: relative;
   grid-column: 1 / -1;
   min-width: 0;
+  margin-top: 72px; /* 80 px under the brand cards, with the gallery's 8 px gap */
 }
 
 .section h3 {
+  /* Figma 48:8420: Subheading (Bricolage ExtraBold 36/36), left-aligned on the content column, 466 px wide, at the canvas top. */
   position: absolute;
   z-index: 30;
-  top: 70px;
-  left: 50%;
-  width: min(466px, calc(100% - 48px));
+  top: calc(10 * var(--cloud-scale));
+  left: 0;
+  width: min(466px, 100%);
   margin: 0;
-  font-family: var(--font-family-serif);
+  font-family: var(--v4-font-display);
   font-feature-settings: normal; /* keep Inter alternates off this face */
-  font-size: var(--type-subheading-size);
-  font-weight: 400;
-  line-height: var(--type-subheading-line-height);
-  text-align: center;
-  transform: translateX(-50%);
+  font-size: var(--v4-type-subheading-size);
+  font-weight: var(--v4-type-heading-weight);
+  line-height: var(--v4-type-subheading-line-height);
   pointer-events: none;
 }
 
 .viewport {
   position: relative;
   width: 100vw;
-  height: calc((620 - var(--cloud-top)) * var(--cloud-scale));
+  height: calc((542 - var(--cloud-top)) * var(--cloud-scale));
   margin-left: calc(50% - 50vw);
   overflow: hidden;
 }
@@ -63,17 +63,16 @@
   .section {
     --cloud-unit: 0.6px;
     --cloud-scale: 0.6px;
-    /* Starts the canvas just above the highest image so the cloud sits right under the heading. */
-    --cloud-top: 110;
+    /* The book already sits at the canvas top, so nothing is cropped above the cloud. */
+    --cloud-top: 0;
     grid-column: auto;
+    margin-top: 0; /* the heading's own 64 px top margin spaces it below 1080 px */
   }
   .section h3 {
     position: relative;
     top: auto;
-    left: auto;
     width: min(466px, 100%);
-    margin: 64px auto 24px;
-    transform: none;
+    margin: 64px 0 24px;
   }
 }
 

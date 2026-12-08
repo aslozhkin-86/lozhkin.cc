@@ -69,7 +69,8 @@
 /* The card photo is taller than the card and sits on its bottom edge. */
 .m10Photo { position: absolute; bottom: 0; left: 0; width: 100%; aspect-ratio: 1536 / 1938; }
 /* Card rectangle inside digital-card.webp (1536 × 1938): x 463–1078, y 1043–1432. */
-.m10CardFace { position: absolute; top: 53.82%; left: 30.14%; width: 40.04%; height: 20.07%; pointer-events: none; }
+/* The face is drawn 10% smaller than the card so it clears the VISA logo; it shrinks towards the card's bottom centre, so the smile stays on the same line. */
+.m10CardFace { position: absolute; top: 53.82%; left: 30.14%; width: 40.04%; height: 20.07%; pointer-events: none; transform: scale(0.9); transform-origin: 50% 100%; }
 
 /* Campaign card (Figma 1435:61683). The stage is laid out at the zoomed-in size: 1930 × 1692.5
    design px placed at (−677, −105) of the card (laid out for 576 × 612; the vertical % are scaled to the 620 px card). Zoomed out it fits 512 × 449 at (32, 124),

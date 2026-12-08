@@ -31,7 +31,8 @@
 }
 
 .title,
-.text { margin: 0; }
+.text,
+.meta { margin: 0; }
 
 .title {
   font-family: var(--v4-font-display);
@@ -41,13 +42,17 @@
   line-height: var(--v4-type-subheading-line-height);
 }
 
-.text {
+/* The client and city sit right under the text, in the same Body type, dimmed. */
+.text,
+.meta {
   font-family: var(--v4-font-text);
   font-size: var(--v4-type-body-size);
   font-weight: var(--v4-type-text-weight);
   line-height: var(--v4-type-body-line-height);
   letter-spacing: var(--v4-type-body-letter-spacing);
 }
+
+.meta { color: var(--v4-color-white-40); }
 
 .media {
   aspect-ratio: 767 / 575;

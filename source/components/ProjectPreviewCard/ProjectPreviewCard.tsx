@@ -86,7 +86,12 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
   useLayoutEffect(() => {
     const content = contentRef.current;
     const firstTag = firstTagRef.current;
-    if (!title || !content || !firstTag) return;
+    if (!title || !content) return;
+    // A card with no tags has nothing to measure, but it still needs data-ready to turn its hover transitions on.
+    if (!firstTag) {
+      content.setAttribute("data-ready", "");
+      return;
+    }
     const measure = () => {
       const rowTop = firstTag.offsetTop;
       let extraIndex = 0;
