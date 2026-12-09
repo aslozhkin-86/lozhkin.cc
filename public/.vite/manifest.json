@@ -88,7 +88,7 @@
     ]
   },
   "components/BirmarketFeature/BannerSwitcher.tsx": {
-    "file": "_next/static/chunks/BannerSwitcher-2j-bf8Zm.js",
+    "file": "_next/static/chunks/BannerSwitcher-DyBnpsP9.js",
     "name": "BannerSwitcher",
     "src": "components/BirmarketFeature/BannerSwitcher.tsx",
     "isDynamicEntry": true,
@@ -100,7 +100,7 @@
     ]
   },
   "components/BirmarketFeature/BirmarketIntro.tsx": {
-    "file": "_next/static/chunks/BirmarketIntro-BtD49TBQ.js",
+    "file": "_next/static/chunks/BirmarketIntro-Dj45lUbJ.js",
     "name": "BirmarketIntro",
     "src": "components/BirmarketFeature/BirmarketIntro.tsx",
     "isDynamicEntry": true,
@@ -125,7 +125,7 @@
     ]
   },
   "components/BirmarketFeature/ProductCloud.tsx": {
-    "file": "_next/static/chunks/ProductCloud-fEWPabBV.js",
+    "file": "_next/static/chunks/ProductCloud-c45OsmWe.js",
     "name": "ProductCloud",
     "src": "components/BirmarketFeature/ProductCloud.tsx",
     "isDynamicEntry": true,
@@ -139,7 +139,7 @@
     ]
   },
   "components/BirmarketVision/VisionHeroVideo.tsx": {
-    "file": "_next/static/chunks/VisionHeroVideo-CGUKKXKH.js",
+    "file": "_next/static/chunks/VisionHeroVideo-Hv6wmWFY.js",
     "name": "VisionHeroVideo",
     "src": "components/BirmarketVision/VisionHeroVideo.tsx",
     "isDynamicEntry": true,
@@ -172,7 +172,7 @@
     ]
   },
   "components/HoverTiltIcon/HoverTiltIcon.tsx": {
-    "file": "_next/static/chunks/HoverTiltIcon-CF64CA4o.js",
+    "file": "_next/static/chunks/HoverTiltIcon-XRmga4RX.js",
     "name": "HoverTiltIcon",
     "src": "components/HoverTiltIcon/HoverTiltIcon.tsx",
     "isDynamicEntry": true,
@@ -196,7 +196,7 @@
     ]
   },
   "components/PageCloseLink/PageCloseLink.tsx": {
-    "file": "_next/static/chunks/PageCloseLink-08WRclSM.js",
+    "file": "_next/static/chunks/PageCloseLink-zDI27xuo.js",
     "name": "PageCloseLink",
     "src": "components/PageCloseLink/PageCloseLink.tsx",
     "isDynamicEntry": true,
@@ -209,7 +209,7 @@
     ]
   },
   "components/PreviewRail/PreviewRail.tsx": {
-    "file": "_next/static/chunks/PreviewRail-Cgq3lUAX.js",
+    "file": "_next/static/chunks/PreviewRail-KynAveOM.js",
     "name": "PreviewRail",
     "src": "components/PreviewRail/PreviewRail.tsx",
     "isDynamicEntry": true,
@@ -222,7 +222,7 @@
     ]
   },
   "components/ProjectList/M10CampaignCard.tsx": {
-    "file": "_next/static/chunks/M10CampaignCard-CSZMFai7.js",
+    "file": "_next/static/chunks/M10CampaignCard-8KQRhrBm.js",
     "name": "M10CampaignCard",
     "src": "components/ProjectList/M10CampaignCard.tsx",
     "isDynamicEntry": true,
@@ -234,7 +234,7 @@
     ]
   },
   "components/ProjectList/M10CardFace.tsx": {
-    "file": "_next/static/chunks/M10CardFace-DMedapky.js",
+    "file": "_next/static/chunks/M10CardFace-enuBoNz9.js",
     "name": "M10CardFace",
     "src": "components/ProjectList/M10CardFace.tsx",
     "isDynamicEntry": true,
@@ -271,7 +271,7 @@
     ]
   },
   "components/ProjectList/YandexDeliveryVideo.tsx": {
-    "file": "_next/static/chunks/YandexDeliveryVideo-Dghft1N1.js",
+    "file": "_next/static/chunks/YandexDeliveryVideo-DZOKu-7d.js",
     "name": "YandexDeliveryVideo",
     "src": "components/ProjectList/YandexDeliveryVideo.tsx",
     "isDynamicEntry": true,
@@ -283,7 +283,7 @@
     ]
   },
   "components/ProjectPreviewCard/ProjectPreviewCard.tsx": {
-    "file": "_next/static/chunks/ProjectPreviewCard-eprNhvD9.js",
+    "file": "_next/static/chunks/ProjectPreviewCard-BXbypU3-.js",
     "name": "ProjectPreviewCard",
     "src": "components/ProjectPreviewCard/ProjectPreviewCard.tsx",
     "isDynamicEntry": true,
@@ -293,7 +293,7 @@
       "_framework-BgSIrAUN.js"
     ],
     "css": [
-      "_next/static/css/ProjectPreviewCard.pKCRPQ4r.css"
+      "_next/static/css/ProjectPreviewCard.DVmS2OiG.css"
     ]
   },
   "node_modules/.pnpm/lottie-web@5.12.2/node_modules/lottie-web/build/player/lottie_light.js": {
@@ -306,7 +306,7 @@
     ]
   },
   "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js": {
-    "file": "_next/static/chunks/image-BUXhdyUk.js",
+    "file": "_next/static/chunks/image-BSTJyKpu.js",
     "name": "image",
     "src": "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/image.js",
     "isDynamicEntry": true,
@@ -317,7 +317,7 @@
     ]
   },
   "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-BbutT7_Z.js",
+    "file": "_next/static/chunks/layout-segment-context-synH-7NC.js",
     "name": "layout-segment-context",
     "src": "node_modules/.pnpm/vinext@1.0.0-beta.2_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_c6b08ce8379e8f9f04d528dd392a4566/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -328,7 +328,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-1_MrMOKQ.js",
+    "file": "_next/static/chunks/index-CYXnnwJ3.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,

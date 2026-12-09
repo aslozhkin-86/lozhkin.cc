@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 
 import { smoothClipPath } from "../SmoothCorners/smoothCorners";
 import { Tag } from "../Tag";
@@ -53,6 +53,51 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
   /* Touch screens have no hover: the first tap shows the Hover state, the second follows the link. */
   const [active, setActive] = useState(false);
 
+  /*
+   * The seven blur layers exist only while the card is hovered, focused or tapped. Each backdrop-filter layer is
+   * composited even when transparent, and the looping rails hold about sixty cards, which stalled scrolling in
+   * iPhone Safari. The card gets data-scrim only after the new layers have been styled at rest, so they fade in.
+   */
+  const scrimRef = useRef<HTMLSpanElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [scrim, setScrim] = useState(false);
+  const wantScrim = Boolean(title) && (active || hovered || focused);
+
+  /* The handlers that show the Hover state add the layers; they go once it has faded out (180 ms). */
+  useEffect(() => {
+    if (wantScrim || !scrim) return;
+    const timer = window.setTimeout(() => {
+      delete cardRef.current?.dataset.scrim;
+      setScrim(false);
+    }, 240);
+    return () => window.clearTimeout(timer);
+  }, [wantScrim, scrim]);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    const layer = scrimRef.current?.firstElementChild;
+    if (!scrim || !card || !layer) return;
+    void getComputedStyle(layer).opacity; // style the new layers at rest first, so the change below transitions
+    card.dataset.scrim = "";
+  }, [scrim]);
+
+  const scrimEvents = title
+    ? {
+        onPointerEnter: (event: ReactPointerEvent<HTMLElement>) => {
+          if (event.pointerType === "touch") return; // a tap shows the Hover state through `active`
+          setScrim(true);
+          setHovered(true);
+        },
+        onPointerLeave: () => setHovered(false),
+        onFocus: () => {
+          setScrim(true);
+          setFocused(true);
+        },
+        onBlur: () => setFocused(false),
+      }
+    : {};
+
   useEffect(() => {
     if (!active) return;
     const dismiss = (event: PointerEvent) => {
@@ -64,7 +109,9 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
 
   /* A card with a title but no link is a toggle button: hover or keyboard focus shows the Hover state, and so does a tap. */
   const handleToggle = () => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) setActive((value) => !value);
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    setScrim(true);
+    setActive((value) => !value);
   };
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -72,6 +119,7 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (title && !canHover && !active) {
       event.preventDefault();
+      setScrim(true);
       setActive(true);
       return;
     }
@@ -125,8 +173,8 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
         <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 240px, 270px" />
       ) : null}
       {title ? (
-        <span className={styles.scrim} aria-hidden="true">
-          {blurLayers.map((layer) => <span key={layer} className={styles.blur} />)}
+        <span className={styles.scrim} aria-hidden="true" ref={scrimRef}>
+          {scrim ? blurLayers.map((layer) => <span key={layer} className={styles.blur} />) : null}
           <span className={styles.shade} />
         </span>
       ) : null}
@@ -153,7 +201,7 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
   );
 
   const external = href ? /^https?:/.test(href) : false;
-  const shared = { className: styles.card, style: shape, "data-has-title": title ? "" : undefined, "data-active": active ? "" : undefined };
+  const shared = { className: styles.card, style: shape, "data-has-title": title ? "" : undefined, "data-active": active ? "" : undefined, ...scrimEvents };
   return href ? (
     <a {...shared} ref={cardRef as Ref<HTMLAnchorElement>} href={href} draggable={false} onClick={handleClick}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>{content}</a>

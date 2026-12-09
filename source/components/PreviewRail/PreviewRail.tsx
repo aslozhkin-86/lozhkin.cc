@@ -7,6 +7,8 @@ import styles from "./PreviewRail.module.css";
 const SPEED = 18; // px per second: slow enough to read as a hint, not a carousel
 const START_DELAY = 1200; // after the hero has entered
 const IDLE_RESUME = 2500; // after the visitor's last hover, touch, wheel or scroll
+const PAGE_SCROLL_RESUME = 600; // after the page itself stops scrolling
+const TOUCH_SETTLE = 150; // no scroll events for this long: a touch swipe and its momentum have ended
 
 /**
  * A row of preview cards: the hero's projects and the Speaking events. It loops: the cards repeat endlessly in both directions. The row holds three
@@ -14,7 +16,8 @@ const IDLE_RESUME = 2500; // after the visitor's last hover, touch, wheel or scr
  * and keeps the visitor in the middle one, jumping by one set width (invisibly) when they scroll
  * half a set into a neighbouring copy. The copies are hidden from screen readers and keyboard focus.
  * It drifts slowly sideways to show that it scrolls. Any hover, touch, focus, wheel, drag or manual scroll pauses
- * it; it resumes from there after a short idle. With a mouse, the row can be dragged sideways with the left button
+ * it; it resumes from there after a short idle. Page scrolling pauses it too. A touch swipe jumps between copies only
+ * once its momentum has ended, because iOS Safari stops a gliding row whenever the script moves it. With a mouse, the row can be dragged sideways with the left button
  * held; it glides on briefly after release. The drift is off when reduced motion is requested or while the row is
  * out of view. Callers set the gap and side insets through `--rail-gap` and `--rail-inset` on their class.
  */
@@ -64,6 +67,44 @@ export function PreviewRail({ className, label, copies = 3, children }: { classN
       if (drag) drag.scroll += shift;
     };
 
+    /*
+     * A touch swipe glides on after the finger lifts. iOS Safari stops that glide whenever the script sets scrollLeft,
+     * so from touchstart until the row has settled the loop does not jump and the drift stays paused.
+     */
+    let touching = false;
+    let touchScroll = false;
+    let settle = 0;
+    const settled = () => {
+      settle = 0;
+      if (touching) return;
+      touchScroll = false;
+      wrap();
+      pause();
+    };
+    const waitToSettle = () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(settled, TOUCH_SETTLE);
+    };
+    const touchStart = () => {
+      touching = true;
+      touchScroll = true;
+      clearTimeout(settle);
+      pause();
+    };
+    const touchEnd = () => {
+      touching = false;
+      pause();
+      waitToSettle();
+    };
+    const scrolled = () => {
+      if (touchScroll) waitToSettle();
+      else wrap();
+    };
+    /* The page itself is scrolling: leave the row alone until it stops. */
+    const pageScrolled = () => {
+      holdUntil = Math.max(holdUntil, performance.now() + PAGE_SCROLL_RESUME);
+    };
+
     const running = () => visible && !hovered && !reducedMotion.matches && !document.hidden;
 
     const tick = (now: number) => {
@@ -71,7 +112,7 @@ export function PreviewRail({ className, label, copies = 3, children }: { classN
       if (!running()) return;
       const elapsed = last ? Math.min(now - last, 64) : 0;
       last = now;
-      if (rail.querySelector("[data-active]")) holdUntil = now + IDLE_RESUME; // a tapped card stays put
+      if (touchScroll || rail.querySelector("[data-active]")) holdUntil = now + IDLE_RESUME; // a swipe or a tapped card stays put
       if (setWidth && now >= holdUntil) {
         // The visitor scrolled: continue from where they left it.
         if (Math.abs(rail.scrollLeft - position) > 2) position = rail.scrollLeft;
@@ -182,12 +223,15 @@ export function PreviewRail({ className, label, copies = 3, children }: { classN
     });
     observer.observe(rail);
 
-    rail.addEventListener("scroll", wrap, { passive: true });
+    rail.addEventListener("scroll", scrolled, { passive: true });
+    window.addEventListener("scroll", pageScrolled, { passive: true });
     rail.addEventListener("pointerenter", enter);
     rail.addEventListener("pointerleave", leave);
     rail.addEventListener("focusin", focusIn);
     rail.addEventListener("focusout", leave);
-    rail.addEventListener("touchstart", pause, { passive: true });
+    rail.addEventListener("touchstart", touchStart, { passive: true });
+    rail.addEventListener("touchend", touchEnd, { passive: true });
+    rail.addEventListener("touchcancel", touchEnd, { passive: true });
     rail.addEventListener("wheel", pause, { passive: true });
     rail.addEventListener("pointerdown", down);
     rail.addEventListener("pointermove", move);
@@ -202,12 +246,16 @@ export function PreviewRail({ className, label, copies = 3, children }: { classN
       stopGlide();
       observer.disconnect();
       resize.disconnect();
-      rail.removeEventListener("scroll", wrap);
+      clearTimeout(settle);
+      rail.removeEventListener("scroll", scrolled);
+      window.removeEventListener("scroll", pageScrolled);
       rail.removeEventListener("pointerenter", enter);
       rail.removeEventListener("pointerleave", leave);
       rail.removeEventListener("focusin", focusIn);
       rail.removeEventListener("focusout", leave);
-      rail.removeEventListener("touchstart", pause);
+      rail.removeEventListener("touchstart", touchStart);
+      rail.removeEventListener("touchend", touchEnd);
+      rail.removeEventListener("touchcancel", touchEnd);
       rail.removeEventListener("wheel", pause);
       rail.removeEventListener("pointerdown", down);
       rail.removeEventListener("pointermove", move);

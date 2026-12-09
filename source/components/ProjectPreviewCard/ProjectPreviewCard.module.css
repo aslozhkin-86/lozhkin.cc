@@ -191,6 +191,12 @@ button.card {
   .card[data-has-title]:hover .tags > [data-extra] { transition-delay: calc((100ms + var(--tag-index) * 40ms) * var(--stagger)); }
 }
 
+/* Blur layers that were just added stay transparent until the card marks them styled (data-scrim), so they fade in. */
+.card[data-has-title]:not([data-scrim]) .blur {
+  opacity: 0;
+  transition: none;
+}
+
 .card:focus-visible {
   outline: 2px solid var(--v4-color-lime);
   outline-offset: 4px;

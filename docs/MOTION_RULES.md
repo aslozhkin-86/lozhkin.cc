@@ -13,7 +13,7 @@ This file records the site's established motion behavior for Dev's changes. Read
 
 - The shared dotted background moves upward at 18% of scroll speed. It uses the same tokens and origin on the homepage and project pages. Reduced-motion preference leaves it stationary.
 - The m10 and Birmarket overview motion reveals content once as it enters the viewport; scrolling upward does not hide it again. The hero enters and scales gently on scroll. Content remains visible before hydration and when reduced motion is requested.
-- The Speaking row is a `PreviewRail` like the hero row: it loops, drifts at 18 px/s while visible, pauses on hover, focus, touch, wheel, drag or a tapped card, and stays still under reduced motion. Its cards use the `ProjectPreviewCard` hover timing.
+- The Speaking row is a `PreviewRail` like the hero row: it loops, drifts at 18 px/s while visible, pauses on hover, focus, touch, wheel, drag, page scroll or a tapped card, jumps between copies after a touch swipe has stopped gliding, and stays still under reduced motion. Its cards use the `ProjectPreviewCard` hover timing.
 - Enabled desktop icons can be dragged and stay at their dropped coordinates. Mobile service and company icons are not draggable.
 - Desktop tooltips keep their delay and existing rotation/brightness feedback. Mobile company details use an animated, non-modal tap popover. The close control retains its current opacity hover and focus behavior.
 - A 520 ms project-image hover transition exists today. Review its feel and performance in context instead of treating the external skill's generic sub-300 ms UI guidance as an automatic failure.
