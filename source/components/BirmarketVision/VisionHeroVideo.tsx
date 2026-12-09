@@ -30,7 +30,7 @@ export function VisionHeroVideo() {
       <video
         ref={videoRef}
         className={styles.video}
-        src="/homepage/birmarket/vision-2027/hero.mp4"
+        src="/homepage/birmarket/vision-2027/hero-v2.mp4"
         poster="/homepage/birmarket/vision-2027/hero-poster.jpg"
         muted
         playsInline

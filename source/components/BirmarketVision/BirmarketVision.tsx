@@ -24,10 +24,10 @@ export function BirmarketVision() {
               <Image alt="Birmarket concept catalog screen with product categories" className={styles.catalogImage} src="/homepage/birmarket/vision-2027/catalog.png" width={732} height={1305} sizes="(max-width: 1079px) 63vw, 220px" />
             </div>
             <div className={`${styles.placeholder} ${styles.tall} ${styles.videoCard}`}>
-              <VisionVideo src="/homepage/birmarket/vision-2027/listing-promo.mp4" poster="/homepage/birmarket/vision-2027/listing-promo-poster.jpg" label="Birmarket concept product listing animation" />
+              <VisionVideo src="/homepage/birmarket/vision-2027/listing-promo-v2.mp4" poster="/homepage/birmarket/vision-2027/listing-promo-poster.jpg" label="Birmarket concept product listing animation" />
             </div>
             <div className={`${styles.placeholder} ${styles.tall} ${styles.purchase} ${styles.videoCard}`}>
-              <VisionVideo src="/homepage/birmarket/checkout-demo.mp4" poster="/homepage/birmarket/checkout-demo-poster.jpg" label="Birmarket concept purchase experience animation" />
+              <VisionVideo src="/homepage/birmarket/checkout-demo-v2.mp4" poster="/homepage/birmarket/checkout-demo-poster.jpg" label="Birmarket concept purchase experience animation" />
             </div>
           </div>
           <div className={styles.row}>

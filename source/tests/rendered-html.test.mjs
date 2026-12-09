@@ -35,11 +35,11 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /Superpowers/);
   assert.match(html, /id="birmarket-2027"/);
   assert.match(html, /homepage\/birmarket\/vision-2027\/catalog\.png/);
-  assert.match(html, /homepage\/birmarket\/vision-2027\/hero\.mp4/);
+  assert.match(html, /homepage\/birmarket\/vision-2027\/hero-v2\.mp4/);
   assert.match(html, /homepage\/birmarket\/vision-2027\/play\.svg/);
   assert.match(html, /aria-label="Play Birmarket 2027 concept video"/);
-  assert.match(html, /homepage\/birmarket\/vision-2027\/listing-promo\.mp4/);
-  assert.match(html, /homepage\/birmarket\/checkout-demo\.mp4/);
+  assert.match(html, /homepage\/birmarket\/vision-2027\/listing-promo-v2\.mp4/);
+  assert.match(html, /homepage\/birmarket\/checkout-demo-v2\.mp4/);
   assert.match(html, /homepage\/birmarket\/vision-2027\/cart-snippets\.png/);
   const portrait = html.match(/<img[^>]*alt="Alexander Lozhkin"/);
   assert.ok(portrait && portrait.index < html.indexOf('id="birmarket-2027"'));
