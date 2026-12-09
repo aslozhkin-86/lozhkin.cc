@@ -170,7 +170,10 @@ export function ProjectPreviewCard({ image, title, tags = [], href, linkLabel }:
   const content = (
     <span className={styles.frame} data-empty={image ? undefined : ""}>
       {image ? (
-        <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 240px, 270px" />
+        // Eager, at low priority: the cards sit in sideways-scrolling rails, where lazy images off to the side
+        // start loading only once scrolled into view. iPhone Safari then showed empty cards mid-swipe and after
+        // the loop's jump. The copies share the same few small files, so this costs no extra requests.
+        <Image className={styles.image} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1079px) 240px, 270px" loading="eager" fetchPriority="low" />
       ) : null}
       {title ? (
         <span className={styles.scrim} aria-hidden="true" ref={scrimRef}>

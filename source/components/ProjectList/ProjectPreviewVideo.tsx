@@ -36,6 +36,7 @@ export function ProjectPreviewVideo() {
       ref={videoRef}
       className={styles.projectVideo}
       src="/homepage/m10/digital-card-lilac.mp4"
+      poster="/homepage/m10/digital-card-lilac-poster.jpg"
       muted
       loop
       playsInline

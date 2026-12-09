@@ -44,7 +44,7 @@ export function YandexDeliveryVideo() {
   return (
     <div className={styles.deliveryRow}>
       <button className={`${styles.deliveryCard} ${styles.deliveryVideoCard}`} type="button" onClick={replay} aria-label="Replay the Yandex Market delivery model animation">
-        <video ref={videoRef} className={styles.deliveryVideo} src="/homepage/yandex/delivery-model.mp4" muted playsInline preload="metadata" aria-hidden="true" onEnded={() => { endedRef.current = true; videoRef.current?.pause(); }} />
+        <video ref={videoRef} className={styles.deliveryVideo} src="/homepage/yandex/delivery-model.mp4" poster="/homepage/yandex/delivery-model-poster.jpg" muted playsInline preload="metadata" aria-hidden="true" onEnded={() => { endedRef.current = true; videoRef.current?.pause(); }} />
       </button>
       <div className={`${styles.deliveryCard} ${styles.deliveryTextCard}`}>
         <Image className={styles.deliveryIcon} src="/homepage/yandex/delivery-icon.svg" alt="" width={48} height={50} />

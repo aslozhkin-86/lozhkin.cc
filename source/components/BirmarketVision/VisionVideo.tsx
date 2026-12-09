@@ -6,10 +6,12 @@ import styles from "./BirmarketVision.module.css";
 
 type VisionVideoProps = {
   src: string;
+  /** First frame, shown until the video can play (and if autoplay is blocked). */
+  poster: string;
   label: string;
 };
 
-export function VisionVideo({ src, label }: VisionVideoProps) {
+export function VisionVideo({ src, poster, label }: VisionVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -39,5 +41,5 @@ export function VisionVideo({ src, label }: VisionVideoProps) {
     };
   }, []);
 
-  return <video ref={videoRef} className={styles.video} src={src} muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video ref={videoRef} className={styles.video} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} />;
 }
