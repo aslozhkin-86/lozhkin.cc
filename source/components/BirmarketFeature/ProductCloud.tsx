@@ -54,8 +54,12 @@ export function ProductCloud({
     const section = sectionRef.current;
     if (!section) return;
 
+    // The CSS view timeline moves the images where supported (see the CSS); this script is the fallback.
+    if (CSS.supports("animation-timeline: view()")) return;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let visible = false;
 
     // Publishes one scroll progress value; CSS turns it into each image's offset.
     const update = () => {
@@ -65,13 +69,19 @@ export function ProductCloud({
       const progress = Math.min(1, Math.max(0, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
       section.style.setProperty("--cloud-progress", progress.toFixed(4));
     };
-    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    // Only while the section is on screen: measuring it on every scroll frame of the whole page cost a layout each time.
+    const schedule = () => { if (visible && !frame) frame = window.requestAnimationFrame(update); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+    });
+    observer.observe(section);
 
-    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reducedMotion.addEventListener("change", schedule);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reducedMotion.removeEventListener("change", schedule);

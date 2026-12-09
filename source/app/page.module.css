@@ -8,19 +8,45 @@
   background: var(--color-background);
 }
 
+/*
+ * The fixed dot layer, one dot spacing taller than the screen at each end. Its height uses the largest viewport
+ * (lvh), not top + bottom: pinned to both edges, it changed size while iOS Safari's toolbar collapsed and the whole
+ * pattern was redrawn on every frame of that animation.
+ */
 .dotGrid {
   position: fixed;
   z-index: 0;
   top: calc(-1 * var(--dot-spacing));
-  bottom: calc(-1 * var(--dot-spacing));
   left: 0;
   width: 100vw;
+  height: calc(100vh + 2 * var(--dot-spacing));
+  height: calc(100lvh + 2 * var(--dot-spacing));
   pointer-events: none;
   background-image: radial-gradient(circle, var(--dot-color) 1.14px, transparent 1.3px);
   background-position: var(--dot-origin-x) var(--dot-origin-y);
   background-size: var(--dot-spacing) var(--dot-spacing);
   transform: translate3d(0, 0, 0);
   will-change: transform;
+}
+
+/*
+ * 18% parallax driven by the page's scroll position, without a scroll script. Each cycle moves the layer up one dot
+ * spacing (an invisible wrap) and covers 1 / 0.18 spacings of scrolling; DotParallax sets --dot-cycles from the
+ * page's scroll range. Browsers without scroll-driven animations use DotParallax's script instead.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dotGrid {
+      animation: dot-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-iteration-count: var(--dot-cycles, 0);
+    }
+  }
+}
+
+@keyframes dot-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, calc(-1 * var(--dot-spacing)), 0); }
 }
 
 .home > main,

@@ -11,6 +11,7 @@ This file records the site's established motion behavior for Dev's changes. Read
 
 ## Established site behavior
 
+- Drive scroll-linked motion with CSS scroll-driven animations (`scroll()`, `view()`), with a script only as the fallback for browsers without them. A script that moves things on scroll events trails iOS Safari's scrolling by a frame or two and stutters. Keep fixed full-screen layers at a constant height (`lvh`), not pinned to the top and bottom edges, so Safari's collapsing toolbar does not resize and redraw them.
 - The shared dotted background moves upward at 18% of scroll speed. It uses the same tokens and origin on the homepage and project pages. Reduced-motion preference leaves it stationary.
 - The m10 and Birmarket overview motion reveals content once as it enters the viewport; scrolling upward does not hide it again. The hero enters and scales gently on scroll. Content remains visible before hydration and when reduced motion is requested.
 - The Speaking row is a `PreviewRail` like the hero row: it loops, drifts at 18 px/s while visible, pauses on hover, focus, touch, wheel, drag, page scroll or a tapped card, jumps between copies after a touch swipe has stopped gliding, and stays still under reduced motion. Its cards use the `ProjectPreviewCard` hover timing.

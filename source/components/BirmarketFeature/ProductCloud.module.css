@@ -76,6 +76,29 @@
   }
 }
 
+/*
+ * Where CSS scroll-driven animations exist, the browser moves the images from the section's own pass across the
+ * screen (its view timeline: from entering at the bottom to leaving at the top, the same progress the script
+ * computes), so nothing waits for scroll events. A scroll script trailed iOS Safari's scrolling and stuttered.
+ * Browsers without them keep the script, which sets --cloud-progress for the transform above.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section { view-timeline: --product-cloud block; }
+
+    .icon {
+      animation: cloud-drift linear both;
+      animation-timeline: --product-cloud;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes cloud-drift {
+  from { transform: translate3d(calc(-0.5 * var(--cloud-travel) * var(--icon-speed) * var(--cloud-unit)), 0, 0); }
+  to { transform: translate3d(calc(0.5 * var(--cloud-travel) * var(--icon-speed) * var(--cloud-unit)), 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .icon { transform: none; will-change: auto; }
 }
